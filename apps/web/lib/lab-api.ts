@@ -1,0 +1,34 @@
+import { API_URL } from "./api";
+
+type ApiErrorBody = { detail?: unknown };
+
+async function responseError(response: Response): Promise<Error> {
+  let message = `${response.status} ${response.statusText}`;
+  try {
+    const body = (await response.json()) as ApiErrorBody;
+    if (typeof body.detail === "string") message = body.detail;
+  } catch {
+    // Preserve the HTTP status when the API did not return JSON.
+  }
+  return new Error(message);
+}
+
+export async function labJson<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`${API_URL}${path}`, {
+    ...init,
+    cache: "no-store",
+    headers: { "Content-Type": "application/json", ...init?.headers },
+  });
+  if (!response.ok) throw await responseError(response);
+  return (await response.json()) as T;
+}
+
+export async function labUpload<T>(path: string, body: FormData): Promise<T> {
+  const response = await fetch(`${API_URL}${path}`, { method: "POST", body });
+  if (!response.ok) throw await responseError(response);
+  return (await response.json()) as T;
+}
+
+export function readableError(value: unknown): string {
+  return value instanceof Error ? value.message : "The request could not be completed.";
+}

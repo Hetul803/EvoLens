@@ -9,6 +9,12 @@ instrument can be approximated by a smaller task-specific sensing design. It evo
 Gaussian spectral-response channels, evaluates them with reproducible machine-learning
 experiments, stress-tests selected designs, and exports an auditable evidence package.
 
+The complete local prototype also provides persistent projects, multi-format table/cube
+ingestion, a broad classical and PyTorch model registry, ten independent channel-discovery
+routes, post-selection verification, compatibility-gated inference, guided GPT-5.6
+onboarding, and a declarative Algorithm Forge. The original measured two-dataset showcase
+remains the fastest judge path rather than being replaced by generated product data.
+
 EvoLens does **not** manufacture or certify optical hardware. Its output is a candidate
 virtual sensor that still requires optical engineering, fabrication, calibration, and
 physical validation.
@@ -90,13 +96,17 @@ Unix-like shell. The engine is CPU-first and does not require CUDA.
 ```bash
 git clone <repository-url> evolens
 cd evolens
-make install
-make dev
+make start
 ```
 
 Open [http://localhost:3000](http://localhost:3000). The API runs at
 [http://localhost:8000](http://localhost:8000), with interactive documentation at
 [http://localhost:8000/docs](http://localhost:8000/docs).
+
+`make start` installs missing dependencies, verifies the tracked showcase artifacts,
+builds the frontend, launches persistent local services, and waits for health. Use
+`make status` and `make stop` to inspect or stop only the recorded EvoLens processes.
+`make dev` remains the foreground hot-reload path.
 
 The application can start without third-party data, but a scientific showcase cannot.
 Inspect and prepare an approved real-data lane explicitly:
@@ -141,6 +151,11 @@ The internal engine accepts task-typed prepared data:
 - `groups`: required for public showcases and strongly recommended for uploads;
 - provenance: dataset ID/version, source hashes, preparation version, target definition,
   units or class mapping, grouping semantics, and wavelength calibration status.
+
+Data Lab safely inspects CSV/TSV, NPZ/NPY, paired ENVI, HDF5, NetCDF, MATLAB, TIFF/GeoTIFF,
+and zipped Zarr inputs before mapping. Matrices and cubes require explicit axis mapping;
+targets, groups, sample IDs, and wavelength coordinates are selected rather than inferred
+from shape. Approved imports materialize one local, pickle-free canonical NPZ.
 
 NPZ inputs use those field names directly. CSV wavelength columns follow
 `wl_<nanometers>` only when the source provides verified wavelengths. If calibration is
@@ -253,6 +268,14 @@ Do not replace live product charts with static screenshots.
 Read [Scientific integrity](docs/SCIENTIFIC_INTEGRITY.md),
 [Third-party data](docs/THIRD_PARTY_DATA.md), and
 [Dependencies](docs/DEPENDENCIES.md) before publishing a result or packaged build.
+
+Complete-product documentation:
+
+- [Product guide](docs/PRODUCT_GUIDE.md) and [Scientific workflow](docs/SCIENTIFIC_WORKFLOW.md)
+- [Data import](docs/DATA_IMPORT_GUIDE.md), [Model Lab](docs/MODEL_LAB.md), and [Channel discovery](docs/CHANNEL_DISCOVERY.md)
+- [Verification Lab](docs/VERIFICATION_LAB.md) and [Inference Lab](docs/INFERENCE_LAB.md)
+- [GPT-5.6 Scientist](docs/GPT56_SCIENTIST.md) and [Algorithm Forge](docs/ALGORITHM_FORGE.md)
+- [Local runbook](docs/LOCAL_RUNBOOK.md)
 
 ## Build Week scope and prior work
 

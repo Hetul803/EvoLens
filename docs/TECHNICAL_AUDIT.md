@@ -73,3 +73,63 @@ A repository-wide search for `TODO`, `FIXME`, `placeholder`, `mock`, `synthetic`
 
 Preserve typed validation, group isolation, monorepo boundaries, scientific-policy documents, and frontend product identity. Remove or refactor synthetic product state, unsupported README claims, and regression-only assumptions. Add the real registry, task abstraction, engine, API, public-data preprocessors, traceable artifacts, and connected UI incrementally rather than restarting the repository.
 
+## 2026-07-18 completion audit — primary workspace continuation
+
+The second audit began at commit `4663152` in the same primary workspace. The inherited
+six-stage showcase was functioning and its measured HYPSO/OSSL artifacts, isolation,
+ablation, offline scientist label, and 20-file export were verified in the browser. The
+requested broader product lifecycle was absent: no persistent project dashboard, broad
+scientific importer, general Model/Verification/Inference Lab, independent channel-method
+catalog, declarative Forge, or background local launcher existed.
+
+Two unexpected untracked duplicate files were found: `apps/web/app/vision/page 2.tsx` and
+`docs/BUILD_WEEK_LOG 2.md`. Byte/diff inspection showed they were stale, smaller copies of
+newer canonical files. They were preserved recoverably under ignored
+`.evolens/recovered-audit/duplicate-files/` and removed from application/document routing.
+No user-authored canonical file was overwritten.
+
+### Implemented completion scope
+
+- Safe two-stage inspection/mapping for CSV/TSV, NPZ/NPY, ENVI, HDF5, NetCDF, MATLAB,
+  TIFF/GeoTIFF, and zipped Zarr; cube label maps and automatic spatial-block groups are
+  validated and canonicalized without pickle.
+- Classification/regression baselines, linear/kernel/tree/boosting models, calibrated
+  classification, PyTorch MLP/1D/2D/3D CNNs, deterministic training safeguards, dataset
+  recommendations, validation-only automatic family selection, and internal bundles.
+- Independent greedy, filter, embedded, importance, RFE, random, Bayesian-surrogate, and
+  differentiable Gaussian channel routes in addition to the inherited NSGA-II engine.
+- Post-selection leakage/duplicate/shuffle/seed/bootstrap/robustness/calibration report and
+  compatibility-gated inference with explicit interpolation approval, no extrapolation,
+  uncertainty fields, OOD indicators, spatial maps, and CSV export.
+- Persistent project/import/model/channel/verification/inference/GPT-usage records and a
+  ten-stage Next.js workflow with route state persisted in local storage.
+- GPT-5.6 status/connection/onboarding paths with explicit model ID, Responses API,
+  structured outputs, call/token guards, no frontend key exposure, and no invented price.
+- Declarative trusted AlgorithmSpec compilation/execution and a structurally non-executable
+  research-draft path.
+- `make start`, `make status`, and `make stop` with logs, health waits, PID records, port
+  collision refusal, and one ignored `.env` secret field.
+
+### Honest remaining boundaries
+
+- The post-selection verification endpoint currently accepts internally generated
+  classical bundles; neural-specific verification is not silently approximated.
+- Saved 2D/3D neural inference does not yet reconstruct patches and is rejected explicitly;
+  spatial neural training and classical/spectral cube inference are supported.
+- The broad project lifecycle reuses the established evolutionary export for complete
+  evidence packages; a unified project-wide bundle spanning every new experiment table is
+  a future consolidation.
+- Compute is synchronous per laboratory request. Budgets bound work, but a general queued
+  scheduler/cancellation UI for every new model/channel endpoint remains future hardening.
+- Verification thresholds are prototype report-card heuristics, not domain acceptance
+  standards. Physical readiness is always Not evaluated.
+
+### Environment discrepancy and recovery
+
+The original repository `.venv` and several cloud-backed workspace files intermittently
+timed out on read despite ordinary metadata. The original environment was moved intact to
+ignored `.evolens/venv-backup-20260718`; a fresh environment was installed under
+`~/.cache/evolens/venv` and `.venv` now points to it. PyTorch was constrained below 2.10
+after the initially resolved 2.13 wheel was not usable in this host environment. No source,
+data, database, or user change was discarded. API startup was also changed to reuse
+persisted immutable showcase checksums instead of re-streaming them on every launch.

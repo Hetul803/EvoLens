@@ -139,3 +139,12 @@ the same version label.
 
 Each milestone should add measured evidence to a new run lineage. None is claimed complete
 by the current prototype.
+
+## Complete-lab compute path
+
+The expanded Model Lab is CPU-first and records its actual training device. PyTorch can use
+Apple Silicon MPS or CUDA only when explicitly selected and available. Accelerator success
+is a local software measurement, not evidence of target-board compatibility. Before edge
+deployment, export a non-pickle runtime graph, measure numeric parity/quantization,
+benchmark latency and peak memory on the actual target, and validate abstention and
+calibration under hardware-in-the-loop spectral response.

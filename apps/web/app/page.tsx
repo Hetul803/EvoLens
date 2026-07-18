@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { LabShell } from "@/components/lab-shell";
 import { useLab } from "@/components/lab-provider";
 import { SpectralResponseChart } from "@/components/charts";
@@ -138,6 +139,15 @@ export default function LaunchPage() {
       <div className="hero-optic" aria-hidden="true">
         <div className="optic-source"><i/><i/><i/><i/><i/></div><div className="optic-beam"/><div className="optic-lens"><span/><span/><span/><span/></div><div className="optic-output"><i/><i/><i/><i/></div>
         <div className="optic-label source-label">Reference spectrum</div><div className="optic-label output-label">Candidate eye</div>
+      </div>
+    </section>
+
+    <section className="section onboarding-paths">
+      <SectionHeading eyebrow="Three ways in" title="Start at your scientific altitude" description="Every path converges on the same measured workflow, deterministic engine, and explicit physical-validation boundary."/>
+      <div className="grid-3">
+        <Card className="path-card"><Badge tone="accent">New project</Badge><Icon name="database" size={26}/><h3>Define a sensing goal</h3><p>Create a persistent workspace, describe the target and ground truth, then map your own spectra or cube.</p><Link className="button button-primary" href="/projects">Create a project</Link></Card>
+        <Card className="path-card"><Badge tone="success">Winning demo</Badge><Icon name="spark" size={26}/><h3>See measured public evidence</h3><p>Use the pinned HYPSO or OSSL artifact, inspect its task-specific channels, images, provenance, and held-out metrics.</p><button className="button button-secondary" disabled={preparing} onClick={() => void openDemo()}>{preparing ? "Preparing…" : "Run winning demo"}</button></Card>
+        <Card className="path-card"><Badge tone="warning">Guided GPT</Badge><Icon name="scientist" size={26}/><h3>Turn a goal into a cautious plan</h3><p>GPT-5.6 Sol proposes a structured onboarding draft. It cannot invent sensor evidence or execute an experiment without approval.</p><Link className="button button-secondary" href="/scientist">Open guided onboarding</Link></Card>
       </div>
     </section>
 

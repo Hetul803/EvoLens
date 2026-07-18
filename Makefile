@@ -11,7 +11,7 @@ ENGINE_PATH := packages/evolens_engine/src
 
 .PHONY: help install install-python install-web test test-backend check check-python check-web \
 	dataset-list dataset-fetch dataset-prepare showcase-build dev dev-api dev-web \
-	docker-up docker-down clean
+	start stop status docker-up docker-down clean
 
 help: ## Show available development commands
 	@awk 'BEGIN {FS = ":.*## "; printf "EvoLens commands:\n"} /^[a-zA-Z_-]+:.*## / {printf "  %-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -60,6 +60,15 @@ showcase-build: ## Build a traceable real-data showcase (requires DATASET=<id>)
 
 dev: ## Start the API and web development servers together
 	API_HOST=$(API_HOST) API_PORT=$(API_PORT) WEB_PORT=$(WEB_PORT) ./scripts/dev.sh
+
+start: ## Build and start persistent local API and web services
+	API_HOST=$(API_HOST) API_PORT=$(API_PORT) WEB_PORT=$(WEB_PORT) ./scripts/start-local.sh
+
+stop: ## Stop persistent local API and web services
+	./scripts/stop-local.sh
+
+status: ## Report local service process and health status
+	./scripts/status-local.sh
 
 dev-api: ## Start only the FastAPI development server
 	PYTHONPATH=$(ENGINE_PATH):$${PYTHONPATH:-} $(VENV_PYTHON) -m uvicorn apps.api.main:app --reload --host $(API_HOST) --port $(API_PORT)

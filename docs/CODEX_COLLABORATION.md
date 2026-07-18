@@ -136,3 +136,27 @@ same primary task.
 6. Trace a UI metric to an API/artifact record and source/run manifest.
 7. Review the primary Codex task, including the real-data course correction and failure
    output, rather than only the final summary.
+
+## Complete-laboratory continuation in the same primary task
+
+The broad product completion was performed in the same primary EvoLens Codex task and
+workspace. Codex first ran the inherited tests/checks and a real browser walkthrough,
+then preserved the measured two-showcase path while adding generalized import, modeling,
+channel discovery, verification, inference, GPT onboarding, Forge, persistence, UI, local
+operations, tests, and documentation.
+
+The task record includes several useful corrections rather than a frictionless success
+narrative: verification initially reconstructed the default seed instead of the training
+seed; canonical imports initially wrote wavelength metadata under ignored array keys;
+classification label maps initially hit a numeric-only spatial-target validator; and
+automatic-comparison tests initially assumed a flatter result schema. Each discrepancy was
+exposed by executable tests and corrected before handoff.
+
+Codex consulted current official GPT-5.6 guidance before finalizing model, Responses API,
+reasoning-effort, and structured-output choices. It did not invent price constants. It
+also diagnosed intermittent macOS cloud-backed read timeouts, preserved the original venv
+and stale duplicate files in ignored recovery directories, and created a clean external
+runtime rather than deleting uncertain user state.
+
+No autonomous publication, private-data upload, key creation, or physical-sensor claim was
+performed. The only intended user-supplied secret is the OpenAI API key in ignored `.env`.

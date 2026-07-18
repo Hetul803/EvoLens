@@ -103,6 +103,12 @@ measured result, and interpretation are separate persisted records. The no-key f
 labeled **Sample scientist report — live GPT-5.6 disabled** and has no fabricated response
 ID.
 
+Algorithm Forge follows the same boundary. A declarative `AlgorithmSpec` can compile only
+to bounded trusted internal components. Open-ended material is labeled **Research
+implementation draft — Human review and sandbox validation required**, is required to be
+non-executable, and has no import/eval/subprocess/training path. Generated source is never
+treated as a measured model result.
+
 ## Privacy and safety
 
 Raw/prepared public data, private inputs, databases, caches, artifacts, exports, and

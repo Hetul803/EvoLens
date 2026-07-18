@@ -4,22 +4,29 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useLab } from "./lab-provider";
+import { useCompleteLab } from "./complete-lab-provider";
 import { ApertureMark, Icon, type IconName } from "./icons";
 import { Badge } from "./ui";
 import { PRODUCT, SCIENCE_NOTICE } from "@/lib/product";
 
 const NAV: Array<{ href: string; label: string; icon: IconName; stage: string }> = [
-  { href: "/", label: "Launch laboratory", icon: "launch", stage: "01" },
-  { href: "/arena", label: "Evolution arena", icon: "arena", stage: "02" },
-  { href: "/candidate", label: "Candidate eye", icon: "eye", stage: "03" },
-  { href: "/vision", label: "See through this eye", icon: "vision", stage: "04" },
-  { href: "/scientist", label: "GPT-5.6 scientist", icon: "scientist", stage: "05" },
-  { href: "/export", label: "Export", icon: "export", stage: "06" },
+  { href: "/", label: "Home", icon: "launch", stage: "01" },
+  { href: "/projects", label: "Projects", icon: "database", stage: "02" },
+  { href: "/data", label: "Data Lab", icon: "upload", stage: "03" },
+  { href: "/design", label: "Design Lab", icon: "eye", stage: "04" },
+  { href: "/models", label: "Model Lab", icon: "arena", stage: "05" },
+  { href: "/verification", label: "Verification Lab", icon: "shield", stage: "06" },
+  { href: "/inference", label: "Inference Lab", icon: "vision", stage: "07" },
+  { href: "/scientist", label: "GPT-5.6 Scientist", icon: "scientist", stage: "08" },
+  { href: "/export", label: "Export", icon: "export", stage: "09" },
+  { href: "/settings", label: "Settings", icon: "settings", stage: "10" },
 ];
 
 export function LabShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { apiStatus, selectedStory, source, phase, artifactLabel, runId } = useLab();
+  const { currentProject, mode } = useCompleteLab();
+  const route = NAV.find((item) => item.href === pathname);
   return (
     <div className="lab-shell">
       <aside className="sidebar">
@@ -35,17 +42,17 @@ export function LabShell({ children }: { children: ReactNode }) {
           })}
         </nav>
         <div className="sidebar-run">
-          <div className="sidebar-run-top"><span>Current story</span><Badge tone={phase === "running" ? "live" : source === "precomputed" ? "success" : "neutral"}>{phase === "running" ? "Live" : source === "precomputed" ? "Public artifact" : "Not prepared"}</Badge></div>
-          <strong>{selectedStory.eyeName}</strong><small>{selectedStory.datasetName} · {selectedStory.taskLabel}</small>
-          {artifactLabel && <span className="artifact-label">{artifactLabel}</span>}
-          {runId && <code>{runId}</code>}
+          <div className="sidebar-run-top"><span>{currentProject ? "Current project" : "Current story"}</span><Badge tone={phase === "running" ? "live" : currentProject ? "accent" : source === "precomputed" ? "success" : "neutral"}>{currentProject ? mode : phase === "running" ? "Live" : source === "precomputed" ? "Public artifact" : "Not prepared"}</Badge></div>
+          <strong>{currentProject?.name ?? selectedStory.eyeName}</strong><small>{currentProject ? `${currentProject.status.replaceAll("_", " ")} · ${currentProject.task_type ?? "task not set"}` : `${selectedStory.datasetName} · ${selectedStory.taskLabel}`}</small>
+          {!currentProject && artifactLabel && <span className="artifact-label">{artifactLabel}</span>}
+          <code>{currentProject?.id ?? runId}</code>
         </div>
         <div className="sidebar-notice"><Icon name="shield"/><span>{SCIENCE_NOTICE}</span></div>
       </aside>
       <div className="workspace">
         <header className="topbar">
           <div className="mobile-brand"><ApertureMark size={28}/><strong>{PRODUCT.name}</strong></div>
-          <div className="crumb"><span>{selectedStory.eyeName}</span><Icon name="chevron" size={14}/><strong>{NAV.find((item) => item.href === pathname)?.label ?? "Laboratory"}</strong></div>
+          <div className="crumb"><span>{currentProject?.name ?? selectedStory.eyeName}</span><Icon name="chevron" size={14}/><strong>{route?.label ?? "Laboratory"}</strong></div>
           <div className={`api-status api-${apiStatus}`}><i/>{apiStatus === "online" ? "Engine connected" : apiStatus === "checking" ? "Checking engine" : "Engine offline"}</div>
         </header>
         <main id="main-content" className="main-content">{children}</main>

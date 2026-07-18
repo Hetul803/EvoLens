@@ -4,8 +4,65 @@ import { useState } from "react";
 import Link from "next/link";
 import { LabShell } from "@/components/lab-shell";
 import { useLab } from "@/components/lab-provider";
-import { Badge, Button, Card, EmptyState, Notice } from "@/components/ui";
+import { useCompleteLab } from "@/components/complete-lab-provider";
+import { Badge, Button, Card, EmptyState, LoadingDots, Notice, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/icons";
+import { labJson, readableError } from "@/lib/lab-api";
+
+type OnboardingResult = {
+  mode: "live" | "offline_sample";
+  label: string;
+  model: string;
+  response_id: string | null;
+  usage: { input_tokens: number; output_tokens: number };
+  estimated_cost_usd: number | null;
+  draft: Record<string, unknown> & { requires_user_approval: true };
+};
+
+function GuidedOnboardingAndForge() {
+  const { projectId, datasetId, currentProject, mode } = useCompleteLab();
+  const [goal, setGoal] = useState(currentProject?.objective ?? "");
+  const [target, setTarget] = useState("");
+  const [onboarding, setOnboarding] = useState<OnboardingResult>();
+  const [block, setBlock] = useState("conv1d");
+  const [algorithm, setAlgorithm] = useState<Record<string, unknown>>();
+  const [forgeResult, setForgeResult] = useState<Record<string, unknown>>();
+  const [researchDraft, setResearchDraft] = useState<Record<string, unknown>>();
+  const [busy, setBusy] = useState<"onboarding" | "validate" | "execute" | "draft">();
+  const [error, setError] = useState<string>();
+
+  async function onboard() {
+    setBusy("onboarding"); setError(undefined);
+    try {
+      setOnboarding(await labJson<OnboardingResult>("/lab/gpt/onboarding", { method: "POST", body: JSON.stringify({ project_id: projectId ?? null, goal, target: target || null, sensing_geometry: null, deployment_constraints: null }) }));
+    } catch (caught) { setError(readableError(caught)); } finally { setBusy(undefined); }
+  }
+  function spec() {
+    const task = currentProject?.task_type ?? "classification";
+    return { name: "Forge candidate", task_type: task, preprocessing: ["scaling"], blocks: [{ type: block, width: 24, depth: 1, kernel_size: 3, channels: block === "gaussian_channels" ? 4 : null }], loss: task === "classification" ? "cross_entropy" : "mse", optimizer: "adamw", scheduler: "reduce_on_plateau", uncertainty_ensemble: 1, epochs: 8, batch_size: 64, seed: 42 };
+  }
+  async function validateForge() {
+    setBusy("validate"); setError(undefined);
+    try { setAlgorithm(await labJson<Record<string, unknown>>("/lab/forge/validate", { method: "POST", body: JSON.stringify(spec()) })); } catch (caught) { setError(readableError(caught)); } finally { setBusy(undefined); }
+  }
+  async function executeForge() {
+    if (!datasetId) return;
+    setBusy("execute"); setError(undefined);
+    try { setForgeResult(await labJson<Record<string, unknown>>("/lab/forge/execute", { method: "POST", body: JSON.stringify({ project_id: projectId ?? null, dataset_id: datasetId, spec: spec() }) })); } catch (caught) { setError(readableError(caught)); } finally { setBusy(undefined); }
+  }
+  async function storeDraft() {
+    setBusy("draft"); setError(undefined);
+    try { setResearchDraft(await labJson<Record<string, unknown>>("/lab/forge/research-draft", { method: "POST", body: JSON.stringify({ title: "Research architecture candidate", algorithm_description: goal || "A proposed architecture requiring human review.", pseudocode: "review hypothesis; implement in sandbox; test shapes; run shuffled labels", mathematical_objective: "Minimize validation loss without access to held-out test data.", expected_benefits: ["Hypothesis only"], falsification_tests: ["Shuffled-label control", "Grouped split stability"], proposed_unit_tests: ["Tensor shape test", "Deterministic seed test"], source_code_draft: "# Intentionally never executed by EvoLens" }) })); } catch (caught) { setError(readableError(caught)); } finally { setBusy(undefined); }
+  }
+
+  return <section className="section scientist-onboarding"><SectionHeading eyebrow="Goal → cautious plan → trusted execution" title="Guided onboarding and Algorithm Forge" description="GPT can structure a proposal. The Forge can compile only declarative, trusted components; arbitrary research source remains stored and non-executable."/>
+    {error && <Notice tone="error">{error}</Notice>}
+    <div className="grid-2">
+      <Card><div className="card-header"><div><h3>GPT-5.6 guided onboarding</h3><p>Live when a server key exists; otherwise unmistakably labeled sample state.</p></div><Badge tone="accent">Approval required</Badge></div><div className="card-body lab-form"><div className="field"><label htmlFor="scientist-goal">Scientific sensing goal</label><textarea className="textarea" id="scientist-goal" minLength={10} onChange={(event) => setGoal(event.target.value)} placeholder="Classify ... using paired spectra and ... ground truth" value={goal}/></div><div className="field"><label htmlFor="scientist-target">Target or outcome</label><input className="input" id="scientist-target" onChange={(event) => setTarget(event.target.value)} placeholder="Optional if described above" value={target}/></div><Button disabled={goal.trim().length < 10 || busy !== undefined} icon="scientist" onClick={() => void onboard()}>{busy === "onboarding" ? <LoadingDots label="Structuring cautious draft"/> : "Create onboarding draft"}</Button>{onboarding && <div className="structured-draft"><div><Badge tone={onboarding.mode === "live" ? "success" : "warning"}>{onboarding.label}</Badge><code>{onboarding.model}{onboarding.response_id ? ` · ${onboarding.response_id}` : ""}</code></div><pre>{JSON.stringify(onboarding.draft, null, 2)}</pre><Notice tone="warning">Model-authored proposal, not a measured result. Review and approve before creating experiments.</Notice></div>}</div></Card>
+      <Card><div className="card-header"><div><h3>Declarative Algorithm Forge</h3><p>Trusted registry compiler with bounded depth, width, epochs, and batch size.</p></div><Badge tone={mode === "expert" ? "accent" : "neutral"}>{mode} mode</Badge></div><div className="card-body lab-form"><div className="field"><label htmlFor="forge-block">Primary block</label><select className="select" id="forge-block" onChange={(event) => setBlock(event.target.value)} value={block}><option value="conv1d">1D spectral CNN</option><option value="conv2d">2D patch CNN</option><option value="conv3d">3D cube CNN</option><option value="gaussian_channels">Differentiable Gaussian channels</option><option value="mlp">MLP</option><option value="pls">PLS / linear fallback</option></select></div><div className="card-footer-inline"><Button disabled={busy !== undefined} icon="check" onClick={() => void validateForge()} variant="secondary">{busy === "validate" ? "Validating…" : "Validate spec"}</Button><Button disabled={!algorithm || !datasetId || busy !== undefined} icon="play" onClick={() => void executeForge()}>{busy === "execute" ? <LoadingDots label="Executing trusted pipeline"/> : "Execute trusted spec"}</Button></div>{algorithm && <div className="result-json"><code>{JSON.stringify(algorithm, null, 2)}</code></div>}{forgeResult && <Notice><strong>Trusted experiment completed.</strong> The result came from an internal implementation, not generated source code.</Notice>}<div className="divider"/><Badge tone="warning">Research implementation draft<br/>Human review and sandbox validation required</Badge><p className="body-copy">Ideas outside the registry can be recorded for expert review, but this endpoint has no import, eval, subprocess, or training path.</p><Button disabled={busy !== undefined} icon="shield" onClick={() => void storeDraft()} variant="ghost">{busy === "draft" ? "Storing without execution…" : "Store non-executable research draft"}</Button>{researchDraft && <Notice tone="warning">Status: {String(researchDraft.status)} · executable: {String(researchDraft.executable)}</Notice>}</div></Card>
+    </div>
+  </section>;
+}
 
 export default function ScientistPage() {
   const {
@@ -21,9 +78,10 @@ export default function ScientistPage() {
   }
 
   return <LabShell>
-    <div className="page-header"><div className="page-header-main"><div className="eyebrow">Stage 05 · GPT-5.6 scientist</div><h1>Turn measured failures into testable ideas.</h1><p>This is an evidence-grounded experimental workflow—not a chatbot. The model can propose a hypothesis; EvoLens validates the schema and deterministic code produces every measurement.</p></div><div className="page-actions"><Button disabled={!selectedCandidate||action!==undefined||(dataset?.kind==="uploaded"&&!privateSummaryApproved)} icon="spark" onClick={()=>void perform("request",requestScientist)}>{action==="request"?"Building evidence package…":hasProposal?"Request another proposal":"Request scientist proposal"}</Button></div></div>
+    <div className="page-header"><div className="page-header-main"><div className="eyebrow">Stage 08 · GPT-5.6 scientist</div><h1>Turn measured failures into testable ideas.</h1><p>This is an evidence-grounded experimental workflow—not a chatbot. The model can propose a hypothesis; EvoLens validates the schema and deterministic code produces every measurement.</p></div><div className="page-actions"><Button disabled={!selectedCandidate||action!==undefined||(dataset?.kind==="uploaded"&&!privateSummaryApproved)} icon="spark" onClick={()=>void perform("request",requestScientist)}>{action==="request"?"Building evidence package…":hasProposal?"Request another proposal":"Request scientist proposal"}</Button></div></div>
     {error && <Notice tone="error"><div>{error} <button className="inline-button" onClick={clearError}>Dismiss</button></div></Notice>}
     <div className="science-boundary"><div><Icon name="shield"/><span><strong>Hard boundary</strong><small>Model output is a proposal, never a metric. Raw private spectra and held-out test records are excluded.</small></span></div><Badge tone="success">Structured outputs · allowlisted</Badge></div>
+    <GuidedOnboardingAndForge/>
     {dataset?.kind === "uploaded" && <label className="private-consent"><input checked={privateSummaryApproved} onChange={(event)=>setPrivateSummaryApproved(event.target.checked)} type="checkbox"/><span><strong>Approve compact private evidence for GPT</strong><small>I understand that aggregate metrics, candidate summaries, and robustness results—not raw spectra or target records—will be sent to the configured OpenAI API.</small></span></label>}
 
     {!selectedCandidate ? <Card><EmptyState icon="scientist" title="Measured evidence is required" description="Complete a run and select a candidate before asking the scientist to propose an experiment." action={<Link className="button button-primary" href="/">Open Launch Laboratory</Link>}/></Card> : <div className="scientist-flow">

@@ -178,3 +178,77 @@ explicitly identified as source metadata.
   objectives. The held-out test score never participates in ranking.
 - Public licenses are dataset-specific. EvoLens source code is MIT; that does not relicense
   HYPSO-1, OSSL components, user uploads, OpenAI services, or future physical designs.
+
+## 2026-07-18 — Complete local laboratory continuation
+
+- Re-audited commit `4663152` and exercised the inherited HYPSO winner through arena,
+  candidate, spatial view, deterministic ablation, offline GPT proposal, and export before
+  extending it. The measured validation/test gaps remained visible.
+- Added safe inspection and explicit mapping for tables, matrices, and cubes across
+  CSV/TSV, NumPy, ENVI, HDF5, NetCDF, MATLAB, TIFF/GeoTIFF, and zipped Zarr. Canonical NPZ
+  provenance now persists wavelength unit/status rather than being ignored as unknown arrays.
+- Added the complete classical/neural registry, validation-only automatic comparison,
+  PyTorch deterministic training safeguards, all requested independent channel-discovery
+  routes, verification battery, compatibility-gated inference, persistent lifecycle tables,
+  GPT onboarding/budgets/connection test, and trusted Algorithm Forge boundary.
+- Expanded the UI from six showcase stages to Home, Projects, Data, Design, Model,
+  Verification, Inference, Scientist, Export, and Settings while preserving direct access
+  to the established NSGA-II/candidate/spatial judge views. Browser route context persists
+  locally; scientific records persist through SQLModel.
+- Consulted the current official GPT-5.6 model guidance. Preserved explicit `gpt-5.6-sol`,
+  Responses API structured outputs, intentional reasoning effort, and server-only secret
+  handling. Price estimates remain null unless user-configured current rates exist.
+- Recovered from intermittent macOS cloud-backed file reads by preserving the original
+  environment under `.evolens/venv-backup-20260718`, creating a clean external venv, and
+  linking ignored `.venv` to it. Reused stored hashes for immutable showcase artifacts so
+  normal API startup does not re-read them.
+- Preserved two stale duplicate untracked files under
+  `.evolens/recovered-audit/duplicate-files/` after comparing them with canonical files.
+- Added focused executable tests for all documented import containers, table/cube mapping,
+  neural tensor shapes, Gaussian constraints, validation/test selection isolation, every
+  independent channel method, inference compatibility, verification split reuse, offline
+  GPT state, and Forge non-execution. The focused suite passed 18 tests before final gates.
+- Added persistent local start/stop/status scripts and the requested product, scientific,
+  import, model, channel, verification, inference, GPT, Forge, and local-run documentation.
+
+### Continuation acceptance evidence
+
+- `make test` — 44 passed in 8.57 seconds. The two warnings are an upstream
+  Starlette/httpx deprecation and an intentionally difficult small-split sklearn metric
+  case; neither is a failed check.
+- `make check` — Ruff, formatting, strict mypy, ESLint, TypeScript, and the Next.js
+  production build passed. The production build prerendered all 15 pages, including the
+  complete Project → Data → Design → Model → Verification → Inference lifecycle.
+- Browser acceptance created a persistent HYPSO project, trained a fixed logistic
+  regression without selecting on test, recovered the saved experiment after a full route
+  reload, and ran the post-selection verification battery. The UI reported no split/index
+  overlap, no cross-partition duplicate spectra, held-out bootstrap CI 0.905–0.929, and the
+  physical-readiness field remained **Not evaluated**.
+- Browser inference used an ignored eight-sample fixture derived from the tracked HYPSO
+  artifact. The compatibility gate reported an exact wavelength match, zero grid shift,
+  eight predictions with probabilities/entropy, zero practical OOD flags, and a local CSV
+  download. The fixture and output remain under ignored `.evolens` runtime state.
+- Browser QA also ran mutual-information channel discovery with the held-out test visibly
+  sealed, produced the unmistakable **Offline onboarding sample — live GPT-5.6 disabled**
+  label, validated a bounded trusted Forge specification, and stored a research draft with
+  `executable: false`. Browser error/warning logs were empty.
+- A 390 × 844 responsive pass measured `scrollWidth == clientWidth == 390`; the mobile
+  home flow had no horizontal overflow. The viewport override was reset after the check.
+- The production launcher audit caught a real Next.js standalone mismatch: `next start`
+  exited when `output: standalone` was active. `make start` now copies only the freshly
+  generated static assets into the standalone bundle, launches its generated server, and
+  passes both recorded-PID and HTTP health checks.
+- `git diff --check`, `pip check`, shell syntax checks, and `npm audit --audit-level=high`
+  passed; npm reported zero vulnerabilities. The secret scan found only the intentional
+  `OPENAI_API_KEY=your_real_key_here` setup placeholder, never a real credential. The only
+  unfinished-marker match was a historical audit sentence documenting the earlier scan.
+
+### Continuation decisions
+
+- Workflow pointers are stored in project settings as well as browser state. This prevents
+  a fast route transition or reload from losing the selected model or verification report,
+  while preserving unrelated project settings.
+- Local production startup uses the framework-generated standalone server. Foreground
+  `make dev` remains the hot-reload path; persistent `make start` remains the judge path.
+- The final implementation is split into two intentional commits: scientific engine/API
+  and tests first, then the connected product workflow, documentation, and local operations.

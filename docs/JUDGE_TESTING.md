@@ -59,7 +59,8 @@ Expected behavior:
 ## 3. Start the product
 
 ```bash
-make dev
+make start
+make status
 ```
 
 Open [http://localhost:3000](http://localhost:3000) and API docs at
@@ -73,6 +74,10 @@ docker compose up --build
 
 Container startup does not fetch data. Bind/mount the prepared local data and artifacts as
 documented in `DEPLOYMENT.md`.
+
+The background launcher builds both surfaces, waits for API/web health, stores logs under
+`.evolens/logs`, and leaves the product running. Use `make stop` when finished. `make dev`
+remains available for foreground hot reload.
 
 ## 4. Critical product path
 
@@ -94,6 +99,18 @@ In the UI:
 9. Refresh during/after a run and confirm persisted state returns.
 10. Export and inspect source/run manifests, response curves, limitations, lineage, and
     attribution.
+
+Then exercise the complete-lab path:
+
+11. Create a persistent project and attach one public showcase.
+12. Inspect Data Lab's full format catalog and explicit mapping/wavelength warnings.
+13. Run a bounded automatic classical comparison; confirm candidate trial rows omit test.
+14. Run Verification Lab and inspect leakage, shuffle, seed, bootstrap, robustness, and
+    physical-readiness statuses.
+15. Run exact-grid inference on a compatible local NPZ and download its prediction CSV.
+16. In Settings confirm offline/live GPT state, server-only key handling, and call budget.
+17. Validate a Forge spec and store a research draft; confirm the latter remains
+    non-executable.
 
 Do not infer success from attractive charts. Match at least one displayed metric and
 candidate hash to the downloaded backend artifact.
