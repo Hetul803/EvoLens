@@ -8,7 +8,7 @@ import { SpectralResponseChart } from "@/components/charts";
 import { Badge, Button, Card, EmptyState, Metric, Notice, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/icons";
 import { api, getNumber, getObject } from "@/lib/api";
-import type { Candidate, Channel } from "@/lib/types";
+import type { Candidate, Channel, Metrics } from "@/lib/types";
 
 function overlap(a: Channel, b: Channel) {
   const sigmaA = a.fwhm / 2.355;
@@ -26,6 +26,11 @@ function MetricSet({ candidate }: { candidate: Candidate }) {
     <Metric label="Robustness" value={format(candidate.validation.robustness)} detail="Separate objective; never blended into score"/>
     {candidate.test && <Metric label={`Final test · ${candidate.test.primaryLabel}`} value={format(candidate.test.primary)} detail="Opened once after selection was frozen"/>}
   </div>;
+}
+
+function ClassificationEvidence({ label, metrics }: { label: string; metrics?: Metrics }) {
+  if (!metrics?.perClass?.length || !metrics.confusionMatrix?.length) return null;
+  return <Card><div className="card-header"><div><h3>{label} class evidence</h3><p>Per-class precision, recall, F1, support, and confusion counts</p></div><Badge tone={label === "Held-out test" ? "warning" : "success"}>Measured</Badge></div><div className="card-body classification-evidence"><div className="class-metric-table"><div className="class-metric-head"><span>Class</span><span>Precision</span><span>Recall</span><span>F1</span><span>N</span></div>{metrics.perClass.map(item=><div key={item.label}><strong>{item.label}</strong><span>{item.precision.toFixed(3)}</span><span>{item.recall.toFixed(3)}</span><span>{item.f1.toFixed(3)}</span><span>{item.support}</span></div>)}</div><div className="confusion-block"><span>Confusion matrix · rows true / columns predicted</span><div className="confusion-grid" style={{gridTemplateColumns:`repeat(${metrics.confusionMatrix.length},1fr)`}}>{metrics.confusionMatrix.flatMap((row,rowIndex)=>row.map((value,columnIndex)=><b key={`${rowIndex}-${columnIndex}`} className={rowIndex===columnIndex?"diagonal":""}>{value}</b>))}</div></div></div></Card>;
 }
 
 export default function CandidatePage() {
@@ -66,6 +71,8 @@ export default function CandidatePage() {
     <div className="page-header"><div className="page-header-main"><div className="eyebrow">Stage 03 · Candidate eye</div><h1>A compact eye, measured from every angle.</h1><p>Inspect the selected genome, task-aware validation, final test status, response overlap, baselines, ablation evidence, and reproducibility manifest.</p></div><div className="page-actions"><select aria-label="Select candidate" className="select candidate-select-control" value={selectedCandidate.id} onChange={(event)=>selectCandidate(event.target.value)}>{candidates.map(candidate=><option value={candidate.id} key={candidate.id}>#{candidate.rank} · {candidate.id}</option>)}</select><Link className="button button-primary" href="/vision">See through this eye <Icon name="arrow"/></Link></div></div>
     <div className="candidate-identity"><div><span className="candidate-aperture"><Icon name="eye" size={28}/></span><div><span>Selected Pareto candidate</span><h2>{selectedCandidate.id}</h2><code>{selectedCandidate.genomeHash}</code></div></div><div className="candidate-tags"><Badge tone="success">Rank #{selectedCandidate.rank}</Badge><Badge tone="accent">{selectedCandidate.channels.length} channels</Badge><Badge>{source === "precomputed" ? "Real public · reproducible" : "Live measured"}</Badge></div></div>
     <MetricSet candidate={selectedCandidate}/>
+
+    {selectedCandidate.validation.task === "classification" && <section className="section grid-2"><ClassificationEvidence label="Validation" metrics={selectedCandidate.validation}/><ClassificationEvidence label="Held-out test" metrics={selectedCandidate.test}/></section>}
 
     <section className="section split-main">
       <Card><div className="card-header"><div><h3>Spectral response geometry</h3><p>Normalized Gaussian channels sampled over the source wavelength grid</p></div><Badge>Genome v1</Badge></div><div className="card-body"><SpectralResponseChart candidate={selectedCandidate} dataset={dataset}/>{!dataset?.wavelengthVerified&&<Notice tone="warning">Band-index sensor design · not yet hardware-ready · exact wavelength calibration required.</Notice>}<div className="channel-legend">{selectedCandidate.channels.map(channel=><div className="channel-pill" key={channel.id}><i style={{color:channel.color,background:channel.color}}/><strong>{channel.id}</strong><span>{channel.center.toFixed(1)} {spectralUnit} · {channel.fwhm.toFixed(1)} FWHM</span></div>)}</div></div></Card>

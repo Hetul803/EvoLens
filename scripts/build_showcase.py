@@ -22,6 +22,7 @@ SHOWCASES: dict[str, dict[str, Any]] = {
                 "task_type": "classification",
                 "target_index": 0,
                 "target_name": "sea / land / cloud",
+                "target_labels": ["sea", "land", "cloud"],
                 "primary_metric": "balanced_accuracy",
             },
             "split": {"strategy": "metadata_prescribed", "seed": 5601},

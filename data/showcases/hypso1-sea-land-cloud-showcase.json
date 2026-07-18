@@ -94,15 +94,105 @@
         "test_metrics": {
           "accuracy": 0.8055555555555556,
           "balanced_accuracy": 0.8055555555555555,
+          "class_labels": [
+            "sea",
+            "land",
+            "cloud"
+          ],
+          "confusion_matrix": [
+            [
+              598,
+              0,
+              2
+            ],
+            [
+              47,
+              406,
+              147
+            ],
+            [
+              64,
+              90,
+              446
+            ]
+          ],
           "f1_macro": 0.800331329262165,
           "log_loss": 0.6271729577715814,
+          "per_class": [
+            {
+              "f1": 0.9136745607333843,
+              "label": "sea",
+              "precision": 0.843441466854725,
+              "recall": 0.9966666666666667,
+              "support": 600
+            },
+            {
+              "f1": 0.7408759124087592,
+              "label": "land",
+              "precision": 0.8185483870967742,
+              "recall": 0.6766666666666666,
+              "support": 600
+            },
+            {
+              "f1": 0.7464435146443514,
+              "label": "cloud",
+              "precision": 0.7495798319327731,
+              "recall": 0.7433333333333333,
+              "support": 600
+            }
+          ],
           "roc_auc": 0.9360719907407408
         },
         "validation_metrics": {
           "accuracy": 0.8355555555555556,
           "balanced_accuracy": 0.8355555555555556,
+          "class_labels": [
+            "sea",
+            "land",
+            "cloud"
+          ],
+          "confusion_matrix": [
+            [
+              590,
+              10,
+              0
+            ],
+            [
+              1,
+              598,
+              1
+            ],
+            [
+              18,
+              266,
+              316
+            ]
+          ],
           "f1_macro": 0.8255382391963706,
           "log_loss": 0.47763868826527495,
+          "per_class": [
+            {
+              "f1": 0.9760132340777502,
+              "label": "sea",
+              "precision": 0.9688013136288999,
+              "recall": 0.9833333333333333,
+              "support": 600
+            },
+            {
+              "f1": 0.8113975576662144,
+              "label": "land",
+              "precision": 0.6842105263157895,
+              "recall": 0.9966666666666667,
+              "support": 600
+            },
+            {
+              "f1": 0.6892039258451472,
+              "label": "cloud",
+              "precision": 0.9968454258675079,
+              "recall": 0.5266666666666666,
+              "support": 600
+            }
+          ],
           "roc_auc": 0.9893178240740741
         }
       },
@@ -148,16 +238,245 @@
         "test_metrics": {
           "accuracy": 0.8477777777777777,
           "balanced_accuracy": 0.8477777777777779,
+          "class_labels": [
+            "sea",
+            "land",
+            "cloud"
+          ],
+          "confusion_matrix": [
+            [
+              599,
+              0,
+              1
+            ],
+            [
+              46,
+              411,
+              143
+            ],
+            [
+              61,
+              23,
+              516
+            ]
+          ],
           "f1_macro": 0.8437744509426762,
           "log_loss": 0.5047911826308029,
+          "per_class": [
+            {
+              "f1": 0.9173047473200613,
+              "label": "sea",
+              "precision": 0.8484419263456091,
+              "recall": 0.9983333333333333,
+              "support": 600
+            },
+            {
+              "f1": 0.7949709864603481,
+              "label": "land",
+              "precision": 0.9470046082949308,
+              "recall": 0.685,
+              "support": 600
+            },
+            {
+              "f1": 0.819047619047619,
+              "label": "cloud",
+              "precision": 0.7818181818181819,
+              "recall": 0.86,
+              "support": 600
+            }
+          ],
           "roc_auc": 0.9440402777777779
         },
         "validation_metrics": {
           "accuracy": 0.8305555555555556,
           "balanced_accuracy": 0.8305555555555556,
+          "class_labels": [
+            "sea",
+            "land",
+            "cloud"
+          ],
+          "confusion_matrix": [
+            [
+              587,
+              13,
+              0
+            ],
+            [
+              0,
+              599,
+              1
+            ],
+            [
+              19,
+              272,
+              309
+            ]
+          ],
           "f1_macro": 0.8199548368233245,
           "log_loss": 0.36987473125952336,
+          "per_class": [
+            {
+              "f1": 0.9734660033167496,
+              "label": "sea",
+              "precision": 0.9686468646864687,
+              "recall": 0.9783333333333334,
+              "support": 600
+            },
+            {
+              "f1": 0.807277628032345,
+              "label": "land",
+              "precision": 0.6776018099547512,
+              "recall": 0.9983333333333333,
+              "support": 600
+            },
+            {
+              "f1": 0.6791208791208792,
+              "label": "cloud",
+              "precision": 0.9967741935483871,
+              "recall": 0.515,
+              "support": 600
+            }
+          ],
           "roc_auc": 0.9911333333333333
+        }
+      },
+      {
+        "genome": {
+          "channel_count": 3,
+          "channels": [
+            {
+              "center": 460.0,
+              "exposure": 1.0,
+              "fwhm": 35.0
+            },
+            {
+              "center": 550.0,
+              "exposure": 1.0,
+              "fwhm": 35.0
+            },
+            {
+              "center": 640.0,
+              "exposure": 1.0,
+              "fwhm": 35.0
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 5601,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            404.63718049,
+            801.95917633
+          ]
+        },
+        "genome_hash": "b6bcd602f84cd97d8857b8cbf2261a7703099d229c568dc48aa9eeece670082c",
+        "kind": "rgb_like",
+        "name": "RGB-like",
+        "note": "Conventional broad visible proxy, available only for verified/declared nm axes.",
+        "repeated_validation_scores": [],
+        "test_metrics": {
+          "accuracy": 0.8294444444444444,
+          "balanced_accuracy": 0.8294444444444444,
+          "class_labels": [
+            "sea",
+            "land",
+            "cloud"
+          ],
+          "confusion_matrix": [
+            [
+              499,
+              78,
+              23
+            ],
+            [
+              14,
+              449,
+              137
+            ],
+            [
+              8,
+              47,
+              545
+            ]
+          ],
+          "f1_macro": 0.8301439613956766,
+          "log_loss": 0.4908926538183901,
+          "per_class": [
+            {
+              "f1": 0.8902765388046388,
+              "label": "sea",
+              "precision": 0.9577735124760077,
+              "recall": 0.8316666666666667,
+              "support": 600
+            },
+            {
+              "f1": 0.7649063032367973,
+              "label": "land",
+              "precision": 0.7822299651567944,
+              "recall": 0.7483333333333333,
+              "support": 600
+            },
+            {
+              "f1": 0.8352490421455939,
+              "label": "cloud",
+              "precision": 0.7730496453900709,
+              "recall": 0.9083333333333333,
+              "support": 600
+            }
+          ],
+          "roc_auc": 0.9285125
+        },
+        "validation_metrics": {
+          "accuracy": 0.6111111111111112,
+          "balanced_accuracy": 0.611111111111111,
+          "class_labels": [
+            "sea",
+            "land",
+            "cloud"
+          ],
+          "confusion_matrix": [
+            [
+              457,
+              143,
+              0
+            ],
+            [
+              2,
+              598,
+              0
+            ],
+            [
+              302,
+              253,
+              45
+            ]
+          ],
+          "f1_macro": 0.5204711952411294,
+          "log_loss": 0.7272316020871623,
+          "per_class": [
+            {
+              "f1": 0.671565025716385,
+              "label": "sea",
+              "precision": 0.6005256241787122,
+              "recall": 0.7616666666666667,
+              "support": 600
+            },
+            {
+              "f1": 0.7503136762860728,
+              "label": "land",
+              "precision": 0.6016096579476862,
+              "recall": 0.9966666666666667,
+              "support": 600
+            },
+            {
+              "f1": 0.13953488372093023,
+              "label": "cloud",
+              "precision": 1.0,
+              "recall": 0.075,
+              "support": 600
+            }
+          ],
+          "roc_auc": 0.9538583333333334
         }
       },
       {
@@ -208,15 +527,105 @@
         "test_metrics": {
           "accuracy": 0.81,
           "balanced_accuracy": 0.8099999999999999,
+          "class_labels": [
+            "sea",
+            "land",
+            "cloud"
+          ],
+          "confusion_matrix": [
+            [
+              599,
+              0,
+              1
+            ],
+            [
+              48,
+              408,
+              144
+            ],
+            [
+              65,
+              84,
+              451
+            ]
+          ],
           "f1_macro": 0.8048477017856657,
           "log_loss": 0.5930228064318677,
+          "per_class": [
+            {
+              "f1": 0.913109756097561,
+              "label": "sea",
+              "precision": 0.8412921348314607,
+              "recall": 0.9983333333333333,
+              "support": 600
+            },
+            {
+              "f1": 0.7472527472527473,
+              "label": "land",
+              "precision": 0.8292682926829268,
+              "recall": 0.68,
+              "support": 600
+            },
+            {
+              "f1": 0.754180602006689,
+              "label": "cloud",
+              "precision": 0.7567114093959731,
+              "recall": 0.7516666666666667,
+              "support": 600
+            }
+          ],
           "roc_auc": 0.933832175925926
         },
         "validation_metrics": {
           "accuracy": 0.9255555555555556,
           "balanced_accuracy": 0.9255555555555556,
+          "class_labels": [
+            "sea",
+            "land",
+            "cloud"
+          ],
+          "confusion_matrix": [
+            [
+              595,
+              5,
+              0
+            ],
+            [
+              1,
+              571,
+              28
+            ],
+            [
+              19,
+              81,
+              500
+            ]
+          ],
           "f1_macro": 0.9248203406514971,
           "log_loss": 0.2628271739444836,
+          "per_class": [
+            {
+              "f1": 0.9794238683127572,
+              "label": "sea",
+              "precision": 0.967479674796748,
+              "recall": 0.9916666666666667,
+              "support": 600
+            },
+            {
+              "f1": 0.9085123309466985,
+              "label": "land",
+              "precision": 0.8691019786910198,
+              "recall": 0.9516666666666667,
+              "support": 600
+            },
+            {
+              "f1": 0.8865248226950354,
+              "label": "cloud",
+              "precision": 0.946969696969697,
+              "recall": 0.8333333333333334,
+              "support": 600
+            }
+          ],
           "roc_auc": 0.9890569444444445
         }
       },
@@ -262,15 +671,105 @@
         "test_metrics": {
           "accuracy": 0.7638888888888888,
           "balanced_accuracy": 0.7638888888888888,
+          "class_labels": [
+            "sea",
+            "land",
+            "cloud"
+          ],
+          "confusion_matrix": [
+            [
+              599,
+              0,
+              1
+            ],
+            [
+              53,
+              359,
+              188
+            ],
+            [
+              67,
+              116,
+              417
+            ]
+          ],
           "f1_macro": 0.755904367180325,
           "log_loss": 0.8343484522428486,
+          "per_class": [
+            {
+              "f1": 0.9082638362395754,
+              "label": "sea",
+              "precision": 0.8331015299026425,
+              "recall": 0.9983333333333333,
+              "support": 600
+            },
+            {
+              "f1": 0.6679069767441861,
+              "label": "land",
+              "precision": 0.7557894736842106,
+              "recall": 0.5983333333333334,
+              "support": 600
+            },
+            {
+              "f1": 0.6915422885572139,
+              "label": "cloud",
+              "precision": 0.6881188118811881,
+              "recall": 0.695,
+              "support": 600
+            }
+          ],
           "roc_auc": 0.9173696759259259
         },
         "validation_metrics": {
           "accuracy": 0.9344444444444444,
           "balanced_accuracy": 0.9344444444444444,
+          "class_labels": [
+            "sea",
+            "land",
+            "cloud"
+          ],
+          "confusion_matrix": [
+            [
+              596,
+              4,
+              0
+            ],
+            [
+              2,
+              578,
+              20
+            ],
+            [
+              18,
+              74,
+              508
+            ]
+          ],
           "f1_macro": 0.9337848477859961,
           "log_loss": 0.40320174287260774,
+          "per_class": [
+            {
+              "f1": 0.9802631578947368,
+              "label": "sea",
+              "precision": 0.9675324675324676,
+              "recall": 0.9933333333333333,
+              "support": 600
+            },
+            {
+              "f1": 0.9203821656050956,
+              "label": "land",
+              "precision": 0.8810975609756098,
+              "recall": 0.9633333333333334,
+              "support": 600
+            },
+            {
+              "f1": 0.900709219858156,
+              "label": "cloud",
+              "precision": 0.9621212121212122,
+              "recall": 0.8466666666666667,
+              "support": 600
+            }
+          ],
           "roc_auc": 0.9846120370370371
         }
       }
@@ -287,12 +786,12 @@
       "latency_unit": "milliseconds per measured batch",
       "measured_batch_size": 256,
       "measured_host_cpu": "arm; macOS-26.5.2-arm64-arm-64bit",
-      "median_inference_latency": 3.593041,
-      "p95_inference_latency": 3.7883164,
+      "median_inference_latency": 3.700458,
+      "p95_inference_latency": 3.8884666,
       "peak_memory_if_measurable": null,
       "portability_status": "Portable JSON sensor specification and examples; trusted-environment model refit required",
-      "preprocessing_median_latency": 0.40275,
-      "preprocessing_p95_latency": 0.4297338,
+      "preprocessing_median_latency": 0.331042,
+      "preprocessing_p95_latency": 0.48900839999999995,
       "preprocessing_steps": [
         "Gaussian weighted spectral integration",
         "No learned feature scaling"
@@ -398,8 +897,53 @@
           "metrics": {
             "accuracy": 0.7811111111111111,
             "balanced_accuracy": 0.7811111111111111,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                599,
+                1,
+                0
+              ],
+              [
+                51,
+                549,
+                0
+              ],
+              [
+                63,
+                279,
+                258
+              ]
+            ],
             "f1_macro": 0.7607274696355892,
             "log_loss": 0.8201056040064176,
+            "per_class": [
+              {
+                "f1": 0.9124143183549124,
+                "label": "sea",
+                "precision": 0.8401122019635343,
+                "recall": 0.9983333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.768369489153254,
+                "label": "land",
+                "precision": 0.6622436670687576,
+                "recall": 0.915,
+                "support": 600
+              },
+              {
+                "f1": 0.6013986013986014,
+                "label": "cloud",
+                "precision": 1.0,
+                "recall": 0.43,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.952094212962963
           },
           "original": 0.7638888888888888,
@@ -417,8 +961,53 @@
           "metrics": {
             "accuracy": 0.8794444444444445,
             "balanced_accuracy": 0.8794444444444444,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                599,
+                0,
+                1
+              ],
+              [
+                71,
+                515,
+                14
+              ],
+              [
+                90,
+                41,
+                469
+              ]
+            ],
             "f1_macro": 0.8790664887617735,
             "log_loss": 0.8191980372070177,
+            "per_class": [
+              {
+                "f1": 0.8808823529411764,
+                "label": "sea",
+                "precision": 0.7881578947368421,
+                "recall": 0.9983333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.8910034602076125,
+                "label": "land",
+                "precision": 0.9262589928057554,
+                "recall": 0.8583333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.8653136531365314,
+                "label": "cloud",
+                "precision": 0.96900826446281,
+                "recall": 0.7816666666666666,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9755826388888887
           },
           "original": 0.7638888888888888,
@@ -436,8 +1025,53 @@
           "metrics": {
             "accuracy": 0.6816666666666666,
             "balanced_accuracy": 0.6816666666666666,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                600,
+                0,
+                0
+              ],
+              [
+                264,
+                205,
+                131
+              ],
+              [
+                131,
+                47,
+                422
+              ]
+            ],
             "f1_macro": 0.6551917412221444,
             "log_loss": 1.0782882992393859,
+            "per_class": [
+              {
+                "f1": 0.7523510971786834,
+                "label": "sea",
+                "precision": 0.6030150753768844,
+                "recall": 1.0,
+                "support": 600
+              },
+              {
+                "f1": 0.4812206572769953,
+                "label": "land",
+                "precision": 0.8134920634920635,
+                "recall": 0.3416666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.7320034692107545,
+                "label": "cloud",
+                "precision": 0.7631103074141049,
+                "recall": 0.7033333333333334,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.925385648148148
           },
           "original": 0.7638888888888888,
@@ -455,8 +1089,53 @@
           "metrics": {
             "accuracy": 0.6472222222222223,
             "balanced_accuracy": 0.6472222222222223,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                599,
+                1,
+                0
+              ],
+              [
+                271,
+                170,
+                159
+              ],
+              [
+                93,
+                111,
+                396
+              ]
+            ],
             "f1_macro": 0.6125588473819897,
             "log_loss": 1.063878616874648,
+            "per_class": [
+              {
+                "f1": 0.7664747280870121,
+                "label": "sea",
+                "precision": 0.6220145379023884,
+                "recall": 0.9983333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.3854875283446712,
+                "label": "land",
+                "precision": 0.6028368794326241,
+                "recall": 0.2833333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.6857142857142857,
+                "label": "cloud",
+                "precision": 0.7135135135135136,
+                "recall": 0.66,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9008502314814816
           },
           "original": 0.7638888888888888,
@@ -467,8 +1146,53 @@
       "original_metrics": {
         "accuracy": 0.7638888888888888,
         "balanced_accuracy": 0.7638888888888888,
+        "class_labels": [
+          "sea",
+          "land",
+          "cloud"
+        ],
+        "confusion_matrix": [
+          [
+            599,
+            0,
+            1
+          ],
+          [
+            53,
+            359,
+            188
+          ],
+          [
+            67,
+            116,
+            417
+          ]
+        ],
         "f1_macro": 0.755904367180325,
         "log_loss": 0.8343484522428486,
+        "per_class": [
+          {
+            "f1": 0.9082638362395754,
+            "label": "sea",
+            "precision": 0.8331015299026425,
+            "recall": 0.9983333333333333,
+            "support": 600
+          },
+          {
+            "f1": 0.6679069767441861,
+            "label": "land",
+            "precision": 0.7557894736842106,
+            "recall": 0.5983333333333334,
+            "support": 600
+          },
+          {
+            "f1": 0.6915422885572139,
+            "label": "cloud",
+            "precision": 0.6881188118811881,
+            "recall": 0.695,
+            "support": 600
+          }
+        ],
         "roc_auc": 0.9173696759259259
       },
       "original_primary_score": 0.7638888888888888,
@@ -497,8 +1221,53 @@
           "metrics": {
             "accuracy": 0.7638888888888888,
             "balanced_accuracy": 0.7638888888888888,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                599,
+                0,
+                1
+              ],
+              [
+                53,
+                358,
+                189
+              ],
+              [
+                67,
+                115,
+                418
+              ]
+            ],
             "f1_macro": 0.755868264668277,
             "log_loss": 0.8349088970746513,
+            "per_class": [
+              {
+                "f1": 0.9082638362395754,
+                "label": "sea",
+                "precision": 0.8331015299026425,
+                "recall": 0.9983333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.6672879776328052,
+                "label": "land",
+                "precision": 0.7568710359408034,
+                "recall": 0.5966666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.6920529801324503,
+                "label": "cloud",
+                "precision": 0.6875,
+                "recall": 0.6966666666666667,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9173902777777778
           },
           "original": 0.7638888888888888,
@@ -510,8 +1279,53 @@
           "metrics": {
             "accuracy": 0.7611111111111111,
             "balanced_accuracy": 0.7611111111111111,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                599,
+                0,
+                1
+              ],
+              [
+                53,
+                356,
+                191
+              ],
+              [
+                69,
+                116,
+                415
+              ]
+            ],
             "f1_macro": 0.752907722990482,
             "log_loss": 0.8364054557728042,
+            "per_class": [
+              {
+                "f1": 0.906888720666162,
+                "label": "sea",
+                "precision": 0.8307905686546463,
+                "recall": 0.9983333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.664179104477612,
+                "label": "land",
+                "precision": 0.7542372881355932,
+                "recall": 0.5933333333333334,
+                "support": 600
+              },
+              {
+                "f1": 0.6876553438276719,
+                "label": "cloud",
+                "precision": 0.6836902800658978,
+                "recall": 0.6916666666666667,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9169011574074074
           },
           "original": 0.7638888888888888,
@@ -559,7 +1373,7 @@
     },
     "selected": {
       "cache_hit": false,
-      "cache_key": "536008ee8330b0825db84bc7a54773173803dccfaeb667b63b43d783b54a64c9",
+      "cache_key": "172fb70f6120f4f06205c4034d7b27f7d2b23194815ca1790eb5ff7fa3f2e781",
       "genome": {
         "channel_count": 4,
         "channels": [
@@ -601,15 +1415,105 @@
       "test_metrics": {
         "accuracy": 0.7638888888888888,
         "balanced_accuracy": 0.7638888888888888,
+        "class_labels": [
+          "sea",
+          "land",
+          "cloud"
+        ],
+        "confusion_matrix": [
+          [
+            599,
+            0,
+            1
+          ],
+          [
+            53,
+            359,
+            188
+          ],
+          [
+            67,
+            116,
+            417
+          ]
+        ],
         "f1_macro": 0.755904367180325,
         "log_loss": 0.8343484522428486,
+        "per_class": [
+          {
+            "f1": 0.9082638362395754,
+            "label": "sea",
+            "precision": 0.8331015299026425,
+            "recall": 0.9983333333333333,
+            "support": 600
+          },
+          {
+            "f1": 0.6679069767441861,
+            "label": "land",
+            "precision": 0.7557894736842106,
+            "recall": 0.5983333333333334,
+            "support": 600
+          },
+          {
+            "f1": 0.6915422885572139,
+            "label": "cloud",
+            "precision": 0.6881188118811881,
+            "recall": 0.695,
+            "support": 600
+          }
+        ],
         "roc_auc": 0.9173696759259259
       },
       "validation_metrics": {
         "accuracy": 0.9344444444444444,
         "balanced_accuracy": 0.9344444444444444,
+        "class_labels": [
+          "sea",
+          "land",
+          "cloud"
+        ],
+        "confusion_matrix": [
+          [
+            596,
+            4,
+            0
+          ],
+          [
+            2,
+            578,
+            20
+          ],
+          [
+            18,
+            74,
+            508
+          ]
+        ],
         "f1_macro": 0.9337848477859961,
         "log_loss": 0.40320174287260774,
+        "per_class": [
+          {
+            "f1": 0.9802631578947368,
+            "label": "sea",
+            "precision": 0.9675324675324676,
+            "recall": 0.9933333333333333,
+            "support": 600
+          },
+          {
+            "f1": 0.9203821656050956,
+            "label": "land",
+            "precision": 0.8810975609756098,
+            "recall": 0.9633333333333334,
+            "support": 600
+          },
+          {
+            "f1": 0.900709219858156,
+            "label": "cloud",
+            "precision": 0.9621212121212122,
+            "recall": 0.8466666666666667,
+            "support": 600
+          }
+        ],
         "roc_auc": 0.9846120370370371
       }
     },
@@ -37194,7 +38098,7 @@
     "machine": "arm64",
     "packages": {
       "evolens": "0.1.0",
-      "numpy": "2.2.6",
+      "numpy": "workspace",
       "pandas": "2.3.3",
       "scikit-learn": "1.9.0",
       "scipy": "1.18.0"
@@ -37367,7 +38271,7 @@
         "crowding_distance": null,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "87ce9cb3d40b31b47c269a2d6bf7a6891de93e7478cfc83d818b7112409b0d79",
+          "cache_key": "5d0cd6e17faed7558196af000767bdfea289c8f25dd228b38987457c744e4457",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -37410,8 +38314,53 @@
           "validation_metrics": {
             "accuracy": 0.9116666666666666,
             "balanced_accuracy": 0.9116666666666666,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                592,
+                8,
+                0
+              ],
+              [
+                1,
+                514,
+                85
+              ],
+              [
+                24,
+                41,
+                535
+              ]
+            ],
             "f1_macro": 0.9112847386326827,
             "log_loss": 0.3994156211394234,
+            "per_class": [
+              {
+                "f1": 0.9728841413311422,
+                "label": "sea",
+                "precision": 0.9594813614262561,
+                "recall": 0.9866666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.883920894239037,
+                "label": "land",
+                "precision": 0.9129662522202486,
+                "recall": 0.8566666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.8770491803278688,
+                "label": "cloud",
+                "precision": 0.8629032258064516,
+                "recall": 0.8916666666666667,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9766215277777778
           }
         },
@@ -37460,7 +38409,7 @@
         "crowding_distance": null,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "aa095626ce878021a8686144630bf995b4a3382e4a3c211f58f913f5bbce6e79",
+          "cache_key": "727f270c1cc3153a7a3c5640c20c0c0a23afcd7c32fefde828ef71aa14e8d6ac",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -37503,8 +38452,53 @@
           "validation_metrics": {
             "accuracy": 0.9261111111111111,
             "balanced_accuracy": 0.9261111111111111,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                592,
+                8,
+                0
+              ],
+              [
+                1,
+                512,
+                87
+              ],
+              [
+                18,
+                19,
+                563
+              ]
+            ],
             "f1_macro": 0.9258462057034013,
             "log_loss": 0.209659741685832,
+            "per_class": [
+              {
+                "f1": 0.9777043765483072,
+                "label": "sea",
+                "precision": 0.9689034369885434,
+                "recall": 0.9866666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.8990342405618964,
+                "label": "land",
+                "precision": 0.9499072356215214,
+                "recall": 0.8533333333333334,
+                "support": 600
+              },
+              {
+                "f1": 0.9008,
+                "label": "cloud",
+                "precision": 0.8661538461538462,
+                "recall": 0.9383333333333334,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9880627314814815
           }
         },
@@ -37553,7 +38547,7 @@
         "crowding_distance": null,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "6f256d23cf4734cd83c9440e37698c428b2db027d40a6dc5e22163d526e8303a",
+          "cache_key": "e73290ae9b0a46824dc8458ed6cadace4ce62ea15adee756a91ced4327ebeeb3",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -37596,8 +38590,53 @@
           "validation_metrics": {
             "accuracy": 0.8311111111111111,
             "balanced_accuracy": 0.831111111111111,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                586,
+                14,
+                0
+              ],
+              [
+                0,
+                599,
+                1
+              ],
+              [
+                24,
+                265,
+                311
+              ]
+            ],
             "f1_macro": 0.8203891296569555,
             "log_loss": 0.3968188137365827,
+            "per_class": [
+              {
+                "f1": 0.968595041322314,
+                "label": "sea",
+                "precision": 0.9606557377049181,
+                "recall": 0.9766666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.8105548037889039,
+                "label": "land",
+                "precision": 0.6822323462414579,
+                "recall": 0.9983333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.6820175438596491,
+                "label": "cloud",
+                "precision": 0.9967948717948718,
+                "recall": 0.5183333333333333,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9883564814814815
           }
         },
@@ -37646,7 +38685,7 @@
         "crowding_distance": null,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "536008ee8330b0825db84bc7a54773173803dccfaeb667b63b43d783b54a64c9",
+          "cache_key": "172fb70f6120f4f06205c4034d7b27f7d2b23194815ca1790eb5ff7fa3f2e781",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -37689,8 +38728,53 @@
           "validation_metrics": {
             "accuracy": 0.9344444444444444,
             "balanced_accuracy": 0.9344444444444444,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                596,
+                4,
+                0
+              ],
+              [
+                2,
+                578,
+                20
+              ],
+              [
+                18,
+                74,
+                508
+              ]
+            ],
             "f1_macro": 0.9337848477859961,
             "log_loss": 0.40320174287260774,
+            "per_class": [
+              {
+                "f1": 0.9802631578947368,
+                "label": "sea",
+                "precision": 0.9675324675324676,
+                "recall": 0.9933333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.9203821656050956,
+                "label": "land",
+                "precision": 0.8810975609756098,
+                "recall": 0.9633333333333334,
+                "support": 600
+              },
+              {
+                "f1": 0.900709219858156,
+                "label": "cloud",
+                "precision": 0.9621212121212122,
+                "recall": 0.8466666666666667,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9846120370370371
           }
         },
@@ -37739,7 +38823,7 @@
         "crowding_distance": null,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "9bff1baf479884d49080745368fe3dce6d8909a3b843f846910713af87ff97a4",
+          "cache_key": "c6252ea094459678a5f499723527719a132cafea0e01ced6fe6e700a49779797",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -37782,8 +38866,53 @@
           "validation_metrics": {
             "accuracy": 0.9305555555555556,
             "balanced_accuracy": 0.9305555555555555,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                590,
+                10,
+                0
+              ],
+              [
+                1,
+                519,
+                80
+              ],
+              [
+                21,
+                13,
+                566
+              ]
+            ],
             "f1_macro": 0.9303454272080063,
             "log_loss": 0.21574260689427413,
+            "per_class": [
+              {
+                "f1": 0.9735973597359736,
+                "label": "sea",
+                "precision": 0.9640522875816994,
+                "recall": 0.9833333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.9089316987740805,
+                "label": "land",
+                "precision": 0.9575645756457565,
+                "recall": 0.865,
+                "support": 600
+              },
+              {
+                "f1": 0.9085072231139647,
+                "label": "cloud",
+                "precision": 0.8761609907120743,
+                "recall": 0.9433333333333334,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9872094907407408
           }
         },
@@ -37832,7 +38961,7 @@
         "crowding_distance": null,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "655ba97bcb1951519be007d799a886f767d317ccb6083bd5adcadcc4d7ab6aa9",
+          "cache_key": "c019806b95acaa37913e3c61987a4222fa14dedac76ac6cd91a3fa26c3595afa",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -37875,8 +39004,53 @@
           "validation_metrics": {
             "accuracy": 0.8322222222222222,
             "balanced_accuracy": 0.8322222222222222,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                587,
+                13,
+                0
+              ],
+              [
+                0,
+                599,
+                1
+              ],
+              [
+                17,
+                271,
+                312
+              ]
+            ],
             "f1_macro": 0.8221220520474776,
             "log_loss": 0.36107116679374845,
+            "per_class": [
+              {
+                "f1": 0.9750830564784053,
+                "label": "sea",
+                "precision": 0.9718543046357616,
+                "recall": 0.9783333333333334,
+                "support": 600
+              },
+              {
+                "f1": 0.8078219824679703,
+                "label": "land",
+                "precision": 0.6783691959229898,
+                "recall": 0.9983333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.683461117196057,
+                "label": "cloud",
+                "precision": 0.9968051118210862,
+                "recall": 0.52,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9916164351851852
           }
         },
@@ -37925,7 +39099,7 @@
         "crowding_distance": null,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "ec492748fa2eac6afe0f33895c4ca69c9eeb487a48c1dacd98c6753465fe3015",
+          "cache_key": "be11a41c54b91febb121a6172e5b216f96781f377fc7e802b3c077c68261a8e5",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -37968,8 +39142,53 @@
           "validation_metrics": {
             "accuracy": 0.9244444444444444,
             "balanced_accuracy": 0.9244444444444445,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                593,
+                7,
+                0
+              ],
+              [
+                1,
+                522,
+                77
+              ],
+              [
+                20,
+                31,
+                549
+              ]
+            ],
             "f1_macro": 0.9241770606294338,
             "log_loss": 0.24638691150796516,
+            "per_class": [
+              {
+                "f1": 0.9769357495881383,
+                "label": "sea",
+                "precision": 0.9657980456026058,
+                "recall": 0.9883333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.9,
+                "label": "land",
+                "precision": 0.9321428571428572,
+                "recall": 0.87,
+                "support": 600
+              },
+              {
+                "f1": 0.8955954323001631,
+                "label": "cloud",
+                "precision": 0.8769968051118211,
+                "recall": 0.915,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9845337962962963
           }
         },
@@ -38018,7 +39237,7 @@
         "crowding_distance": 0.7845945656253576,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "e843e70be194f933579d223e237b240f1263ec37c9aec18aec9d1aa32f1bc8f5",
+          "cache_key": "5592e1dd269202ce38e893e87b6eaf73c603273e150224ff6364f339cc4d3797",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -38061,8 +39280,53 @@
           "validation_metrics": {
             "accuracy": 0.8833333333333333,
             "balanced_accuracy": 0.8833333333333333,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                588,
+                12,
+                0
+              ],
+              [
+                1,
+                594,
+                5
+              ],
+              [
+                23,
+                169,
+                408
+              ]
+            ],
             "f1_macro": 0.8799417213192197,
             "log_loss": 0.31987982081308625,
+            "per_class": [
+              {
+                "f1": 0.9702970297029703,
+                "label": "sea",
+                "precision": 0.9607843137254902,
+                "recall": 0.98,
+                "support": 600
+              },
+              {
+                "f1": 0.864,
+                "label": "land",
+                "precision": 0.7664516129032258,
+                "recall": 0.99,
+                "support": 600
+              },
+              {
+                "f1": 0.805528134254689,
+                "label": "cloud",
+                "precision": 0.9878934624697336,
+                "recall": 0.68,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9894706018518518
           }
         },
@@ -38111,7 +39375,7 @@
         "crowding_distance": 0.9025701596955092,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "eaf9de2be7107f201d58285c76b5575b73398a0d420656eafe023bf1e38b6722",
+          "cache_key": "55b7cef00bec6cde4dfd7d61e2e22e3703f9f89add1d760b7f3a8feb9fb76d54",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -38154,8 +39418,53 @@
           "validation_metrics": {
             "accuracy": 0.9055555555555556,
             "balanced_accuracy": 0.9055555555555556,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                594,
+                6,
+                0
+              ],
+              [
+                1,
+                516,
+                83
+              ],
+              [
+                22,
+                58,
+                520
+              ]
+            ],
             "f1_macro": 0.9050841954746977,
             "log_loss": 0.3405641583001644,
+            "per_class": [
+              {
+                "f1": 0.9761709120788825,
+                "label": "sea",
+                "precision": 0.9627228525121556,
+                "recall": 0.99,
+                "support": 600
+              },
+              {
+                "f1": 0.8745762711864407,
+                "label": "land",
+                "precision": 0.8896551724137931,
+                "recall": 0.86,
+                "support": 600
+              },
+              {
+                "f1": 0.8645054031587698,
+                "label": "cloud",
+                "precision": 0.8623548922056384,
+                "recall": 0.8666666666666667,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9784032407407407
           }
         },
@@ -38204,7 +39513,7 @@
         "crowding_distance": 0.5569389956439645,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "a32aa997bf37bcc464cb7db067b2b2d681617c9a983dce05298f724f7712630b",
+          "cache_key": "b88d8e0a243f64d6e20740eb47de2891cec8e995d860136bcdf4a28068f61841",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -38247,8 +39556,53 @@
           "validation_metrics": {
             "accuracy": 0.9311111111111111,
             "balanced_accuracy": 0.931111111111111,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                596,
+                4,
+                0
+              ],
+              [
+                1,
+                532,
+                67
+              ],
+              [
+                20,
+                32,
+                548
+              ]
+            ],
             "f1_macro": 0.9308247333683121,
             "log_loss": 0.27281773891717076,
+            "per_class": [
+              {
+                "f1": 0.9794576828266228,
+                "label": "sea",
+                "precision": 0.965964343598055,
+                "recall": 0.9933333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.910958904109589,
+                "label": "land",
+                "precision": 0.9366197183098591,
+                "recall": 0.8866666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.9020576131687242,
+                "label": "cloud",
+                "precision": 0.8910569105691057,
+                "recall": 0.9133333333333333,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9827067129629631
           }
         },
@@ -38297,7 +39651,7 @@
         "crowding_distance": 0.6246353776393091,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "b96fa0fdd0cf0122b2034a508d665b350cca764b349fd2509f2e9fb5b5017554",
+          "cache_key": "3420f44deef260d4a0dc74717f86dd80f199b62c3c7b335133e45850f6bf8f2c",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -38340,8 +39694,53 @@
           "validation_metrics": {
             "accuracy": 0.8533333333333334,
             "balanced_accuracy": 0.8533333333333334,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                586,
+                14,
+                0
+              ],
+              [
+                0,
+                596,
+                4
+              ],
+              [
+                19,
+                227,
+                354
+              ]
+            ],
             "f1_macro": 0.8470532296518315,
             "log_loss": 0.3595407017718733,
+            "per_class": [
+              {
+                "f1": 0.9726141078838174,
+                "label": "sea",
+                "precision": 0.968595041322314,
+                "recall": 0.9766666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.8295059151009047,
+                "label": "land",
+                "precision": 0.7120669056152927,
+                "recall": 0.9933333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.7390396659707724,
+                "label": "cloud",
+                "precision": 0.9888268156424581,
+                "recall": 0.59,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9884351851851852
           }
         },
@@ -38390,7 +39789,7 @@
         "crowding_distance": 0.48552785558984446,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "f4ca4f55ffd367374c50db6996ec79747796d155b8c2a4f3b5937013d645bc8b",
+          "cache_key": "8fc675f455c3f14e6274ec7745804843b02be5b8eb974dbe36a6c1b94a85e0cc",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -38433,8 +39832,53 @@
           "validation_metrics": {
             "accuracy": 0.8705555555555555,
             "balanced_accuracy": 0.8705555555555554,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                585,
+                15,
+                0
+              ],
+              [
+                0,
+                596,
+                4
+              ],
+              [
+                17,
+                197,
+                386
+              ]
+            ],
             "f1_macro": 0.8665888642386147,
             "log_loss": 0.33455487921229893,
+            "per_class": [
+              {
+                "f1": 0.9733777038269551,
+                "label": "sea",
+                "precision": 0.9717607973421927,
+                "recall": 0.975,
+                "support": 600
+              },
+              {
+                "f1": 0.8465909090909091,
+                "label": "land",
+                "precision": 0.7376237623762376,
+                "recall": 0.9933333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.7797979797979798,
+                "label": "cloud",
+                "precision": 0.9897435897435898,
+                "recall": 0.6433333333333333,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9914164351851852
           }
         },
@@ -38483,7 +39927,7 @@
         "crowding_distance": 0.4704390776538142,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "1663c78cb6adf091a67947131335c686052b4de5b34202ac824744a81dab8558",
+          "cache_key": "c6d5b20e9e1b8380c82971c21bf1d55b7c3af50c552a65fc6e92f3edb7f48be2",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -38526,8 +39970,53 @@
           "validation_metrics": {
             "accuracy": 0.92,
             "balanced_accuracy": 0.9199999999999999,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                589,
+                11,
+                0
+              ],
+              [
+                1,
+                534,
+                65
+              ],
+              [
+                21,
+                46,
+                533
+              ]
+            ],
             "f1_macro": 0.9197638649886963,
             "log_loss": 0.24131802575187186,
+            "per_class": [
+              {
+                "f1": 0.9727497935590421,
+                "label": "sea",
+                "precision": 0.9639934533551555,
+                "recall": 0.9816666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.8967254408060453,
+                "label": "land",
+                "precision": 0.9035532994923858,
+                "recall": 0.89,
+                "support": 600
+              },
+              {
+                "f1": 0.8898163606010017,
+                "label": "cloud",
+                "precision": 0.8913043478260869,
+                "recall": 0.8883333333333333,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9856171296296296
           }
         },
@@ -38576,7 +40065,7 @@
         "crowding_distance": 0.5160807194234852,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "8d57637d9d8a4d3c254066359574ae1740a6c0f119a340865f3fff818d15534a",
+          "cache_key": "db8e1e7364fc28a5793124529ff0b6a1d797a98acb2c709c74fccbcbc38dfb97",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -38619,8 +40108,53 @@
           "validation_metrics": {
             "accuracy": 0.8461111111111111,
             "balanced_accuracy": 0.8461111111111111,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                587,
+                13,
+                0
+              ],
+              [
+                0,
+                598,
+                2
+              ],
+              [
+                19,
+                243,
+                338
+              ]
+            ],
             "f1_macro": 0.8383911329697487,
             "log_loss": 0.3568468399929966,
+            "per_class": [
+              {
+                "f1": 0.9734660033167496,
+                "label": "sea",
+                "precision": 0.9686468646864687,
+                "recall": 0.9783333333333334,
+                "support": 600
+              },
+              {
+                "f1": 0.8225584594222833,
+                "label": "land",
+                "precision": 0.7002341920374707,
+                "recall": 0.9966666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.7191489361702128,
+                "label": "cloud",
+                "precision": 0.9941176470588236,
+                "recall": 0.5633333333333334,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9920546296296296
           }
         },
@@ -38666,7 +40200,7 @@
         "crowding_distance": 0.3123289550225807,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "4e262552e2ab701b1043391c9be6fade25aebd42fa791b686a176c062e97f20e",
+          "cache_key": "4b349b395a102ceb4e9da3ccf03a4c2e01c7580f0c5d4936ea95ff2cb1fe89fa",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -38709,8 +40243,53 @@
           "validation_metrics": {
             "accuracy": 0.8705555555555555,
             "balanced_accuracy": 0.8705555555555556,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                586,
+                14,
+                0
+              ],
+              [
+                0,
+                594,
+                6
+              ],
+              [
+                19,
+                194,
+                387
+              ]
+            ],
             "f1_macro": 0.866477071406249,
             "log_loss": 0.31260460830688575,
+            "per_class": [
+              {
+                "f1": 0.9726141078838174,
+                "label": "sea",
+                "precision": 0.968595041322314,
+                "recall": 0.9766666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.8473609129814551,
+                "label": "land",
+                "precision": 0.7406483790523691,
+                "recall": 0.99,
+                "support": 600
+              },
+              {
+                "f1": 0.7794561933534743,
+                "label": "cloud",
+                "precision": 0.9847328244274809,
+                "recall": 0.645,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9906652777777779
           }
         },
@@ -38759,7 +40338,7 @@
         "crowding_distance": 0.3672471913421703,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "c8c01f67811465aa027cde846816f3142a23468f3d6b23c884c1e0227f4116e9",
+          "cache_key": "39c4f31417699cbc841d43981c33c73d1cd5d0671805716b23a124c5118044b0",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -38802,8 +40381,53 @@
           "validation_metrics": {
             "accuracy": 0.8383333333333334,
             "balanced_accuracy": 0.8383333333333334,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                586,
+                14,
+                0
+              ],
+              [
+                0,
+                599,
+                1
+              ],
+              [
+                28,
+                248,
+                324
+              ]
+            ],
             "f1_macro": 0.8286434918896042,
             "log_loss": 0.3691123832297814,
+            "per_class": [
+              {
+                "f1": 0.9654036243822076,
+                "label": "sea",
+                "precision": 0.9543973941368078,
+                "recall": 0.9766666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.8199863107460643,
+                "label": "land",
+                "precision": 0.6957026713124274,
+                "recall": 0.9983333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.7005405405405405,
+                "label": "cloud",
+                "precision": 0.9969230769230769,
+                "recall": 0.54,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9908395833333333
           }
         },
@@ -38851,7 +40475,7 @@
         "crowding_distance": null,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "87ce9cb3d40b31b47c269a2d6bf7a6891de93e7478cfc83d818b7112409b0d79",
+          "cache_key": "5d0cd6e17faed7558196af000767bdfea289c8f25dd228b38987457c744e4457",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -38894,8 +40518,53 @@
           "validation_metrics": {
             "accuracy": 0.9116666666666666,
             "balanced_accuracy": 0.9116666666666666,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                592,
+                8,
+                0
+              ],
+              [
+                1,
+                514,
+                85
+              ],
+              [
+                24,
+                41,
+                535
+              ]
+            ],
             "f1_macro": 0.9112847386326827,
             "log_loss": 0.3994156211394234,
+            "per_class": [
+              {
+                "f1": 0.9728841413311422,
+                "label": "sea",
+                "precision": 0.9594813614262561,
+                "recall": 0.9866666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.883920894239037,
+                "label": "land",
+                "precision": 0.9129662522202486,
+                "recall": 0.8566666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.8770491803278688,
+                "label": "cloud",
+                "precision": 0.8629032258064516,
+                "recall": 0.8916666666666667,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9766215277777778
           }
         },
@@ -38944,7 +40613,7 @@
         "crowding_distance": null,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "aa095626ce878021a8686144630bf995b4a3382e4a3c211f58f913f5bbce6e79",
+          "cache_key": "727f270c1cc3153a7a3c5640c20c0c0a23afcd7c32fefde828ef71aa14e8d6ac",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -38987,8 +40656,53 @@
           "validation_metrics": {
             "accuracy": 0.9261111111111111,
             "balanced_accuracy": 0.9261111111111111,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                592,
+                8,
+                0
+              ],
+              [
+                1,
+                512,
+                87
+              ],
+              [
+                18,
+                19,
+                563
+              ]
+            ],
             "f1_macro": 0.9258462057034013,
             "log_loss": 0.209659741685832,
+            "per_class": [
+              {
+                "f1": 0.9777043765483072,
+                "label": "sea",
+                "precision": 0.9689034369885434,
+                "recall": 0.9866666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.8990342405618964,
+                "label": "land",
+                "precision": 0.9499072356215214,
+                "recall": 0.8533333333333334,
+                "support": 600
+              },
+              {
+                "f1": 0.9008,
+                "label": "cloud",
+                "precision": 0.8661538461538462,
+                "recall": 0.9383333333333334,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9880627314814815
           }
         },
@@ -39037,7 +40751,7 @@
         "crowding_distance": null,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "6f256d23cf4734cd83c9440e37698c428b2db027d40a6dc5e22163d526e8303a",
+          "cache_key": "e73290ae9b0a46824dc8458ed6cadace4ce62ea15adee756a91ced4327ebeeb3",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -39080,8 +40794,53 @@
           "validation_metrics": {
             "accuracy": 0.8311111111111111,
             "balanced_accuracy": 0.831111111111111,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                586,
+                14,
+                0
+              ],
+              [
+                0,
+                599,
+                1
+              ],
+              [
+                24,
+                265,
+                311
+              ]
+            ],
             "f1_macro": 0.8203891296569555,
             "log_loss": 0.3968188137365827,
+            "per_class": [
+              {
+                "f1": 0.968595041322314,
+                "label": "sea",
+                "precision": 0.9606557377049181,
+                "recall": 0.9766666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.8105548037889039,
+                "label": "land",
+                "precision": 0.6822323462414579,
+                "recall": 0.9983333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.6820175438596491,
+                "label": "cloud",
+                "precision": 0.9967948717948718,
+                "recall": 0.5183333333333333,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9883564814814815
           }
         },
@@ -39130,7 +40889,7 @@
         "crowding_distance": null,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "536008ee8330b0825db84bc7a54773173803dccfaeb667b63b43d783b54a64c9",
+          "cache_key": "172fb70f6120f4f06205c4034d7b27f7d2b23194815ca1790eb5ff7fa3f2e781",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -39173,8 +40932,53 @@
           "validation_metrics": {
             "accuracy": 0.9344444444444444,
             "balanced_accuracy": 0.9344444444444444,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                596,
+                4,
+                0
+              ],
+              [
+                2,
+                578,
+                20
+              ],
+              [
+                18,
+                74,
+                508
+              ]
+            ],
             "f1_macro": 0.9337848477859961,
             "log_loss": 0.40320174287260774,
+            "per_class": [
+              {
+                "f1": 0.9802631578947368,
+                "label": "sea",
+                "precision": 0.9675324675324676,
+                "recall": 0.9933333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.9203821656050956,
+                "label": "land",
+                "precision": 0.8810975609756098,
+                "recall": 0.9633333333333334,
+                "support": 600
+              },
+              {
+                "f1": 0.900709219858156,
+                "label": "cloud",
+                "precision": 0.9621212121212122,
+                "recall": 0.8466666666666667,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9846120370370371
           }
         },
@@ -39223,7 +41027,7 @@
         "crowding_distance": null,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "9bff1baf479884d49080745368fe3dce6d8909a3b843f846910713af87ff97a4",
+          "cache_key": "c6252ea094459678a5f499723527719a132cafea0e01ced6fe6e700a49779797",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -39266,8 +41070,53 @@
           "validation_metrics": {
             "accuracy": 0.9305555555555556,
             "balanced_accuracy": 0.9305555555555555,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                590,
+                10,
+                0
+              ],
+              [
+                1,
+                519,
+                80
+              ],
+              [
+                21,
+                13,
+                566
+              ]
+            ],
             "f1_macro": 0.9303454272080063,
             "log_loss": 0.21574260689427413,
+            "per_class": [
+              {
+                "f1": 0.9735973597359736,
+                "label": "sea",
+                "precision": 0.9640522875816994,
+                "recall": 0.9833333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.9089316987740805,
+                "label": "land",
+                "precision": 0.9575645756457565,
+                "recall": 0.865,
+                "support": 600
+              },
+              {
+                "f1": 0.9085072231139647,
+                "label": "cloud",
+                "precision": 0.8761609907120743,
+                "recall": 0.9433333333333334,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9872094907407408
           }
         },
@@ -39316,7 +41165,7 @@
         "crowding_distance": null,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "655ba97bcb1951519be007d799a886f767d317ccb6083bd5adcadcc4d7ab6aa9",
+          "cache_key": "c019806b95acaa37913e3c61987a4222fa14dedac76ac6cd91a3fa26c3595afa",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -39359,8 +41208,53 @@
           "validation_metrics": {
             "accuracy": 0.8322222222222222,
             "balanced_accuracy": 0.8322222222222222,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                587,
+                13,
+                0
+              ],
+              [
+                0,
+                599,
+                1
+              ],
+              [
+                17,
+                271,
+                312
+              ]
+            ],
             "f1_macro": 0.8221220520474776,
             "log_loss": 0.36107116679374845,
+            "per_class": [
+              {
+                "f1": 0.9750830564784053,
+                "label": "sea",
+                "precision": 0.9718543046357616,
+                "recall": 0.9783333333333334,
+                "support": 600
+              },
+              {
+                "f1": 0.8078219824679703,
+                "label": "land",
+                "precision": 0.6783691959229898,
+                "recall": 0.9983333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.683461117196057,
+                "label": "cloud",
+                "precision": 0.9968051118210862,
+                "recall": 0.52,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9916164351851852
           }
         },
@@ -39409,7 +41303,7 @@
         "crowding_distance": null,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "ec492748fa2eac6afe0f33895c4ca69c9eeb487a48c1dacd98c6753465fe3015",
+          "cache_key": "be11a41c54b91febb121a6172e5b216f96781f377fc7e802b3c077c68261a8e5",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -39452,8 +41346,53 @@
           "validation_metrics": {
             "accuracy": 0.9244444444444444,
             "balanced_accuracy": 0.9244444444444445,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                593,
+                7,
+                0
+              ],
+              [
+                1,
+                522,
+                77
+              ],
+              [
+                20,
+                31,
+                549
+              ]
+            ],
             "f1_macro": 0.9241770606294338,
             "log_loss": 0.24638691150796516,
+            "per_class": [
+              {
+                "f1": 0.9769357495881383,
+                "label": "sea",
+                "precision": 0.9657980456026058,
+                "recall": 0.9883333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.9,
+                "label": "land",
+                "precision": 0.9321428571428572,
+                "recall": 0.87,
+                "support": 600
+              },
+              {
+                "f1": 0.8955954323001631,
+                "label": "cloud",
+                "precision": 0.8769968051118211,
+                "recall": 0.915,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9845337962962963
           }
         },
@@ -39502,7 +41441,7 @@
         "crowding_distance": 0.7845945656253576,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "e843e70be194f933579d223e237b240f1263ec37c9aec18aec9d1aa32f1bc8f5",
+          "cache_key": "5592e1dd269202ce38e893e87b6eaf73c603273e150224ff6364f339cc4d3797",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -39545,8 +41484,53 @@
           "validation_metrics": {
             "accuracy": 0.8833333333333333,
             "balanced_accuracy": 0.8833333333333333,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                588,
+                12,
+                0
+              ],
+              [
+                1,
+                594,
+                5
+              ],
+              [
+                23,
+                169,
+                408
+              ]
+            ],
             "f1_macro": 0.8799417213192197,
             "log_loss": 0.31987982081308625,
+            "per_class": [
+              {
+                "f1": 0.9702970297029703,
+                "label": "sea",
+                "precision": 0.9607843137254902,
+                "recall": 0.98,
+                "support": 600
+              },
+              {
+                "f1": 0.864,
+                "label": "land",
+                "precision": 0.7664516129032258,
+                "recall": 0.99,
+                "support": 600
+              },
+              {
+                "f1": 0.805528134254689,
+                "label": "cloud",
+                "precision": 0.9878934624697336,
+                "recall": 0.68,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9894706018518518
           }
         },
@@ -39595,7 +41579,7 @@
         "crowding_distance": 0.9025701596955092,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "eaf9de2be7107f201d58285c76b5575b73398a0d420656eafe023bf1e38b6722",
+          "cache_key": "55b7cef00bec6cde4dfd7d61e2e22e3703f9f89add1d760b7f3a8feb9fb76d54",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -39638,8 +41622,53 @@
           "validation_metrics": {
             "accuracy": 0.9055555555555556,
             "balanced_accuracy": 0.9055555555555556,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                594,
+                6,
+                0
+              ],
+              [
+                1,
+                516,
+                83
+              ],
+              [
+                22,
+                58,
+                520
+              ]
+            ],
             "f1_macro": 0.9050841954746977,
             "log_loss": 0.3405641583001644,
+            "per_class": [
+              {
+                "f1": 0.9761709120788825,
+                "label": "sea",
+                "precision": 0.9627228525121556,
+                "recall": 0.99,
+                "support": 600
+              },
+              {
+                "f1": 0.8745762711864407,
+                "label": "land",
+                "precision": 0.8896551724137931,
+                "recall": 0.86,
+                "support": 600
+              },
+              {
+                "f1": 0.8645054031587698,
+                "label": "cloud",
+                "precision": 0.8623548922056384,
+                "recall": 0.8666666666666667,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9784032407407407
           }
         },
@@ -39688,7 +41717,7 @@
         "crowding_distance": 0.5569389956439645,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "a32aa997bf37bcc464cb7db067b2b2d681617c9a983dce05298f724f7712630b",
+          "cache_key": "b88d8e0a243f64d6e20740eb47de2891cec8e995d860136bcdf4a28068f61841",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -39731,8 +41760,53 @@
           "validation_metrics": {
             "accuracy": 0.9311111111111111,
             "balanced_accuracy": 0.931111111111111,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                596,
+                4,
+                0
+              ],
+              [
+                1,
+                532,
+                67
+              ],
+              [
+                20,
+                32,
+                548
+              ]
+            ],
             "f1_macro": 0.9308247333683121,
             "log_loss": 0.27281773891717076,
+            "per_class": [
+              {
+                "f1": 0.9794576828266228,
+                "label": "sea",
+                "precision": 0.965964343598055,
+                "recall": 0.9933333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.910958904109589,
+                "label": "land",
+                "precision": 0.9366197183098591,
+                "recall": 0.8866666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.9020576131687242,
+                "label": "cloud",
+                "precision": 0.8910569105691057,
+                "recall": 0.9133333333333333,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9827067129629631
           }
         },
@@ -39781,7 +41855,7 @@
         "crowding_distance": 0.6246353776393091,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "b96fa0fdd0cf0122b2034a508d665b350cca764b349fd2509f2e9fb5b5017554",
+          "cache_key": "3420f44deef260d4a0dc74717f86dd80f199b62c3c7b335133e45850f6bf8f2c",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -39824,8 +41898,53 @@
           "validation_metrics": {
             "accuracy": 0.8533333333333334,
             "balanced_accuracy": 0.8533333333333334,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                586,
+                14,
+                0
+              ],
+              [
+                0,
+                596,
+                4
+              ],
+              [
+                19,
+                227,
+                354
+              ]
+            ],
             "f1_macro": 0.8470532296518315,
             "log_loss": 0.3595407017718733,
+            "per_class": [
+              {
+                "f1": 0.9726141078838174,
+                "label": "sea",
+                "precision": 0.968595041322314,
+                "recall": 0.9766666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.8295059151009047,
+                "label": "land",
+                "precision": 0.7120669056152927,
+                "recall": 0.9933333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.7390396659707724,
+                "label": "cloud",
+                "precision": 0.9888268156424581,
+                "recall": 0.59,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9884351851851852
           }
         },
@@ -39874,7 +41993,7 @@
         "crowding_distance": 0.48552785558984446,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "f4ca4f55ffd367374c50db6996ec79747796d155b8c2a4f3b5937013d645bc8b",
+          "cache_key": "8fc675f455c3f14e6274ec7745804843b02be5b8eb974dbe36a6c1b94a85e0cc",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -39917,8 +42036,53 @@
           "validation_metrics": {
             "accuracy": 0.8705555555555555,
             "balanced_accuracy": 0.8705555555555554,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                585,
+                15,
+                0
+              ],
+              [
+                0,
+                596,
+                4
+              ],
+              [
+                17,
+                197,
+                386
+              ]
+            ],
             "f1_macro": 0.8665888642386147,
             "log_loss": 0.33455487921229893,
+            "per_class": [
+              {
+                "f1": 0.9733777038269551,
+                "label": "sea",
+                "precision": 0.9717607973421927,
+                "recall": 0.975,
+                "support": 600
+              },
+              {
+                "f1": 0.8465909090909091,
+                "label": "land",
+                "precision": 0.7376237623762376,
+                "recall": 0.9933333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.7797979797979798,
+                "label": "cloud",
+                "precision": 0.9897435897435898,
+                "recall": 0.6433333333333333,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9914164351851852
           }
         },
@@ -39967,7 +42131,7 @@
         "crowding_distance": 0.4704390776538142,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "1663c78cb6adf091a67947131335c686052b4de5b34202ac824744a81dab8558",
+          "cache_key": "c6d5b20e9e1b8380c82971c21bf1d55b7c3af50c552a65fc6e92f3edb7f48be2",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -40010,8 +42174,53 @@
           "validation_metrics": {
             "accuracy": 0.92,
             "balanced_accuracy": 0.9199999999999999,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                589,
+                11,
+                0
+              ],
+              [
+                1,
+                534,
+                65
+              ],
+              [
+                21,
+                46,
+                533
+              ]
+            ],
             "f1_macro": 0.9197638649886963,
             "log_loss": 0.24131802575187186,
+            "per_class": [
+              {
+                "f1": 0.9727497935590421,
+                "label": "sea",
+                "precision": 0.9639934533551555,
+                "recall": 0.9816666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.8967254408060453,
+                "label": "land",
+                "precision": 0.9035532994923858,
+                "recall": 0.89,
+                "support": 600
+              },
+              {
+                "f1": 0.8898163606010017,
+                "label": "cloud",
+                "precision": 0.8913043478260869,
+                "recall": 0.8883333333333333,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9856171296296296
           }
         },
@@ -40060,7 +42269,7 @@
         "crowding_distance": 0.5160807194234852,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "8d57637d9d8a4d3c254066359574ae1740a6c0f119a340865f3fff818d15534a",
+          "cache_key": "db8e1e7364fc28a5793124529ff0b6a1d797a98acb2c709c74fccbcbc38dfb97",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -40103,8 +42312,53 @@
           "validation_metrics": {
             "accuracy": 0.8461111111111111,
             "balanced_accuracy": 0.8461111111111111,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                587,
+                13,
+                0
+              ],
+              [
+                0,
+                598,
+                2
+              ],
+              [
+                19,
+                243,
+                338
+              ]
+            ],
             "f1_macro": 0.8383911329697487,
             "log_loss": 0.3568468399929966,
+            "per_class": [
+              {
+                "f1": 0.9734660033167496,
+                "label": "sea",
+                "precision": 0.9686468646864687,
+                "recall": 0.9783333333333334,
+                "support": 600
+              },
+              {
+                "f1": 0.8225584594222833,
+                "label": "land",
+                "precision": 0.7002341920374707,
+                "recall": 0.9966666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.7191489361702128,
+                "label": "cloud",
+                "precision": 0.9941176470588236,
+                "recall": 0.5633333333333334,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9920546296296296
           }
         },
@@ -40150,7 +42404,7 @@
         "crowding_distance": 0.3123289550225807,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "4e262552e2ab701b1043391c9be6fade25aebd42fa791b686a176c062e97f20e",
+          "cache_key": "4b349b395a102ceb4e9da3ccf03a4c2e01c7580f0c5d4936ea95ff2cb1fe89fa",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -40193,8 +42447,53 @@
           "validation_metrics": {
             "accuracy": 0.8705555555555555,
             "balanced_accuracy": 0.8705555555555556,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                586,
+                14,
+                0
+              ],
+              [
+                0,
+                594,
+                6
+              ],
+              [
+                19,
+                194,
+                387
+              ]
+            ],
             "f1_macro": 0.866477071406249,
             "log_loss": 0.31260460830688575,
+            "per_class": [
+              {
+                "f1": 0.9726141078838174,
+                "label": "sea",
+                "precision": 0.968595041322314,
+                "recall": 0.9766666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.8473609129814551,
+                "label": "land",
+                "precision": 0.7406483790523691,
+                "recall": 0.99,
+                "support": 600
+              },
+              {
+                "f1": 0.7794561933534743,
+                "label": "cloud",
+                "precision": 0.9847328244274809,
+                "recall": 0.645,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9906652777777779
           }
         },
@@ -40243,7 +42542,7 @@
         "crowding_distance": 0.3672471913421703,
         "evaluation": {
           "cache_hit": false,
-          "cache_key": "c8c01f67811465aa027cde846816f3142a23468f3d6b23c884c1e0227f4116e9",
+          "cache_key": "39c4f31417699cbc841d43981c33c73d1cd5d0671805716b23a124c5118044b0",
           "genome": {
             "channel_count": 4,
             "channels": [
@@ -40286,8 +42585,53 @@
           "validation_metrics": {
             "accuracy": 0.8383333333333334,
             "balanced_accuracy": 0.8383333333333334,
+            "class_labels": [
+              "sea",
+              "land",
+              "cloud"
+            ],
+            "confusion_matrix": [
+              [
+                586,
+                14,
+                0
+              ],
+              [
+                0,
+                599,
+                1
+              ],
+              [
+                28,
+                248,
+                324
+              ]
+            ],
             "f1_macro": 0.8286434918896042,
             "log_loss": 0.3691123832297814,
+            "per_class": [
+              {
+                "f1": 0.9654036243822076,
+                "label": "sea",
+                "precision": 0.9543973941368078,
+                "recall": 0.9766666666666667,
+                "support": 600
+              },
+              {
+                "f1": 0.8199863107460643,
+                "label": "land",
+                "precision": 0.6957026713124274,
+                "recall": 0.9983333333333333,
+                "support": 600
+              },
+              {
+                "f1": 0.7005405405405405,
+                "label": "cloud",
+                "precision": 0.9969230769230769,
+                "recall": 0.54,
+                "support": 600
+              }
+            ],
             "roc_auc": 0.9908395833333333
           }
         },
@@ -40334,7 +42678,7 @@
       "crowding_distance": null,
       "evaluation": {
         "cache_hit": false,
-        "cache_key": "536008ee8330b0825db84bc7a54773173803dccfaeb667b63b43d783b54a64c9",
+        "cache_key": "172fb70f6120f4f06205c4034d7b27f7d2b23194815ca1790eb5ff7fa3f2e781",
         "genome": {
           "channel_count": 4,
           "channels": [
@@ -40377,8 +42721,53 @@
         "validation_metrics": {
           "accuracy": 0.9344444444444444,
           "balanced_accuracy": 0.9344444444444444,
+          "class_labels": [
+            "sea",
+            "land",
+            "cloud"
+          ],
+          "confusion_matrix": [
+            [
+              596,
+              4,
+              0
+            ],
+            [
+              2,
+              578,
+              20
+            ],
+            [
+              18,
+              74,
+              508
+            ]
+          ],
           "f1_macro": 0.9337848477859961,
           "log_loss": 0.40320174287260774,
+          "per_class": [
+            {
+              "f1": 0.9802631578947368,
+              "label": "sea",
+              "precision": 0.9675324675324676,
+              "recall": 0.9933333333333333,
+              "support": 600
+            },
+            {
+              "f1": 0.9203821656050956,
+              "label": "land",
+              "precision": 0.8810975609756098,
+              "recall": 0.9633333333333334,
+              "support": 600
+            },
+            {
+              "f1": 0.900709219858156,
+              "label": "cloud",
+              "precision": 0.9621212121212122,
+              "recall": 0.8466666666666667,
+              "support": 600
+            }
+          ],
           "roc_auc": 0.9846120370370371
         }
       },
@@ -40430,7 +42819,7 @@
     "kind": "precomputed measured public demonstration",
     "rebuild_command": "make showcase-build DATASET=hypso1-sea-land-cloud",
     "synthetic": false,
-    "wall_time_seconds_at_generation": 24.10686862500006
+    "wall_time_seconds_at_generation": 24.620289250000496
   },
   "split": {
     "group_aware": true,
@@ -48849,6 +51238,11 @@
     "positive_label": null,
     "primary_metric": "balanced_accuracy",
     "target_index": 0,
+    "target_labels": [
+      "sea",
+      "land",
+      "cloud"
+    ],
     "target_name": "sea / land / cloud",
     "task_type": "classification"
   }

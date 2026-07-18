@@ -60,6 +60,7 @@ def run_evolution(
             dataset.metadata["task_type"],
             target_index=int(config.get("target_index", 0)),
             target_name=str(dataset.metadata.get("target", "target")),
+            target_labels=tuple(dataset.metadata.get("target_labels", ())),
         )
     else:
         task = infer_task(dataset, target_index=int(config.get("target_index", 0)))

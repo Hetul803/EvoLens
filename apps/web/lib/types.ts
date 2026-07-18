@@ -13,6 +13,14 @@ export type Metrics = {
   primary: number;
   secondary: Array<{ label: string; value: number }>;
   robustness?: number;
+  confusionMatrix?: number[][];
+  perClass?: Array<{
+    label: string;
+    precision: number;
+    recall: number;
+    f1: number;
+    support: number;
+  }>;
 };
 
 export type Candidate = {

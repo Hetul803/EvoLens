@@ -21,8 +21,8 @@ from .tasks import TaskSpec
 class BaselineResult:
     name: str
     kind: str
-    validation_metrics: dict[str, float]
-    test_metrics: dict[str, float]
+    validation_metrics: dict[str, Any]
+    test_metrics: dict[str, Any]
     genome: Genome | None = None
     repeated_validation_scores: tuple[float, ...] = ()
     note: str | None = None
@@ -167,7 +167,6 @@ def evaluate_baselines(
         dataset.wavelength_metadata.can_display_nm
         and dataset.wavelengths[0] <= 460
         and dataset.wavelengths[-1] >= 640
-        and channel_count == 3
     ):
         rgb = repair_genome(
             Genome(

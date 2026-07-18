@@ -8,10 +8,12 @@ import numpy as np
 from sklearn.metrics import (
     accuracy_score,
     balanced_accuracy_score,
+    confusion_matrix,
     f1_score,
     log_loss,
     mean_absolute_error,
     mean_squared_error,
+    precision_recall_fscore_support,
     r2_score,
     roc_auc_score,
 )
@@ -38,11 +40,40 @@ def classification_metrics(
     *,
     probabilities: np.ndarray | None = None,
     classes: np.ndarray | None = None,
-) -> dict[str, float]:
-    result = {
+    class_names: tuple[str, ...] = (),
+) -> dict[str, Any]:
+    labels = (
+        np.asarray(classes) if classes is not None else np.unique(np.concatenate([y_true, y_pred]))
+    )
+    precision, recall, per_class_f1, support = precision_recall_fscore_support(
+        y_true,
+        y_pred,
+        labels=labels,
+        zero_division=0,
+    )
+    display_labels = (
+        list(class_names)
+        if len(class_names) == labels.size
+        else [str(label) for label in labels.tolist()]
+    )
+    result: dict[str, Any] = {
         "accuracy": float(accuracy_score(y_true, y_pred)),
         "balanced_accuracy": float(balanced_accuracy_score(y_true, y_pred)),
         "f1_macro": float(f1_score(y_true, y_pred, average="macro", zero_division=0)),
+        "class_labels": display_labels,
+        "per_class": [
+            {
+                "label": str(label),
+                "precision": float(class_precision),
+                "recall": float(class_recall),
+                "f1": float(class_f1),
+                "support": int(class_support),
+            }
+            for label, class_precision, class_recall, class_f1, class_support in zip(
+                display_labels, precision, recall, per_class_f1, support, strict=True
+            )
+        ],
+        "confusion_matrix": confusion_matrix(y_true, y_pred, labels=labels).astype(int).tolist(),
     }
     if probabilities is not None and classes is not None:
         try:
@@ -67,13 +98,19 @@ def measured_metrics(
     training_target_scale: float = 1.0,
     probabilities: np.ndarray | None = None,
     classes: np.ndarray | None = None,
-) -> dict[str, float]:
+) -> dict[str, Any]:
     if task.task_type == "regression":
         return regression_metrics(y_true, y_pred, training_target_scale=training_target_scale)
-    return classification_metrics(y_true, y_pred, probabilities=probabilities, classes=classes)
+    return classification_metrics(
+        y_true,
+        y_pred,
+        probabilities=probabilities,
+        classes=classes,
+        class_names=task.target_labels,
+    )
 
 
-def primary_score(task: TaskSpec, metrics: dict[str, float]) -> float:
+def primary_score(task: TaskSpec, metrics: dict[str, Any]) -> float:
     key = task.resolved_primary_metric
     if key == "neg_rmse":
         return -metrics["rmse"]
@@ -81,7 +118,10 @@ def primary_score(task: TaskSpec, metrics: dict[str, float]) -> float:
         return -metrics["mae"]
     if key not in metrics:
         raise ValueError(f"primary metric {key} is undefined on this partition")
-    return metrics[key]
+    value = metrics[key]
+    if not isinstance(value, (int, float, np.number)):
+        raise ValueError(f"primary metric {key} is not numeric")
+    return float(value)
 
 
 def degradation(original: float, perturbed: float) -> dict[str, float]:

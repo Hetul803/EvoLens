@@ -362,6 +362,23 @@ def test_classification_search_and_cancellation() -> None:
     assert result.cancelled
     assert events[-1]["type"] == "cancelled"
     assert "balanced_accuracy" in result.selected.evaluation.validation_metrics
+    class_count = int(np.unique(dataset.y).size)
+    assert len(result.selected.evaluation.validation_metrics["per_class"]) == class_count
+    assert np.asarray(result.selected.evaluation.validation_metrics["confusion_matrix"]).shape == (
+        class_count,
+        class_count,
+    )
+
+    baselines = evaluate_baselines(
+        dataset,
+        split,
+        TaskSpec("classification"),
+        constraints,
+        evaluation,
+        channel_count=4,
+        random_repeats=1,
+    )
+    assert "rgb_like" in {item.kind for item in baselines}
 
 
 def test_baseline_robustness_and_export_contract(tmp_path: Path) -> None:

@@ -34,12 +34,23 @@ function metricFrom(raw: unknown, task: "regression" | "classification"): Metric
     const accuracy = numberValue(value.accuracy);
     if (f1 !== undefined) secondary.push({ label: "Macro F1", value: f1 });
     if (accuracy !== undefined) secondary.push({ label: "Accuracy", value: accuracy });
+    const perClass = Array.isArray(value.per_class) ? value.per_class.map((rawClass) => {
+      const measuredClass = object(rawClass);
+      const precision = numberValue(measuredClass.precision);
+      const recall = numberValue(measuredClass.recall);
+      const classF1 = numberValue(measuredClass.f1);
+      const support = numberValue(measuredClass.support);
+      if (precision === undefined || recall === undefined || classF1 === undefined || support === undefined) return undefined;
+      return { label: textValue(measuredClass.label, "Class"), precision, recall, f1: classF1, support };
+    }).filter((item): item is NonNullable<typeof item> => Boolean(item)) : undefined;
     return {
       task,
       primaryLabel: value.balanced_accuracy !== undefined ? "Balanced accuracy" : "Accuracy",
       primary,
       secondary,
       robustness: numberValue(value.robustness),
+      confusionMatrix: numeric2D(value.confusion_matrix),
+      perClass,
     };
   }
 

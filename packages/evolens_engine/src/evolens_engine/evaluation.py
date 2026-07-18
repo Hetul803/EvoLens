@@ -55,7 +55,7 @@ class EvaluationConfig:
 @dataclass(slots=True)
 class FittedEvaluation:
     model: BaseEstimator
-    metrics: dict[str, float]
+    metrics: dict[str, Any]
     predictions: np.ndarray
     probabilities: np.ndarray | None
     primary_score: float
@@ -64,14 +64,14 @@ class FittedEvaluation:
 @dataclass(frozen=True, slots=True)
 class CandidateEvaluation:
     genome: Genome
-    validation_metrics: dict[str, float]
+    validation_metrics: dict[str, Any]
     primary_score: float
     robustness_score: float
     overlap: float
     manufacturability_penalty: float
     cache_key: str
     cache_hit: bool = False
-    test_metrics: dict[str, float] | None = None
+    test_metrics: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {

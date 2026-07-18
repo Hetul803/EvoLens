@@ -17,10 +17,12 @@ class TaskSpec:
     task_type: TaskType
     target_index: int = 0
     target_name: str = "target"
+    target_labels: tuple[str, ...] = ()
     primary_metric: str | None = None
     positive_label: str | int | float | None = None
 
     def __post_init__(self) -> None:
+        object.__setattr__(self, "target_labels", tuple(str(item) for item in self.target_labels))
         if self.task_type not in {"regression", "classification"}:
             raise ValueError("task_type must be regression or classification")
         if self.target_index < 0:
@@ -69,6 +71,7 @@ class TaskSpec:
             "task_type": self.task_type,
             "target_index": self.target_index,
             "target_name": self.target_name,
+            "target_labels": list(self.target_labels),
             "primary_metric": self.resolved_primary_metric,
             "positive_label": self.positive_label,
         }

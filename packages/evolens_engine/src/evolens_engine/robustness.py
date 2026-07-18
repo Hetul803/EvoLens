@@ -23,7 +23,7 @@ def _fixed_model_score(
     target: np.ndarray,
     task: TaskSpec,
     training_target_scale: float,
-) -> tuple[float, dict[str, float], np.ndarray]:
+) -> tuple[float, dict[str, Any], np.ndarray]:
     predictions = np.asarray(model.predict(features))
     probabilities = None
     classes = None

@@ -250,6 +250,7 @@ def _task_for(dataset_id: str, manifest: Mapping[str, Any]) -> dict[str, Any]:
             "task_type": "classification",
             "target_index": 0,
             "target_name": "sea / land / cloud",
+            "target_labels": ["sea", "land", "cloud"],
             "primary_metric": "balanced_accuracy",
         }
     task_type = str(manifest.get("task_type", "regression"))
@@ -260,6 +261,7 @@ def _task_for(dataset_id: str, manifest: Mapping[str, Any]) -> dict[str, Any]:
         "target_name": (
             str(target_names[0]) if target_names else "soil organic carbon (weight percent)"
         ),
+        "target_labels": list(manifest.get("target_labels") or []),
         "primary_metric": "balanced_accuracy" if task_type == "classification" else "r2",
     }
 
