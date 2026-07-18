@@ -1,22 +1,46 @@
-.DS_Store
+# Local secrets and environment overrides
 .env
-.env.local
-.venv/
+.env.*
+!.env.example
+
+# Python
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
-.ruff_cache/
 .mypy_cache/
+.ruff_cache/
 .coverage
 htmlcov/
-evolens.db
-*.egg-info/
+.venv/
+venv/
+
+# JavaScript / Next.js
 node_modules/
 .next/
 out/
-playwright-report/
-test-results/
+*.tsbuildinfo
+npm-debug.log*
+
+# EvoLens local state and private inputs
+.evolens/
+*.db
+*.db-shm
+*.db-wal
 data/private/*
 !data/private/.gitkeep
-artifacts/exports/
+data/raw/
+data/processed/
+data/cache/
+exports/
+*.evolens.zip
 
+# Generated scratch files (the reproducible demo artifact is intentionally tracked)
+artifacts/tmp/
+artifacts/runs/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
