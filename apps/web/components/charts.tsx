@@ -33,7 +33,7 @@ export function SpectralResponseChart({ candidate, dataset, compact = false }: {
       });
       return <g key={channel.id}><path d={`${pointsToPath(values)} L${x(max)} ${y(0)} L${x(min)} ${y(0)} Z`} fill={channel.color} opacity=".08"/><path className="response-line" d={pointsToPath(values)} stroke={channel.color}/><line stroke={channel.color} strokeDasharray="2 4" strokeOpacity=".45" x1={x(channel.center)} x2={x(channel.center)} y1={top} y2={height-bottom}/><text fill={channel.color} fontSize="11" fontWeight="700" x={x(channel.center)} y={top+10} textAnchor="middle">{channel.id} · {Math.round(channel.center)}</text></g>;
     })}
-    <text className="axis-title" x={width/2} y={height-1} textAnchor="middle">Wavelength (nm)</text>
+    <text className="axis-title" x={width/2} y={height-1} textAnchor="middle">{dataset?.wavelengthVerified ? "Wavelength (nm)" : "Band index · exact calibration required"}</text>
   </svg></div>;
 }
 

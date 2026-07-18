@@ -47,6 +47,7 @@ export type DatasetSummary = {
   groups?: number;
   wavelengthMin?: number;
   wavelengthMax?: number;
+  wavelengthVerified: boolean;
   target: string;
   kind: "public" | "uploaded";
   task: "regression" | "classification";
@@ -144,4 +145,21 @@ export type SpatialArtifact = {
     prediction?: number[][];
     error?: number[][];
   }>;
+};
+
+export type DeploymentProfile = {
+  taskType: "regression" | "classification";
+  channelCount: number;
+  estimatorType: string;
+  serializedModelSizeBytes: number;
+  measuredBatchSize: number;
+  measuredHostCpu: string;
+  medianInferenceLatency: number;
+  p95InferenceLatency: number;
+  latencyUnit: string;
+  preprocessingMedianLatency: number;
+  estimatedRuntimeMemoryBytes: number;
+  quantizationStatus: string;
+  portabilityStatus: string;
+  benchmarkNotice: string;
 };

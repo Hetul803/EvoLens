@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { strToU8, zipSync } from "fflate";
 import {
   API_URL,
   api,
@@ -9,6 +8,7 @@ import {
   getString,
   normalizeBaseline,
   normalizeCandidate,
+  normalizeDeployment,
   normalizeGeneration,
   normalizeScientist,
   normalizeSpatial,
@@ -20,6 +20,7 @@ import type {
   Candidate,
   DatasetStory,
   DatasetSummary,
+  DeploymentProfile,
   EvolutionConfig,
   Generation,
   InstallStatus,
@@ -47,6 +48,7 @@ type LabContextValue = {
   candidates: Candidate[];
   baselines: Baseline[];
   spatial: SpatialArtifact;
+  deployment?: DeploymentProfile;
   selectedCandidate?: Candidate;
   scientist: ScientistReport;
   proposalId?: string;
@@ -56,7 +58,13 @@ type LabContextValue = {
   updateConfig: (patch: Partial<EvolutionConfig>) => void;
   uploadDataset: (
     file: File,
-    columns: { target: string; group?: string; sampleId?: string },
+    columns: {
+      target: string;
+      group?: string;
+      sampleId?: string;
+      taskType: "auto" | "classification" | "regression";
+      splitStrategy: "auto" | "group_stratified" | "random";
+    },
   ) => Promise<boolean>;
   openWinningDemo: () => Promise<boolean>;
   launchLiveRun: () => Promise<boolean>;
@@ -66,7 +74,7 @@ type LabContextValue = {
   approveScientist: () => Promise<boolean>;
   executeScientist: () => Promise<boolean>;
   setPrivateSummaryApproved: (approved: boolean) => void;
-  exportPackage: () => Promise<"server" | "local" | false>;
+  exportPackage: () => Promise<"server" | false>;
   clearError: () => void;
 };
 
@@ -93,6 +101,7 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [baselines, setBaselines] = useState<Baseline[]>([]);
   const [spatial, setSpatial] = useState<SpatialArtifact>({});
+  const [deployment, setDeployment] = useState<DeploymentProfile>();
   const [selectedCandidateId, setSelectedCandidateId] = useState<string>();
   const [scientist, setScientist] = useState<ScientistReport>(EMPTY_SCIENTIST);
   const [proposalId, setProposalId] = useState<string>();
@@ -141,6 +150,7 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
     setBaselines(payload.baselines);
     setGenerations(payload.generations);
     setSpatial(payload.spatial);
+    setDeployment(payload.deployment);
     if (payload.scientist) setScientist(payload.scientist);
     setArtifactLabel(payload.artifactLabel);
     const hasMeasuredResult = payload.candidates.length > 0;
@@ -193,6 +203,7 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
       .filter((item): item is Baseline => Boolean(item));
     if (nextBaselines.length) setBaselines(nextBaselines);
     if (raw.spatial) setSpatial(normalizeSpatial(raw.spatial));
+    setDeployment(normalizeDeployment(raw.deployment_profile));
     const status = getString(raw.status ?? raw.phase).toLowerCase();
     if (["complete", "completed", "succeeded"].includes(status)) {
       setPhase("complete");
@@ -255,6 +266,7 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
       setGenerations([]);
       setCandidates([]);
       setBaselines([]);
+      setDeployment(undefined);
       setSelectedCandidateId(undefined);
       await api.startRun(activeRunId);
       startStream(activeRunId);
@@ -268,7 +280,13 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
 
   const uploadDataset = useCallback(async (
     file: File,
-    columns: { target: string; group?: string; sampleId?: string },
+    columns: {
+      target: string;
+      group?: string;
+      sampleId?: string;
+      taskType: "auto" | "classification" | "regression";
+      splitStrategy: "auto" | "group_stratified" | "random";
+    },
   ) => {
     setError(undefined);
     setPhase("loading");
@@ -282,6 +300,7 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
       setBaselines([]);
       setGenerations([]);
       setSpatial({});
+      setDeployment(undefined);
       setSelectedCandidateId(undefined);
       setScientist(EMPTY_SCIENTIST);
       setProposalId(undefined);
@@ -357,7 +376,7 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
     }
   }, [proposalId, scientist.approved]);
 
-  const exportPackage = useCallback(async (): Promise<"server" | "local" | false> => {
+  const exportPackage = useCallback(async (): Promise<"server" | false> => {
     const candidate = candidates.find((item) => item.id === selectedCandidateId);
     if (!candidate || !dataset || !runId) {
       setError("A measured candidate is required before export.");
@@ -370,52 +389,12 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
         window.location.assign(downloadUrl.startsWith("http") ? downloadUrl : `${API_URL}${downloadUrl}`);
         return "server";
       }
-    } catch {
-      // The safe browser export below contains only JSON/CSV/text, never an unsafe model pickle.
+      throw new Error("The API did not return an export download URL.");
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "The complete export could not be created.");
+      return false;
     }
-
-    const spec = {
-      format: "evolens.sensor.v1",
-      candidate_id: candidate.id,
-      genome_hash: candidate.genomeHash,
-      channels: candidate.channels,
-      notice: "Candidate virtual sensor. Physical validation and optical-engineering review required.",
-    };
-    const curves = ["channel_id,center_nm,fwhm_nm,exposure", ...candidate.channels.map((channel) =>
-      `${channel.id},${channel.center},${channel.fwhm},${channel.exposure}`,
-    )].join("\n");
-    const manifest = {
-      run_id: runId,
-      dataset_id: dataset.id,
-      dataset_provenance: dataset.provenance,
-      source,
-      artifact_label: artifactLabel,
-      configuration: config,
-      api_url: API_URL,
-    };
-    const limitations = "# Limitations\n\nThis package describes a candidate virtual sensor. Gaussian responses and manufacturing penalties are simplified proxies. Fabrication, calibration, environmental validation, and optical-engineering review remain necessary.\n";
-    const files: Record<string, Uint8Array> = {
-      "sensor_spec.json": strToU8(JSON.stringify(spec, null, 2)),
-      "response_curves.csv": strToU8(curves),
-      "metrics.json": strToU8(JSON.stringify({ validation: candidate.validation, test: candidate.test ?? null }, null, 2)),
-      "robustness_report.json": strToU8(JSON.stringify({ robustness: candidate.validation.robustness ?? null }, null, 2)),
-      "run_manifest.json": strToU8(JSON.stringify(manifest, null, 2)),
-      "model_card.md": strToU8("# EvoLens candidate model card\n\nMetrics in this package were returned by the EvoLens API for this run.\n"),
-      "limitations.md": strToU8(limitations),
-      "calibration_example.py": strToU8("# Validate wavelength calibration against the exported channel specification before use.\n"),
-      "inference_example.py": strToU8("# Request a safe serialized inference artifact from the EvoLens API for production use.\n"),
-      "experiment_lineage.json": strToU8(JSON.stringify({ parents: candidate.parents, mutation: candidate.mutation }, null, 2)),
-      "README.md": strToU8("# EvoLens export\n\nReproducible candidate virtual-sensor specification and measured run manifest.\n"),
-    };
-    const blob = new Blob([zipSync(files)], { type: "application/zip" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${selectedStory.eyeName.toLowerCase().replaceAll(" ", "-")}.evolens.zip`;
-    link.click();
-    URL.revokeObjectURL(url);
-    return "local";
-  }, [artifactLabel, candidates, config, dataset, runId, selectedCandidateId, selectedStory.eyeName, source]);
+  }, [candidates, dataset, runId, selectedCandidateId]);
 
   const selectedCandidate = candidates.find((candidate) => candidate.id === selectedCandidateId);
   const value = useMemo<LabContextValue>(() => ({
@@ -433,6 +412,7 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
     candidates,
     baselines,
     spatial,
+    deployment,
     selectedCandidate,
     scientist,
     proposalId,
@@ -448,6 +428,7 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
       setCandidates([]);
       setBaselines([]);
       setGenerations([]);
+      setDeployment(undefined);
       setScientist(EMPTY_SCIENTIST);
       setProposalId(undefined);
       setPrivateSummaryApproved(false);
@@ -467,7 +448,7 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
     clearError: () => setError(undefined),
   }), [
     apiStatus, selectedStory, installStatus, dataset, config, phase, source, runId, artifactLabel,
-    generations, candidates, baselines, spatial, selectedCandidate, scientist, proposalId,
+    generations, candidates, baselines, spatial, deployment, selectedCandidate, scientist, proposalId,
     privateSummaryApproved, error,
     openWinningDemo, launchLiveRun, cancelRun, requestScientist, approveScientist, executeScientist,
     exportPackage, uploadDataset,

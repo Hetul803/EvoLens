@@ -1,12 +1,14 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { LabShell } from "@/components/lab-shell";
 import { useLab } from "@/components/lab-provider";
+import { SpectralResponseChart } from "@/components/charts";
 import { Icon } from "@/components/icons";
 import { Badge, Button, Card, LoadingDots, Notice, SectionHeading } from "@/components/ui";
 import { DATASET_GALLERY } from "@/lib/gallery-data";
+import { api, type ShowcaseComparison } from "@/lib/api";
 import { PRODUCT } from "@/lib/product";
 import type { DatasetStory, InstallStatus } from "@/lib/types";
 
@@ -54,6 +56,8 @@ function UploadDatasetPanel() {
   const [target, setTarget] = useState("target");
   const [group, setGroup] = useState("group_id");
   const [sampleId, setSampleId] = useState("");
+  const [taskType, setTaskType] = useState<"auto"|"classification"|"regression">("auto");
+  const [splitStrategy, setSplitStrategy] = useState<"auto"|"group_stratified"|"random">("auto");
   const uploading = phase === "loading";
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -63,6 +67,8 @@ function UploadDatasetPanel() {
       target: target.trim() || "target",
       group: group.trim() || undefined,
       sampleId: sampleId.trim() || undefined,
+      taskType,
+      splitStrategy,
     });
   }
 
@@ -77,12 +83,31 @@ function UploadDatasetPanel() {
         <div className="field"><label htmlFor="target-column">Target column</label><input className="input" id="target-column" onChange={(event) => setTarget(event.target.value)} value={target}/></div>
         <div className="field"><label htmlFor="group-column">Group column</label><input className="input" id="group-column" onChange={(event) => setGroup(event.target.value)} placeholder="Leave blank if unavailable" value={group}/></div>
         <div className="field"><label htmlFor="sample-column">Sample ID column</label><input className="input" id="sample-column" onChange={(event) => setSampleId(event.target.value)} placeholder="Optional" value={sampleId}/></div>
+        <div className="field"><label htmlFor="upload-task">Task type</label><select className="select" id="upload-task" onChange={(event)=>setTaskType(event.target.value as typeof taskType)} value={taskType}><option value="auto">Infer and validate</option><option value="classification">Classification</option><option value="regression">Regression</option></select></div>
+        <div className="field"><label htmlFor="upload-split">Split strategy</label><select className="select" id="upload-split" onChange={(event)=>setSplitStrategy(event.target.value as typeof splitStrategy)} value={splitStrategy}><option value="auto">Group-aware when available</option><option value="group_stratified">Require grouped split</option><option value="random">Warned random fallback</option></select></div>
         <Button disabled={!file || uploading} icon="upload" type="submit">{uploading ? <LoadingDots label="Validating upload"/> : "Validate dataset"}</Button>
       </div>
       <Notice tone="warning">CSV spectral columns must be named like <code>wl_450</code>. NPZ requires <code>X</code>, <code>wavelengths</code>, and <code>y</code>; <code>groups</code> is strongly recommended. Files stay in the local EvoLens workspace and are never bundled.</Notice>
       {dataset?.kind === "uploaded" && <div className="upload-ready"><Icon name="check"/><span><strong>{dataset.name}</strong> is validated and ready for a measured run.</span></div>}
     </form>
   </Card>;
+}
+
+function TaskEyeComparison() {
+  const [items, setItems] = useState<ShowcaseComparison[]>([]);
+  useEffect(() => {
+    let active = true;
+    api.compareShowcases().then((value) => active && setItems(value)).catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+  if (items.length !== 2) return null;
+  return <section className="section">
+    <SectionHeading eyebrow="Measured task comparison" title="One spectrum does not fit every task" description="These designs were selected independently on different real datasets and objectives. Their channels are not claimed to transfer across tasks."/>
+    <div className="grid-2 task-eye-comparison">{items.map(({dataset: compared, candidate, artifactSha256})=><Card key={compared.id}>
+      <div className="card-header"><div><h3>{compared.task === "classification" ? "Orbital Eye" : "Soil Eye"}</h3><p>{compared.name} · {compared.task}</p></div><Badge tone="success">Measured artifact</Badge></div>
+      <div className="card-body"><SpectralResponseChart candidate={candidate} dataset={compared}/><div className="channel-legend">{candidate.channels.map(channel=><div className="channel-pill" key={channel.id}><i style={{color:channel.color,background:channel.color}}/><strong>{channel.id}</strong><span>{channel.center.toFixed(1)} {compared.wavelengthVerified?"nm":"band"}</span></div>)}</div><div className="comparison-hash">Artifact <code>{artifactSha256.slice(0,16)}…</code></div></div>
+    </Card>)}</div>
+  </section>;
 }
 
 export default function LaunchPage() {
@@ -123,6 +148,8 @@ export default function LaunchPage() {
       <div className="grid-2" id="gallery-title">{DATASET_GALLERY.map((story) => <DatasetCard key={story.id} story={story}/>)}</div>
     </section>
 
+    <TaskEyeComparison/>
+
     <section className="section">
       <SectionHeading eyebrow="Bring your own spectra" title="Or validate a private local dataset" description="Private files remain local. Only compact aggregate evidence can reach GPT, and only after a separate explicit approval."/>
       <UploadDatasetPanel/>
@@ -156,7 +183,7 @@ export default function LaunchPage() {
     </section>
 
     {dataset && <section className="section"><SectionHeading eyebrow="Verified dataset" title="Ingest summary"/><Card className="dataset-summary-row">
-      <div><span>Dataset</span><strong>{dataset.name}</strong></div><div><span>Samples</span><strong>{dataset.samples?.toLocaleString() ?? "API did not report"}</strong></div><div><span>Source bands</span><strong>{dataset.bands ?? "API did not report"}</strong></div><div><span>Groups / scenes</span><strong>{dataset.groups ?? "API did not report"}</strong></div><div><span>Wavelength</span><strong>{dataset.wavelengthMin !== undefined && dataset.wavelengthMax !== undefined ? `${dataset.wavelengthMin}–${dataset.wavelengthMax} nm` : "API did not report"}</strong></div><div><span>Target</span><strong>{dataset.target}</strong></div>
+      <div><span>Dataset</span><strong>{dataset.name}</strong></div><div><span>Samples</span><strong>{dataset.samples?.toLocaleString() ?? "API did not report"}</strong></div><div><span>Source bands</span><strong>{dataset.bands ?? "API did not report"}</strong></div><div><span>Groups / scenes</span><strong>{dataset.groups ?? "API did not report"}</strong></div><div><span>Wavelength</span><strong>{dataset.wavelengthMin !== undefined && dataset.wavelengthMax !== undefined ? dataset.wavelengthVerified ? `${dataset.wavelengthMin}–${dataset.wavelengthMax} nm` : `Bands ${dataset.wavelengthMin}–${dataset.wavelengthMax} · calibration required` : "API did not report"}</strong></div><div><span>Target</span><strong>{dataset.target}</strong></div>
     </Card></section>}
   </LabShell>;
 }

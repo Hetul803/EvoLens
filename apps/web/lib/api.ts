@@ -3,6 +3,7 @@ import type {
   Candidate,
   Channel,
   DatasetSummary,
+  DeploymentProfile,
   EvolutionConfig,
   Generation,
   Metrics,
@@ -60,6 +61,7 @@ function metricFrom(raw: unknown, task: "regression" | "classification"): Metric
 
 export function normalizeDataset(raw: unknown, fallbackId: string): DatasetSummary {
   const value = object(raw);
+  const wavelengthMetadata = object(value.wavelength_metadata);
   const task = value.task_type === "classification" || value.task === "classification" ? "classification" : "regression";
   return {
     id: textValue(value.id ?? value.dataset_id, fallbackId),
@@ -69,6 +71,7 @@ export function normalizeDataset(raw: unknown, fallbackId: string): DatasetSumma
     groups: numberValue(value.groups ?? value.group_count ?? value.n_groups),
     wavelengthMin: numberValue(value.wavelength_min ?? value.min_wavelength),
     wavelengthMax: numberValue(value.wavelength_max ?? value.max_wavelength),
+    wavelengthVerified: wavelengthMetadata.can_display_nm === true,
     target: textValue(value.target ?? value.target_name, task === "classification" ? "class label" : "selected property"),
     kind: value.kind === "uploaded" ? "uploaded" : "public",
     task,
@@ -223,6 +226,31 @@ export function normalizeSpatial(raw: unknown): SpatialArtifact {
   };
 }
 
+export function normalizeDeployment(raw: unknown): DeploymentProfile | undefined {
+  const value = object(raw);
+  const channelCount = numberValue(value.channel_count);
+  const modelSize = numberValue(value.serialized_model_size_bytes);
+  const median = numberValue(value.median_inference_latency);
+  const p95 = numberValue(value.p95_inference_latency);
+  if (channelCount === undefined || modelSize === undefined || median === undefined || p95 === undefined) return undefined;
+  return {
+    taskType: value.task_type === "classification" ? "classification" : "regression",
+    channelCount,
+    estimatorType: textValue(value.estimator_type, "Not reported"),
+    serializedModelSizeBytes: modelSize,
+    measuredBatchSize: numberValue(value.measured_batch_size) ?? 0,
+    measuredHostCpu: textValue(value.measured_host_cpu, "Not reported"),
+    medianInferenceLatency: median,
+    p95InferenceLatency: p95,
+    latencyUnit: textValue(value.latency_unit, "milliseconds"),
+    preprocessingMedianLatency: numberValue(value.preprocessing_median_latency) ?? 0,
+    estimatedRuntimeMemoryBytes: numberValue(value.estimated_runtime_memory_bytes) ?? 0,
+    quantizationStatus: textValue(value.quantization_status, "Not reported"),
+    portabilityStatus: textValue(value.portability_status, "Not reported"),
+    benchmarkNotice: textValue(value.benchmark_notice, "Local benchmark, not a guarantee for embedded hardware"),
+  };
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 15_000);
@@ -269,8 +297,15 @@ export type DemoPayload = {
   baselines: Baseline[];
   generations: Generation[];
   spatial: SpatialArtifact;
+  deployment?: DeploymentProfile;
   scientist?: ScientistReport;
   artifactLabel?: string;
+};
+
+export type ShowcaseComparison = {
+  dataset: DatasetSummary;
+  candidate: Candidate;
+  artifactSha256: string;
 };
 
 export const api = {
@@ -282,15 +317,38 @@ export const api = {
     return request<unknown[]>("/datasets");
   },
 
+  async compareShowcases(): Promise<ShowcaseComparison[]> {
+    const raw = await request<JsonObject>("/showcases/comparison");
+    const items = Array.isArray(raw.items) ? raw.items : [];
+    return items.flatMap((item, index) => {
+      const value = object(item);
+      const dataset = normalizeDataset(value.dataset, `showcase-${index + 1}`);
+      const candidate = normalizeCandidate(value.candidate, index, dataset.task);
+      return candidate ? [{
+        dataset,
+        candidate,
+        artifactSha256: textValue(value.artifact_sha256, "Not reported"),
+      }] : [];
+    });
+  },
+
   async uploadDataset(
     file: File,
-    columns: { target: string; group?: string; sampleId?: string },
+    columns: {
+      target: string;
+      group?: string;
+      sampleId?: string;
+      taskType: "auto" | "classification" | "regression";
+      splitStrategy: "auto" | "group_stratified" | "random";
+    },
   ) {
     const body = new FormData();
     body.append("file", file);
     body.append("target_column", columns.target);
     if (columns.group) body.append("group_column", columns.group);
     if (columns.sampleId) body.append("sample_id_column", columns.sampleId);
+    body.append("task_type", columns.taskType);
+    body.append("split_strategy", columns.splitStrategy);
     const raw = await uploadRequest<JsonObject>("/datasets/upload", body);
     return normalizeDataset(raw, "uploaded-dataset");
   },
@@ -325,6 +383,7 @@ export const api = {
         .map((generation, index) => normalizeGeneration(generation, index))
         .filter((generation): generation is Generation => Boolean(generation)),
       spatial: normalizeSpatial(raw.spatial),
+      deployment: normalizeDeployment(raw.deployment_profile),
       scientist: normalizeScientist(raw.scientist),
       artifactLabel: textValue(raw.artifact_label ?? run.artifact_label) || undefined,
     };

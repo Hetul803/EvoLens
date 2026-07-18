@@ -24,6 +24,7 @@ from evolens_engine.datasets import DatasetValidationError, load_dataset
 from evolens_engine.demo import export_candidate, load_demo_artifact, run_evolution
 from evolens_engine.evaluation import EvaluationConfig, fit_and_measure
 from evolens_engine.genome import Genome
+from evolens_engine.registry import load_dataset_manifest
 from evolens_engine.sensor import integrate_spectra
 from evolens_engine.splits import DataSplit
 from evolens_engine.tasks import TaskSpec, infer_task
@@ -68,6 +69,7 @@ DATASET_ALIASES = {
 SHOWCASE_PATHS = {
     "hypso1-sea-land-cloud": SHOWCASE_DIR / "hypso1-sea-land-cloud-v1.npz",
     "ossl-icraf-isric-visnir": SHOWCASE_DIR / "ossl-icraf-isric-visnir-v1.npz",
+    "indian-pines": ROOT / "data" / "processed" / "indian-pines-v1.npz",
 }
 ARTIFACT_PATHS = {
     "hypso1-sea-land-cloud": SHOWCASE_DIR / "hypso1-sea-land-cloud-showcase.json",
@@ -132,11 +134,9 @@ def _manifest_files() -> list[Path]:
 
 def _read_manifest(path: Path) -> dict[str, Any]:
     try:
-        value = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
+        value = load_dataset_manifest(path).model_dump(mode="json")
+    except (OSError, ValueError) as error:
         raise RuntimeError(f"invalid dataset manifest: {path.name}") from error
-    if not isinstance(value, dict) or not value.get("id") or not value.get("version"):
-        raise RuntimeError(f"dataset manifest is incomplete: {path.name}")
     return value
 
 
@@ -295,13 +295,14 @@ def _engine_config(
     estimator = str(value.get("estimator", "extra_trees"))
     if estimator not in {"ridge", "extra_trees"}:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "invalid estimator")
+    preferred_split = str(manifest.get("split_strategy", "auto"))
     split: dict[str, Any]
     if dataset_id == "hypso1-sea-land-cloud":
         split = {
             "strategy": "metadata_prescribed",
             "seed": seed,
         }
-    elif dataset.groups is not None:
+    elif dataset.groups is not None and preferred_split != "random":
         split = {
             "strategy": "group_stratified",
             "validation_fraction": 0.2,
@@ -314,7 +315,12 @@ def _engine_config(
             "validation_fraction": 0.2,
             "test_fraction": 0.2,
             "seed": seed,
-            "warning": "No group IDs were supplied; sample-level isolation is used.",
+            "warning": (
+                "User explicitly requested a sample-level random fallback; supplied groups "
+                "are not used."
+                if dataset.groups is not None
+                else "No group IDs were supplied; sample-level isolation is used."
+            ),
         }
     return {
         **load_config,
@@ -441,6 +447,7 @@ def _result_payload(result: Mapping[str, Any]) -> dict[str, Any]:
         "generations": generations,
         "baselines": baselines,
         "spatial": post.get("spatial") or {},
+        "deployment_profile": post.get("deployment_profile") or {},
     }
 
 
@@ -531,6 +538,7 @@ def _run_response(run: RunRecord, session: Session) -> dict[str, Any]:
             "generations": [],
             "baselines": [],
             "spatial": {},
+            "deployment_profile": {},
         }
     )
     if not result:
@@ -830,6 +838,41 @@ def list_datasets(session: Session = Depends(session_dependency)) -> list[dict[s
     return [_dataset_summary(item) for item in records]
 
 
+@app.get("/showcases/comparison")
+def compare_showcase_eyes(
+    session: Session = Depends(session_dependency),
+) -> dict[str, Any]:
+    items = []
+    for dataset_id in ("hypso1-sea-land-cloud", "ossl-icraf-isric-visnir"):
+        record = session.get(DatasetRecord, dataset_id)
+        artifact_path = ARTIFACT_PATHS[dataset_id]
+        if record is None or not record.installed or not artifact_path.is_file():
+            raise HTTPException(
+                status.HTTP_409_CONFLICT, "both measured showcase artifacts must be installed"
+            )
+        result = load_demo_artifact(artifact_path)
+        selected = (result.get("post_selection") or {}).get("selected")
+        if not isinstance(selected, Mapping):
+            raise HTTPException(status.HTTP_409_CONFLICT, "showcase candidate is unavailable")
+        items.append(
+            {
+                "dataset": _dataset_summary(record),
+                "candidate": _candidate_payload(
+                    selected,
+                    candidate_id=f"{dataset_id}-selected-eye",
+                    selected=True,
+                ),
+                "task": result.get("task"),
+                "artifact_sha256": _sha256(artifact_path),
+            }
+        )
+    return {
+        "title": "One spectrum does not fit every task",
+        "items": items,
+        "claim": "Task-specific measured candidates; no cross-dataset transfer claim.",
+    }
+
+
 @app.get("/datasets/{dataset_id}")
 def get_dataset(dataset_id: str, session: Session = Depends(session_dependency)) -> dict[str, Any]:
     record = session.get(DatasetRecord, _resolve_dataset_id(dataset_id))
@@ -882,6 +925,8 @@ async def upload_dataset(
     target_column: str = Form("target"),
     group_column: str | None = Form(None),
     sample_id_column: str | None = Form(None),
+    task_type: str = Form("auto"),
+    split_strategy: str = Form("auto"),
     session: Session = Depends(session_dependency),
 ) -> dict[str, Any]:
     suffix = Path(file.filename or "").suffix.lower()
@@ -914,12 +959,35 @@ async def upload_dataset(
     except HTTPException:
         destination.unlink(missing_ok=True)
         raise
-    inferred_task = infer_task(dataset)
+    if task_type not in {"auto", "classification", "regression"}:
+        destination.unlink(missing_ok=True)
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "invalid task type")
+    if split_strategy not in {"auto", "group_stratified", "random"}:
+        destination.unlink(missing_ok=True)
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "invalid split strategy")
+    if split_strategy == "group_stratified" and dataset.groups is None:
+        destination.unlink(missing_ok=True)
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            "group_stratified requires a valid group column or NPZ groups array",
+        )
+    if task_type == "auto":
+        inferred_task = infer_task(dataset)
+    elif task_type == "classification":
+        inferred_task = TaskSpec("classification")
+    else:
+        inferred_task = TaskSpec("regression")
+    try:
+        inferred_task.validate(dataset)
+    except ValueError as error:
+        destination.unlink(missing_ok=True)
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(error)) from error
     manifest = {
         "id": upload_id,
         "version": "local-1",
         "display_name": Path(file.filename or upload_id).stem,
         "task_type": inferred_task.task_type,
+        "split_strategy": split_strategy,
         "target_names": [target_column],
         "target_column": target_column,
         "group_column": group_column,

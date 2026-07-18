@@ -37,6 +37,16 @@ def test_health_and_real_registry(client: TestClient) -> None:
     assert records["ossl-icraf-isric-visnir"]["samples"] == 1_979
     assert "selected ICRAF.ISRIC" in records["ossl-icraf-isric-visnir"]["license"]
 
+    comparison = client.get("/showcases/comparison")
+    assert comparison.status_code == 200
+    items = comparison.json()["items"]
+    assert len(items) == 2
+    assert {item["dataset"]["task_type"] for item in items} == {
+        "classification",
+        "regression",
+    }
+    assert len({item["candidate"]["genome_hash"] for item in items}) == 2
+
 
 @pytest.mark.parametrize("dataset_id", ["hypso1", "ossl"])
 def test_precomputed_showcase_is_measured_and_persisted(
@@ -184,10 +194,15 @@ def test_offline_scientist_approval_execution_and_export(
     with zipfile.ZipFile(archive_path) as archive:
         assert {
             "sensor_spec.json",
-            "metrics.json",
+            "task_spec.json",
+            "dataset_manifest.json",
+            "metrics_validation.json",
+            "metrics_test.json",
+            "deployment_profile.json",
             "run_manifest.json",
             "limitations.md",
         }.issubset(archive.namelist())
+        assert len(archive.namelist()) == 20
         manifest = json.loads(archive.read("run_manifest.json"))
         assert manifest["run_id"] == run_id
         assert manifest["dataset"]["provenance_complete"] is True
