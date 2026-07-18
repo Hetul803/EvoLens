@@ -36,6 +36,7 @@ from sqlmodel import Session, col, select
 
 from apps.api.database import engine as database_engine
 from apps.api.database import initialize_database, session_dependency
+from apps.api.lab import router as lab_router
 from apps.api.models import (
     AuditEventRecord,
     DatasetRecord,
@@ -183,13 +184,28 @@ def _sync_registry() -> None:
             existing = session.get(DatasetRecord, dataset_id)
             processed = SHOWCASE_PATHS.get(dataset_id)
             installed = bool(processed and processed.is_file())
+            processed_path = str(processed) if installed and processed else None
+            # Prepared showcase derivatives are immutable for a manifest version.  Reuse
+            # their persisted digest on ordinary startups so launching the API does not
+            # repeatedly stream multi-megabyte scientific artifacts from cloud-backed
+            # workspaces.  Preparation/upload paths still compute a fresh digest.
+            checksum = None
+            if installed and processed:
+                checksum = (
+                    existing.checksum
+                    if existing is not None
+                    and existing.version == str(manifest["version"])
+                    and existing.processed_path == processed_path
+                    and existing.checksum
+                    else _sha256(processed)
+                )
             values = {
                 "version": str(manifest["version"]),
                 "display_name": str(manifest.get("display_name", dataset_id)),
                 "manifest_json": _json(manifest),
                 "installed": installed,
-                "processed_path": str(processed) if installed and processed else None,
-                "checksum": _sha256(processed) if installed and processed else None,
+                "processed_path": processed_path,
+                "checksum": checksum,
                 "updated_at": now(),
             }
             if existing is None:
@@ -803,6 +819,7 @@ app = FastAPI(
     version=PRODUCT_VERSION,
     lifespan=lifespan,
 )
+app.include_router(lab_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[

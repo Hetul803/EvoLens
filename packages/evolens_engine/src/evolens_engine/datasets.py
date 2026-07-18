@@ -216,7 +216,9 @@ def validate_dataset(
 
     checked_spatial_target: np.ndarray | None = None
     if spatial_target is not None:
-        checked_spatial_target = _numeric("spatial_target", spatial_target, (2,))
+        checked_spatial_target = _target(spatial_target)
+        if checked_spatial_target.ndim != 2:
+            raise DatasetValidationError("spatial_target must be a two-dimensional label map")
         if checked_shape is None or checked_spatial_target.shape != checked_shape:
             raise DatasetValidationError("spatial_target must match the cube spatial dimensions")
 

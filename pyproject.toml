@@ -22,14 +22,16 @@ dependencies = [
   "scikit-learn>=1.5,<2",
   "scipy>=1.14,<2",
   "sqlmodel>=0.0.22,<1",
+  "tifffile>=2025.5,<2027",
+  "torch>=2.5,<2.10",
   "uvicorn[standard]>=0.30,<1",
+  "xarray>=2024.10,<2027",
+  "zarr>=2.18,<4",
 ]
 
 [project.optional-dependencies]
 data = [
   "hypso==26.5.1",
-  "xarray>=2024.10,<2026",
-  "zarr>=2.18,<3",
 ]
 dev = [
   "mypy>=1.11,<2",
@@ -64,3 +66,7 @@ python_version = "3.11"
 warn_unused_ignores = true
 check_untyped_defs = true
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["tifffile", "tifffile.*", "zarr", "zarr.*"]
+follow_imports = "skip"
