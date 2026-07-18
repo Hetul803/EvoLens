@@ -65,7 +65,7 @@ explicitly identified as source metadata.
 
 ## 2026-07-18 — Measured real-data showcases
 
-- Built the final HYPSO-1 showcase with population 16 × 6 generations in 24.11 seconds. The
+- Built the final HYPSO-1 showcase with population 16 × 6 generations in 24.62 seconds. The
   metadata-prescribed split contains 4,800 train, 1,800 validation, and 1,800 test pixels
   with scenes isolated. The selected four-channel candidate measured validation balanced
   accuracy 0.9344 and held-out test balanced accuracy 0.7639. The gap is retained rather
@@ -100,8 +100,8 @@ explicitly identified as source metadata.
   values are still computed by deterministic code. Live and offline interpretations appear
   only after a measured executor result exists.
 - Measured deployment profiles from the final fitted estimators on the current host.
-  HYPSO-1 measured 9,048,065 serialized bytes, 3.593 ms median and 3.788 ms p95 prediction
-  for a batch of 256; Gaussian integration measured 0.403 ms median. OSSL measured 9,126,593
+  HYPSO-1 measured 9,048,065 serialized bytes, 3.700 ms median and 3.888 ms p95 prediction
+  for a batch of 256; Gaussian integration measured 0.331 ms median. OSSL measured 9,126,593
   bytes, 4.531 ms median and 4.757 ms p95 prediction; integration measured 3.595 ms median.
   These are local macOS/arm measurements, not embedded-hardware guarantees. Peak memory and
   quantization remain explicitly unmeasured.
@@ -109,6 +109,9 @@ explicitly identified as source metadata.
   validation/test metrics, baselines, complete dataset source/citation/license, derivative
   and raw-source hashes, preprocessing, split, deployment profile, limitations, and the
   candidate/physical-validation claims boundary.
+- A final acceptance audit added the HYPSO RGB-like proxy for the four-channel run and
+  persisted/displayed validation and held-out per-class precision, recall, F1, support,
+  and confusion matrices with the registered sea/land/cloud label mapping.
 
 ## 2026-07-18 — Product laboratory and QA
 
@@ -163,6 +166,8 @@ explicitly identified as source metadata.
   deployment profiles, and complete scientific exports.
 - `1abfb09` — measured two-eye comparison, upload mapping, wavelength honesty, and
   deployment/export product integration.
+- `afa07f2` — named per-class classification evidence, confusion matrices, and the
+  visible-spectrum RGB-like HYPSO baseline.
 
 ## Material decisions
 
