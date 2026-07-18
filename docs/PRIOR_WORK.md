@@ -4,5 +4,14 @@ Before OpenAI Build Week, the project owner conducted hyperspectral-imaging rese
 
 None of those datasets, code, metrics, selected channels, or conclusions are Build Week output, and none are included in this repository. EvoLens does not seed or hard-code that historical design as a winner.
 
-The Build Week contribution is the new EvoLens platform: deterministic dataset validation and group-aware evaluation, versioned virtual-sensor genomes, multi-objective evolution, baselines, robustness and ablation tests, persistence and APIs, the constrained GPT-5.6 scientist workflow, the laboratory user experience, reproducible synthetic demonstration, export package, tests, documentation, and deployment tooling.
+The Build Week contribution is the new EvoLens platform: public-data registry and
+deterministic preparation, task-typed group-aware evaluation, versioned virtual-sensor
+genomes, multi-objective evolution, baselines, robustness and ablation tests, persistence
+and APIs, the constrained GPT-5.6 scientist workflow, the laboratory user experience,
+traceable real-public-data showcases, export package, tests, documentation, and deployment
+tooling.
 
+The HYPSO-1 and OSSL/ICRAF–ISRIC datasets and labels/measurements are third-party work. Their
+sources, citations, licenses, and the exact EvoLens subset/filter are documented separately;
+they are not Build Week data collection. Metrics are new only when produced by the EvoLens
+engine from a recorded public-data preparation and run.

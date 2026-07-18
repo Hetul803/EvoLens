@@ -1,0 +1,39 @@
+name: evolens
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    environment:
+      EVOLENS_DATABASE_URL: sqlite:////workspace/.evolens/evolens.db
+      EVOLENS_CORS_ORIGINS: http://127.0.0.1:${EVOLENS_WEB_PORT:-3000},http://localhost:${EVOLENS_WEB_PORT:-3000}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5.6-sol}
+    ports:
+      - "127.0.0.1:${EVOLENS_API_PORT:-8000}:8000"
+    volumes:
+      - evolens_state:/workspace/.evolens
+      - ./data:/workspace/data
+      - ./artifacts:/workspace/artifacts
+      - evolens_exports:/workspace/exports
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://127.0.0.1:${EVOLENS_API_PORT:-8000}
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+    ports:
+      - "127.0.0.1:${EVOLENS_WEB_PORT:-3000}:3000"
+    restart: unless-stopped
+
+volumes:
+  evolens_state:
+  evolens_exports:
