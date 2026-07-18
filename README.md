@@ -84,8 +84,8 @@ report — live GPT-5.6 disabled**. A proposal is never presented as a measured 
 
 ## Quick start
 
-Requirements: Python 3.11+, Node.js 20+, npm, Git, and a Unix-like shell. The engine is
-CPU-first and does not require CUDA.
+Requirements: Python 3.11+, Node.js 20.19+ (or current Node 22 LTS), npm, Git, and a
+Unix-like shell. The engine is CPU-first and does not require CUDA.
 
 ```bash
 git clone <repository-url> evolens
@@ -152,6 +152,25 @@ The public-data adapters preserve their native provenance. HYPSO-1 source scenes
 labels are prepared into a scene-grouped classification table. OSSL spectra are joined
 to a declared laboratory property and grouped so related scans cannot cross partitions.
 The exact adapter contract is in [Methodology](docs/METHODOLOGY.md).
+
+Indian Pines is also implemented as a guided local-import adapter. Because authoritative
+redistribution rights are unclear, EvoLens does not fetch or bundle it. After the user
+places the two expected MATLAB files under `data/raw/indian-pines/`,
+`make dataset-prepare DATASET=indian-pines` validates the cube/labels, preserves
+background, creates spatial-block groups, and emits an explicitly Grade D band-index design.
+
+## Deployment evidence and export
+
+After final selection, EvoLens measures the fitted estimator and Gaussian integration on
+the current host CPU. It records actual serialized model size, batch size, median/p95
+latency, an array/model-based memory estimate, and anything it could not measure. The UI
+and export state **Local benchmark, not a guarantee for embedded hardware**. No
+target-device, energy, detector, filter, ONNX, or quantization compatibility is inferred.
+
+The server-generated `.evolens.zip` contains 20 reviewable files: separate task, dataset,
+provenance, preprocessing, split, validation, test, baseline, robustness, deployment,
+lineage, sensor, response-curve, model-card, limitation, example, and run records. It
+embeds neither source datasets nor executable model pickles.
 
 ## Quality and reproducibility commands
 

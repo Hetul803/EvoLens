@@ -35,9 +35,15 @@ explicitly identified as source metadata.
   versions, grouping semantics, and target definitions in the derivatives. A final export
   audit caught missing embedded source/citation fields; both adapters and all affected
   artifacts were regenerated before handoff.
+- Added a fully executable guided-import Indian Pines adapter. It validates user-supplied
+  MATLAB arrays, excludes label-zero background from supervised fitting while retaining it
+  in spatial artifacts, creates atomic spatial-block groups, and emits a Grade D band-index
+  derivative. Unclear rights prevent automatic download or bundling.
+- Replaced ordinary ZIP timestamps in prepared NPZ files with fixed entry ordering and
+  timestamps. Two consecutive complete preparation runs produced identical hashes.
 - Final derivative SHA-256 values:
-  - HYPSO-1: `349ddd7c676f2176686e6182d338df648fde256f0fed4aa4e73ad21408ff0a94`
-  - OSSL ICRAF–ISRIC: `a816e9e2d2c1e43f54f4a4ff855716893b6e95d3001a0c62ac019622567a4699`
+  - HYPSO-1: `84a949c2966094312ab34246249947b598ce21d61f17aa0c77236557a58bc2e5`
+  - OSSL ICRAF–ISRIC: `3c85b8a38074a902101110fbbc809f8d0dddd91ddced2166e95bef7d9cadeb8a`
 
 ## 2026-07-18 — Deterministic scientific engine
 
@@ -53,18 +59,18 @@ explicitly identified as source metadata.
   is opened once, after selection is frozen, for final reporting.
 - Added identical-split full-spectrum, evenly spaced, and repeated-random baselines;
   noise/seed/drift/width/dropout robustness; channel ablation; task-aware spatial outputs;
-  and an inspectable 11-file `.evolens.zip` export without unsafe model pickles.
+  and an inspectable 20-file `.evolens.zip` export without unsafe model pickles.
 - All output is described as a candidate virtual sensor. Fabrication, calibration,
   certification, optical review, and physical validation remain out of scope.
 
 ## 2026-07-18 — Measured real-data showcases
 
-- Built the HYPSO-1 showcase with population 16 × 6 generations in 24.22 seconds. The
+- Built the final HYPSO-1 showcase with population 16 × 6 generations in 24.11 seconds. The
   metadata-prescribed split contains 4,800 train, 1,800 validation, and 1,800 test pixels
   with scenes isolated. The selected four-channel candidate measured validation balanced
   accuracy 0.9344 and held-out test balanced accuracy 0.7639. The gap is retained rather
   than hidden.
-- Built the OSSL ICRAF–ISRIC showcase with population 16 × 6 generations in 42.31 seconds.
+- Built the final OSSL ICRAF–ISRIC showcase with population 16 × 6 generations in 41.95 seconds.
   The group-stratified split contains 1,190 train, 393 validation, and 396 test samples
   with all 670 sites atomic. The selected four-channel candidate measured validation
   R² 0.5957 and held-out test R² 0.2820. The lower held-out result is reported as measured.
@@ -93,8 +99,15 @@ explicitly identified as source metadata.
   GPT-5.6 disabled**. Offline proposals remain model-interface samples; measured follow-up
   values are still computed by deterministic code. Live and offline interpretations appear
   only after a measured executor result exists.
-- Verified a generated 11-file export contains run ID, code version, complete dataset source,
-  citation, license, derivative hash, group-aware split, task, metrics, limitations, and the
+- Measured deployment profiles from the final fitted estimators on the current host.
+  HYPSO-1 measured 9,048,065 serialized bytes, 3.593 ms median and 3.788 ms p95 prediction
+  for a batch of 256; Gaussian integration measured 0.403 ms median. OSSL measured 9,126,593
+  bytes, 4.531 ms median and 4.757 ms p95 prediction; integration measured 3.595 ms median.
+  These are local macOS/arm measurements, not embedded-hardware guarantees. Peak memory and
+  quantization remain explicitly unmeasured.
+- Verified a generated 20-file export contains run ID, code version, task spec, separate
+  validation/test metrics, baselines, complete dataset source/citation/license, derivative
+  and raw-source hashes, preprocessing, split, deployment profile, limitations, and the
   candidate/physical-validation claims boundary.
 
 ## 2026-07-18 — Product laboratory and QA
@@ -108,20 +121,48 @@ explicitly identified as source metadata.
   comparisons, candidate details, offline proposal approval/execution, and post-experiment
   interpretation. A 390 × 844 mobile pass showed no horizontal overflow and a usable mobile
   navigation grid.
+- Repeated browser QA after the final task-comparison and deployment changes. Both measured
+  Orbital/Soil response charts loaded from the API, the HYPSO judge action opened its measured
+  arena, the export page listed all 20 required files, and the downloaded archive contained
+  the same 20 entries plus the measured local deployment profile. Browser error/warning logs
+  were empty; the 390 × 844 pass again showed no horizontal overflow.
 - Fixed the reload watcher to exclude `.venv`, enabled the local Browser origin, and added
   explicit engine `PYTHONPATH` wiring to Make/dev commands after the current Anaconda-backed
   virtual environment failed to honor pip's editable `.pth` entry for direct scripts.
+- During the final browser pass the local NumPy installation was found incomplete after a hot
+  reload (`numpy/__init__.py` and `_globals.py` were absent). Reinstalling the pinned-compatible
+  NumPy 2.2.6 wheel repaired the environment; the application and full gates were rerun rather
+  than accepting the frontend's honest unavailable-data fallback as a pass.
 
 ### Final verification
 
-- `make test` — 22 passed; one upstream Starlette/httpx deprecation warning.
+- `make test` — 25 passed; one upstream Starlette/httpx deprecation warning.
 - `make check` — Ruff lint and formatting, strict mypy, ESLint, TypeScript, and Next.js
   production build passed; all seven application/static routes built.
 - `npm --prefix apps/web run test:e2e` — Chromium critical flow passed.
 - `git diff --check` — passed.
+- `pip check` — no broken Python requirements after repairing the local NumPy package
+  metadata; `npm audit --audit-level=high` — zero known vulnerabilities.
+- Tracked-file secret, private/generated-data, and unfinished-marker scans — clean. The
+  only tracked private-data path entry is the intentional empty `data/private/.gitkeep`;
+  no private spectra, database, `.env`, key, or export archive is tracked.
 - `docker compose config --quiet` — passed. An image build was not run because the local
   Docker daemon was stopped; `docker info` reported that it could not connect to the user
   socket. This is an environment limitation, not a claimed successful container build.
+
+## Recorded milestone commits
+
+- `d22147f` — establish scientific monorepo.
+- `0c2547d` — audit inherited prototype and enforce the real-data direction.
+- `214b432` — task-aware deterministic evolution engine.
+- `137c3fd` — verified public dataset registry and real showcase inputs.
+- `8c2bcda` — persistent API, uploads, and constrained GPT scientist workflow.
+- `5896034` — integrated six-stage scientific laboratory.
+- `cbb4c1a` — documentation, developer tooling, and submission audit.
+- `414c435` — typed registry, deterministic preparation, Indian Pines adapter, measured
+  deployment profiles, and complete scientific exports.
+- `1abfb09` — measured two-eye comparison, upload mapping, wavelength honesty, and
+  deployment/export product integration.
 
 ## Material decisions
 

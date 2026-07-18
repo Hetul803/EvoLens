@@ -67,6 +67,12 @@ Indian Pines source copy. EvoLens does not auto-download or redistribute the raw
 because authoritative redistribution rights are unresolved. It also does not label bands
 in nanometers because exact per-band calibration is not registered.
 
+The executable adapter expects the conventional corrected-cube and ground-truth MATLAB
+files, validates their numeric/spatial contract, removes label-zero background only from
+supervised samples, preserves background in the spatial target, and uses atomic spatial
+blocks for splitting. Source hashes and the user's retained citation travel with the local
+derivative and export.
+
 ## Local storage and deletion
 
 `fetch` writes immutable files beneath `data/raw/<dataset>/`. General preparation writes a

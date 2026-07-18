@@ -112,6 +112,17 @@ in the registered source. EvoLens therefore does not auto-download or bundle it 
 candidate channels as band indices. It remains useful for users who already have an
 authorized source copy and retain its citation.
 
+Place `Indian_pines_corrected.mat` and `Indian_pines_gt.mat` in
+`data/raw/indian-pines/`, then run:
+
+```bash
+make dataset-prepare DATASET=indian-pines
+```
+
+The adapter verifies numeric shapes, retains zero-valued background only for spatial
+rendering, groups labeled pixels by spatial block, records both source hashes, and writes
+the ignored local derivative to `data/processed/indian-pines-v1.npz`.
+
 ## Commands
 
 Install first so the pinned environment exists:

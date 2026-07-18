@@ -37,6 +37,16 @@ fabricated channel, detector compatibility, or field readiness.
 
 ## Deployment-relevant objectives
 
+The current export includes a measured `DeploymentProfile`: task and channel count,
+preprocessing steps, estimator type, in-memory joblib serialization size, batch size,
+current host CPU, median/p95 model-prediction latency, median/p95 Gaussian-integration
+latency, and an estimate based on the actual model and measured arrays. The fitted joblib
+payload is measured but deliberately not exported because loading executable pickle-family
+artifacts is unsafe outside a trusted environment. Peak process memory, quantization,
+target-device latency, energy, and deadline behavior remain unmeasured.
+
+Every profile says **Local benchmark, not a guarantee for embedded hardware**.
+
 Future optimization can add measured or explicitly modeled objectives:
 
 - acquisition time and exposure budget;
@@ -118,8 +128,8 @@ the same version label.
 
 ## Milestones
 
-1. **Profile export:** deterministic conversion of an EvoLens candidate to a neutral,
-   signed deployment specification with golden test vectors.
+1. **Signed profile evolution:** extend the current measured local profile into a signed,
+   target-specific deployment specification with golden test vectors.
 2. **Hardware-in-the-loop:** measured response curves and target-board estimator benchmark.
 3. **Calibration transfer:** paired reference/prototype data with uncertainty propagation.
 4. **Shadow pilot:** versioned field telemetry with no autonomous downstream action.

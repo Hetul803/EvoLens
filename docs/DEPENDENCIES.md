@@ -29,10 +29,10 @@ used for a scientific run is recorded in its manifest.
 
 ## Frontend runtime
 
-The web application uses Next.js, React, and TypeScript. `fflate` supports browser-safe ZIP
-handling where required. ESLint and Next's configuration provide lint gates; Playwright is
-available for critical-path browser testing. Exact resolved versions belong in the npm
-lockfile and build evidence.
+The web application uses Next.js, React, and TypeScript. The API's Python standard library
+creates inspectable ZIP exports. ESLint and Next's configuration provide lint gates;
+Playwright is available for critical-path browser testing. Exact resolved versions belong
+in the npm lockfile and build evidence.
 
 ## Containers
 

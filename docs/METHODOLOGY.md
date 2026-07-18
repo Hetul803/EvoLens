@@ -206,10 +206,11 @@ backend evaluation; it cannot algebraically invent a result in the browser.
 ## Finalization and export
 
 After a candidate is selected on validation data, configuration and candidate hashes are
-frozen. The test partition is evaluated once for the final record. The export includes
-the sensor spec, sampled response curves, task metrics, robustness report, run and source
-manifests, model card, limitations, calibration/inference examples, lineage, attribution,
-and safe model metadata. Serialized estimators are not loaded from untrusted uploads.
+frozen. The test partition is evaluated once for the final record. The 20-file export keeps
+validation and held-out test metrics separate and includes task, sensor, dataset,
+provenance, preprocessing, split, baselines, robustness, lineage, response curves, measured
+local deployment evidence, examples, model card, and limitations. Serialized estimators
+are measured for size but are not exported or loaded from untrusted uploads.
 
 Reproducibility requires the exact dataset source files, preparation version, code
 version, dependencies, seed, and numerical platform. Small floating-point variation may
