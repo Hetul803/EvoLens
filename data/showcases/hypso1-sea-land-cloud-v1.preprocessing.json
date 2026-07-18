@@ -1,0 +1,140 @@
+{
+  "dataset_id": "hypso1-sea-land-cloud",
+  "dataset_version": "1.0",
+  "task_type": "classification",
+  "target": "sea_land_cloud",
+  "target_labels": [
+    "sea",
+    "land",
+    "cloud"
+  ],
+  "wavelength_metadata_type": "verified_sensor_calibration",
+  "wavelength_units": "nm",
+  "group_column": "capture_id",
+  "split_strategy": "scene_held_out",
+  "scene_splits": {
+    "bangladesh_2022-10-26T04-02-56Z": "train",
+    "gobabeb_2022-09-18T08-49-33Z": "train",
+    "incheon_2022-08-27T01-50-09Z": "train",
+    "erie_2022-08-27T16-05-37Z": "validation",
+    "venice_2022-09-21T09-30-26Z": "test"
+  },
+  "preprocessing_version": "evolens-hypso1-v1",
+  "seed": 5601,
+  "source": "https://dataverse.no/dataset.xhtml?persistentId=doi:10.18710/ZR0MVS&version=1.0",
+  "license": "CC BY-NC-SA 4.0",
+  "citation": "Alvarez Justo, Jon (2026). HYPSO-1 Sea-Land-Cloud Labeled Dataset. DataverseNO, V1. https://doi.org/10.18710/ZR0MVS",
+  "source_doi": "10.18710/ZR0MVS",
+  "calibration": {
+    "hypso": "26.5.1",
+    "coeff_type": "moved"
+  },
+  "created_at": "2026-07-18T19:21:29.565277+00:00",
+  "code_commit": "0c2547dca5b65a677e5d0514921240b6db67f29f",
+  "hypso_package_version": "26.5.1",
+  "hypso1_calibration_package_version": "26.5.1",
+  "raw_files": {
+    "bangladesh_2022-10-26T04-02-56Z-l1a.nc": {
+      "sha256": "81e4d20872bdb2c87c950db3280ba35769b5ecdac3875df457e286d1922889a8",
+      "bytes": 96916149,
+      "split": "train"
+    },
+    "bangladesh_2022-10-26T04-02-56Z-slc-labels.bin": {
+      "sha256": "7bb856ad0160f9097b2f9176e5a50e7842801f5199944458df97942a88d0a723",
+      "bytes": 653904,
+      "split": "train"
+    },
+    "gobabeb_2022-09-18T08-49-33Z-l1a.nc": {
+      "sha256": "b234d5663785528f4d17f0a9aebc326c80cc5a3f8b9b786ccbe860be95ce5bea",
+      "bytes": 63898031,
+      "split": "train"
+    },
+    "gobabeb_2022-09-18T08-49-33Z-slc-labels.bin": {
+      "sha256": "aa50a407cc8cac8dc1d7291792927aba3b976dceaa3254500e41cad23fd81269",
+      "bytes": 653904,
+      "split": "train"
+    },
+    "incheon_2022-08-27T01-50-09Z-l1a.nc": {
+      "sha256": "f4634d04e98a13b3f8aa2677c06b9f948f1dc909fc78a33d8bc12b02636bbf41",
+      "bytes": 93430911,
+      "split": "train"
+    },
+    "incheon_2022-08-27T01-50-09Z-slc-labels.bin": {
+      "sha256": "a0f9b95199d2bf17f7da61f3ac93e3be3b4cac28423092fa3b2857ae4041304b",
+      "bytes": 653904,
+      "split": "train"
+    },
+    "erie_2022-08-27T16-05-37Z-l1a.nc": {
+      "sha256": "4695a154b362f66aabf1de82ebafdaac4a4663922bba2497b76d222109d01811",
+      "bytes": 99191257,
+      "split": "validation"
+    },
+    "erie_2022-08-27T16-05-37Z-slc-labels.bin": {
+      "sha256": "c1b4bd2559bab94974f38c0d6806a01d1acd8d7c7b33675bcb6233b5b15c1858",
+      "bytes": 653904,
+      "split": "validation"
+    },
+    "venice_2022-09-21T09-30-26Z-l1a.nc": {
+      "sha256": "1a5e3401cdb4e0d48fe7b9982d0465b5a14994b6f59bff32ab942e99afb9e6ec",
+      "bytes": 97440068,
+      "split": "test"
+    },
+    "venice_2022-09-21T09-30-26Z-slc-labels.bin": {
+      "sha256": "28669efc3376b254cb4bd7179515108faac0a2843324ab823d4146b01392ff1f",
+      "bytes": 653904,
+      "split": "test"
+    }
+  },
+  "selection": {
+    "scene_count": 5,
+    "sample_count": 8400,
+    "class_counts_by_scene": {
+      "bangladesh_2022-10-26T04-02-56Z": {
+        "sea": 600,
+        "land": 600,
+        "cloud": 0
+      },
+      "gobabeb_2022-09-18T08-49-33Z": {
+        "sea": 600,
+        "land": 600,
+        "cloud": 600
+      },
+      "incheon_2022-08-27T01-50-09Z": {
+        "sea": 600,
+        "land": 600,
+        "cloud": 600
+      },
+      "erie_2022-08-27T16-05-37Z": {
+        "sea": 600,
+        "land": 600,
+        "cloud": 600
+      },
+      "venice_2022-09-21T09-30-26Z": {
+        "sea": 600,
+        "land": 600,
+        "cloud": 600
+      }
+    },
+    "maximum_per_class_per_scene": 600,
+    "band_count": 112,
+    "removed_band_indices": [
+      0,
+      1,
+      2,
+      3,
+      106,
+      107,
+      108,
+      109
+    ],
+    "removed_band_reason": "Dataset authors' documented model preprocessing excludes edge bands 0\u20133 and 106\u2013109.",
+    "wavelength_min_nm": 404.6371804881935,
+    "wavelength_max_nm": 801.959176333491,
+    "spatial_scene": "venice_2022-09-21T09-30-26Z",
+    "spatial_stride": 20
+  },
+  "output": {
+    "path": "data/showcases/hypso1-sea-land-cloud-v1.npz",
+    "sha256": "349ddd7c676f2176686e6182d338df648fde256f0fed4aa4e73ad21408ff0a94"
+  }
+}

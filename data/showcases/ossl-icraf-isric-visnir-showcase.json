@@ -1,0 +1,5759 @@
+{
+  "claims": {
+    "design_kind": "candidate virtual spectral sensor",
+    "physical_validation": "out of scope and not performed",
+    "wavelength_display_verified": true
+  },
+  "constraints": {
+    "exposure_budget": null,
+    "forbidden_regions": [],
+    "fwhm_max": 120.0,
+    "fwhm_min": 18.0,
+    "max_channels": 8,
+    "max_pairwise_overlap": 0.8,
+    "min_separation": 20.0,
+    "wavelength_max": 2500.0,
+    "wavelength_min": 350.0
+  },
+  "dataset": {
+    "dataset_id": "7ec712cf58775246de37cdc8c27648e7b631fc3e2883eb45f6c4e7c8dd1141c6",
+    "declared_citation": "Safanelli, J. L. et al. (2025). Open Soil Spectral Library (OSSL): Building reproducible soil calibration models through open development and community engagement. PLOS ONE 20(1): e0296545. https://doi.org/10.1371/journal.pone.0296545",
+    "declared_license": "CC BY 4.0 (selected ICRAF.ISRIC source component)",
+    "declared_source": "https://docs.soilspectroscopy.org/db-access.html",
+    "private_data_included": false,
+    "provenance_complete": true,
+    "source_file_sha256": "a816e9e2d2c1e43f54f4a4ff855716893b6e95d3001a0c62ac019622567a4699",
+    "source_filename": "ossl-icraf-isric-visnir-v1.npz",
+    "summary": {
+      "bands": 1076,
+      "dataset_id": "7ec712cf58775246de37cdc8c27648e7b631fc3e2883eb45f6c4e7c8dd1141c6",
+      "groups": 670,
+      "has_spatial_cube": false,
+      "samples": 1979,
+      "targets": 1,
+      "wavelength_max": 2500.0,
+      "wavelength_max_nm": 2500.0,
+      "wavelength_metadata": {
+        "can_display_nm": true,
+        "source": "npz_metadata",
+        "status": "verified",
+        "unit": "nm"
+      },
+      "wavelength_min": 350.0,
+      "wavelength_min_nm": 350.0
+    },
+    "wavelength_metadata": {
+      "can_display_nm": true,
+      "source": "npz_metadata",
+      "status": "verified",
+      "unit": "nm"
+    }
+  },
+  "dataset_load_config": {
+    "group_column": "group_id",
+    "max_bytes": 104857600,
+    "sample_id_column": null,
+    "target_column": "target"
+  },
+  "dataset_path": "data/showcases/ossl-icraf-isric-visnir-v1.npz",
+  "evaluation_config": {
+    "estimator": "extra_trees",
+    "extra_trees_estimators": 100,
+    "noise_level": 0.02,
+    "ridge_alpha": 1.0,
+    "seed": 5602
+  },
+  "evolution_config": {
+    "center_mutation_scale": 75.25000000000001,
+    "crossover_rate": 0.85,
+    "exposure_mutation_scale": 0.08,
+    "generations": 6,
+    "max_channels": 4,
+    "min_channels": 4,
+    "mutation_rate": 0.35,
+    "objective_priorities": [
+      "performance",
+      "robustness",
+      "overlap",
+      "manufacturability"
+    ],
+    "population_size": 16,
+    "seed": 5602,
+    "variable_channels": false,
+    "width_mutation_scale": 32.25
+  },
+  "post_selection": {
+    "baselines": [
+      {
+        "genome": null,
+        "genome_hash": null,
+        "kind": "full_spectrum",
+        "name": "Full spectrum",
+        "note": "All source bands; preprocessing fitted on training data only.",
+        "repeated_validation_scores": [],
+        "test_metrics": {
+          "mae": 1.0305844696969697,
+          "nrmse": 0.8256213324202091,
+          "r2": 0.37687391015447613,
+          "rmse": 2.5184235243983184
+        },
+        "validation_metrics": {
+          "mae": 1.1209794741306192,
+          "nrmse": 1.1411990294414383,
+          "r2": 0.3124240857836075,
+          "rmse": 3.14701972735582
+        }
+      },
+      {
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 618.75,
+              "exposure": 1.0,
+              "fwhm": 120.0
+            },
+            {
+              "center": 1156.25,
+              "exposure": 1.0,
+              "fwhm": 120.0
+            },
+            {
+              "center": 1693.75,
+              "exposure": 1.0,
+              "fwhm": 120.0
+            },
+            {
+              "center": 2231.25,
+              "exposure": 1.0,
+              "fwhm": 120.0
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 5602,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "87542e5eecd82784588eba83b436e5ac6c2239053a67289dde8857e4567db783",
+        "kind": "evenly_spaced",
+        "name": "Evenly spaced",
+        "note": null,
+        "repeated_validation_scores": [],
+        "test_metrics": {
+          "mae": 1.170682386552058,
+          "nrmse": 0.8497508736927408,
+          "r2": 0.33991880046150413,
+          "rmse": 2.5920267635437373
+        },
+        "validation_metrics": {
+          "mae": 1.129133197624602,
+          "nrmse": 0.9817070468750645,
+          "r2": 0.49118291615169574,
+          "rmse": 2.7071977484174603
+        }
+      },
+      {
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 484.85122892,
+              "exposure": 1.0,
+              "fwhm": 18.0
+            },
+            {
+              "center": 677.59192756,
+              "exposure": 1.0,
+              "fwhm": 18.0
+            },
+            {
+              "center": 1631.4798544,
+              "exposure": 1.0,
+              "fwhm": 18.0
+            },
+            {
+              "center": 1894.48687905,
+              "exposure": 1.0,
+              "fwhm": 18.0
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 737283993,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "d9cd309b792238cc2231a992fb2357ccb0e0b8175d1c661f95b2add4957621f5",
+        "kind": "random_repeated",
+        "name": "Random channels",
+        "note": "The repeated random sensor selected on validation only, then opened on test.",
+        "repeated_validation_scores": [
+          0.3331997435913754,
+          0.44501454708722576,
+          0.4988889896944373,
+          0.2957374297696498,
+          0.45672829609146925
+        ],
+        "test_metrics": {
+          "mae": 1.1161762220054074,
+          "nrmse": 0.8453830849432507,
+          "r2": 0.3466871031579055,
+          "rmse": 2.5787035347166993
+        },
+        "validation_metrics": {
+          "mae": 1.1144146932741723,
+          "nrmse": 0.9742446704626151,
+          "r2": 0.4988889896944373,
+          "rmse": 2.6866191769526497
+        }
+      },
+      {
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 621.03996698,
+              "exposure": 0.83486121,
+              "fwhm": 22.46077666
+            },
+            {
+              "center": 643.39373966,
+              "exposure": 1.00862042,
+              "fwhm": 75.5264423
+            },
+            {
+              "center": 1614.29727466,
+              "exposure": 1.0,
+              "fwhm": 77.61879738
+            },
+            {
+              "center": 1711.3440904,
+              "exposure": 1.12105484,
+              "fwhm": 77.61879738
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 1241018206,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "1ef5da58dd77a7b6eefe40955939377d5ee9e73a03112b31b02066e7e7e1a4d7",
+        "kind": "evolved",
+        "name": "Evolved candidate",
+        "note": null,
+        "repeated_validation_scores": [],
+        "test_metrics": {
+          "mae": 1.1971454705594813,
+          "nrmse": 0.8862636622184265,
+          "r2": 0.2819742653545616,
+          "rmse": 2.703403083357221
+        },
+        "validation_metrics": {
+          "mae": 1.070645234777692,
+          "nrmse": 0.8751300239092686,
+          "r2": 0.5956634181361592,
+          "rmse": 2.413296347256634
+        }
+      }
+    ],
+    "robustness": {
+      "additive_sensor_noise": {
+        "0.01": {
+          "absolute_degradation": -0.026141987674080158,
+          "confidence_interval_95": [
+            0.29989321496481675,
+            0.3163392910924668
+          ],
+          "mean": 0.30811625302864176,
+          "original": 0.2819742653545616,
+          "perturbed": 0.30811625302864176,
+          "relative_degradation": -0.0927105444931599,
+          "trials": 5,
+          "values": [
+            0.3073689219528022,
+            0.3164794133805371,
+            0.292474322484096,
+            0.3106041552394321,
+            0.31365445208634124
+          ]
+        },
+        "0.03": {
+          "absolute_degradation": -0.03700209215716532,
+          "confidence_interval_95": [
+            0.2685053332940241,
+            0.36944738172942976
+          ],
+          "mean": 0.3189763575117269,
+          "original": 0.2819742653545616,
+          "perturbed": 0.3189763575117269,
+          "relative_degradation": -0.13122506804171633,
+          "trials": 5,
+          "values": [
+            0.34431659195128295,
+            0.281630080255344,
+            0.4092296457003993,
+            0.2828481148471592,
+            0.27685735480444895
+          ]
+        },
+        "0.05": {
+          "absolute_degradation": 0.0037398904353773132,
+          "confidence_interval_95": [
+            0.222647571049529,
+            0.33382117878883955
+          ],
+          "mean": 0.2782343749191843,
+          "original": 0.2819742653545616,
+          "perturbed": 0.2782343749191843,
+          "relative_degradation": 0.013263233191421494,
+          "trials": 5,
+          "values": [
+            0.34497492854394773,
+            0.21591419784550558,
+            0.2227247019435924,
+            0.3447790286848029,
+            0.26277901757807276
+          ]
+        }
+      },
+      "center_calibration_drift": {
+        "absolute_degradation": -0.004693438316432874,
+        "confidence_interval_95": [
+          0.2827698431488679,
+          0.2905655641931211
+        ],
+        "mean": 0.2866677036709945,
+        "original": 0.2819742653545616,
+        "perturbed": 0.2866677036709945,
+        "relative_degradation": -0.016644917260556474,
+        "trials": 5,
+        "values": [
+          0.28091757962717123,
+          0.29317295301467994,
+          0.2875291636475269,
+          0.2849461977868889,
+          0.2867726242787051
+        ]
+      },
+      "channel_ablation": [
+        {
+          "absolute_degradation": 7.643128130066401,
+          "channel": {
+            "center": 621.03996698,
+            "exposure": 0.83486121,
+            "fwhm": 22.46077666
+          },
+          "channel_index": 0,
+          "metrics": {
+            "mae": 8.279578847845476,
+            "nrmse": 3.0243081922959925,
+            "r2": -7.36115386471184,
+            "rmse": 9.225160006684861
+          },
+          "original": 0.2819742653545616,
+          "perturbed": -7.36115386471184,
+          "relative_degradation": 27.105764848631622
+        },
+        {
+          "absolute_degradation": 4.411610565301295,
+          "channel": {
+            "center": 643.39373966,
+            "exposure": 1.00862042,
+            "fwhm": 75.5264423
+          },
+          "channel_index": 1,
+          "metrics": {
+            "mae": 6.636403751760962,
+            "nrmse": 2.3688427120133406,
+            "r2": -4.129636299946734,
+            "rmse": 7.225769220431884
+          },
+          "original": 0.2819742653545616,
+          "perturbed": -4.129636299946734,
+          "relative_degradation": 15.645436861956263
+        },
+        {
+          "absolute_degradation": 0.013617741767562586,
+          "channel": {
+            "center": 1614.29727466,
+            "exposure": 1.0,
+            "fwhm": 77.61879738
+          },
+          "channel_index": 2,
+          "metrics": {
+            "mae": 1.1349093587070729,
+            "nrmse": 0.8946284199615055,
+            "r2": 0.268356523586999,
+            "rmse": 2.728918415687977
+          },
+          "original": 0.2819742653545616,
+          "perturbed": 0.268356523586999,
+          "relative_degradation": 0.04829427164368809
+        },
+        {
+          "absolute_degradation": 0.025510909973363582,
+          "channel": {
+            "center": 1711.3440904,
+            "exposure": 1.12105484,
+            "fwhm": 77.61879738
+          },
+          "channel_index": 3,
+          "metrics": {
+            "mae": 1.186073190662108,
+            "nrmse": 0.9018703863435829,
+            "r2": 0.256463355381198,
+            "rmse": 2.75100885567947
+          },
+          "original": 0.2819742653545616,
+          "perturbed": 0.256463355381198,
+          "relative_degradation": 0.09047247606545057
+        }
+      ],
+      "original_metrics": {
+        "mae": 1.1971454705594813,
+        "nrmse": 0.8862636622184265,
+        "r2": 0.2819742653545616,
+        "rmse": 2.703403083357221
+      },
+      "original_primary_score": 0.2819742653545616,
+      "primary_metric": "r2",
+      "random_channel_dropout": {
+        "absolute_degradation": 3.023466836777156,
+        "confidence_interval_95": [
+          -6.378298177806576,
+          0.8953130349613874
+        ],
+        "mean": -2.741492571422594,
+        "original": 0.2819742653545616,
+        "perturbed": -2.741492571422594,
+        "relative_degradation": 10.722492114574257,
+        "trials": 4,
+        "values": [
+          -7.36115386471184,
+          -4.129636299946734,
+          0.268356523586999,
+          0.256463355381198
+        ]
+      },
+      "reduced_bit_quantization": {
+        "12": {
+          "absolute_degradation": -0.001990676778082512,
+          "metrics": {
+            "mae": 1.195380199001088,
+            "nrmse": 0.8850342571080887,
+            "r2": 0.2839649421326441,
+            "rmse": 2.6996529831244493
+          },
+          "original": 0.2819742653545616,
+          "perturbed": 0.2839649421326441,
+          "relative_degradation": -0.00705978176972776
+        },
+        "8": {
+          "absolute_degradation": -0.012672598510472755,
+          "metrics": {
+            "mae": 1.1950384449986078,
+            "nrmse": 0.8784079120735339,
+            "r2": 0.29464686386503436,
+            "rmse": 2.679440395875905
+          },
+          "original": 0.2819742653545616,
+          "perturbed": 0.29464686386503436,
+          "relative_degradation": -0.04494239392569356
+        }
+      },
+      "scope": "post-selection held-out test robustness; never used for candidate selection",
+      "training_seed_distribution": {
+        "absolute_degradation": -0.004534710062987446,
+        "confidence_interval_95": [
+          0.2658263338551389,
+          0.3071916169799592
+        ],
+        "mean": 0.28650897541754905,
+        "original": 0.2819742653545616,
+        "perturbed": 0.28650897541754905,
+        "relative_degradation": -0.01608199974308076,
+        "trials": 3,
+        "values": [
+          0.2763020762593029,
+          0.30760998192031086,
+          0.27561486807303337
+        ]
+      },
+      "width_perturbation": {
+        "absolute_degradation": -0.0011453037269827382,
+        "confidence_interval_95": [
+          0.28271142608935573,
+          0.28352771207373295
+        ],
+        "mean": 0.28311956908154434,
+        "original": 0.2819742653545616,
+        "perturbed": 0.28311956908154434,
+        "relative_degradation": -0.004061731397872796,
+        "trials": 5,
+        "values": [
+          0.2830167852155311,
+          0.28276127736973555,
+          0.283908152604181,
+          0.28279331234361726,
+          0.2831183178746569
+        ]
+      }
+    },
+    "selected": {
+      "cache_hit": false,
+      "cache_key": "57b796453e4158e6e74f012d522f13106d0c6a8c72f7051e052fa59b51d7d56e",
+      "genome": {
+        "channel_count": 4,
+        "channels": [
+          {
+            "center": 621.03996698,
+            "exposure": 0.83486121,
+            "fwhm": 22.46077666
+          },
+          {
+            "center": 643.39373966,
+            "exposure": 1.00862042,
+            "fwhm": 75.5264423
+          },
+          {
+            "center": 1614.29727466,
+            "exposure": 1.0,
+            "fwhm": 77.61879738
+          },
+          {
+            "center": 1711.3440904,
+            "exposure": 1.12105484,
+            "fwhm": 77.61879738
+          }
+        ],
+        "estimator": "extra_trees",
+        "estimator_config": {},
+        "seed": 1241018206,
+        "version": "evolens-genome/v1",
+        "wavelength_range": [
+          350.0,
+          2500.0
+        ]
+      },
+      "genome_hash": "1ef5da58dd77a7b6eefe40955939377d5ee9e73a03112b31b02066e7e7e1a4d7",
+      "manufacturability_penalty": 0.38907507449999995,
+      "overlap": 0.11764744288824795,
+      "primary_score": 0.5956634181361592,
+      "robustness_score": 0.5877151602364924,
+      "test_metrics": {
+        "mae": 1.1971454705594813,
+        "nrmse": 0.8862636622184265,
+        "r2": 0.2819742653545616,
+        "rmse": 2.703403083357221
+      },
+      "validation_metrics": {
+        "mae": 1.070645234777692,
+        "nrmse": 0.8751300239092686,
+        "r2": 0.5956634181361592,
+        "rmse": 2.413296347256634
+      }
+    }
+  },
+  "runtime": {
+    "machine": "arm64",
+    "packages": {
+      "evolens": "0.1.0",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.0"
+    },
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.12.4"
+  },
+  "schema": "evolens.run-result/v1",
+  "search": {
+    "cache_hits": 0,
+    "cancelled": false,
+    "evaluated_candidates": 112,
+    "generations": [
+      {
+        "best_robustness_score": 0.552434231720165,
+        "best_validation_score": 0.5530213016559193,
+        "evaluated_candidates": 16,
+        "generation": 0,
+        "pareto_genome_hashes": [
+          "52b19db0f61262da67e46f586205e39373d766580cd0dd98f9c2bb1ac51a7e8a",
+          "44975ff01698a88c1f4e002c8c7d36ee3950e7cd6ba7d5d0033dbc68afe4d8ec",
+          "6e95679faf654e9bf0b321a33ce88534bc50981b54d9d3ca19673b3d97069667",
+          "cf0ef076632052b8fee39f82a4df4ea058df094012894464c6bc4ecf13a2ff54",
+          "8487df076ac3b08fadee1e40632ea608be3cb9a16b84023e527ad1d2de05f4b4",
+          "16d55c0d16aea8f7c3b81dca1f2d87e2851b6a0bcce308db1e8f8c0a6efdb43f",
+          "8c7dfd7a2ad683f5ae25130661b2a2f8d64a39de5848b62a04a543cca721d8bc",
+          "aee95deca6e58f400990194c9a1a3e3b2560481ec15eecd8f4b75395ff485840",
+          "4caa343089297f3331278b1680652306b3a8fb81abfd44200d67ccff258b1820",
+          "4504fc94bcb561ac5683c9577c043869309bc219c723f186cf57691665358f21"
+        ],
+        "pareto_size": 10,
+        "population_diversity": 1.0
+      },
+      {
+        "best_robustness_score": 0.5530331396311425,
+        "best_validation_score": 0.5773586857592325,
+        "evaluated_candidates": 32,
+        "generation": 1,
+        "pareto_genome_hashes": [
+          "52b19db0f61262da67e46f586205e39373d766580cd0dd98f9c2bb1ac51a7e8a",
+          "44975ff01698a88c1f4e002c8c7d36ee3950e7cd6ba7d5d0033dbc68afe4d8ec",
+          "6e95679faf654e9bf0b321a33ce88534bc50981b54d9d3ca19673b3d97069667",
+          "cf0ef076632052b8fee39f82a4df4ea058df094012894464c6bc4ecf13a2ff54",
+          "8487df076ac3b08fadee1e40632ea608be3cb9a16b84023e527ad1d2de05f4b4",
+          "16d55c0d16aea8f7c3b81dca1f2d87e2851b6a0bcce308db1e8f8c0a6efdb43f",
+          "8c7dfd7a2ad683f5ae25130661b2a2f8d64a39de5848b62a04a543cca721d8bc",
+          "aee95deca6e58f400990194c9a1a3e3b2560481ec15eecd8f4b75395ff485840",
+          "4caa343089297f3331278b1680652306b3a8fb81abfd44200d67ccff258b1820",
+          "4504fc94bcb561ac5683c9577c043869309bc219c723f186cf57691665358f21",
+          "88ac6f9a82e5f35e118527ba073c006feda0a26c6527740fd5e3d10ad4fe8736",
+          "cb83ddfae3724d1fb2a4d89a88735aa48061dbcb80d412dddab6470751735552",
+          "0e0cb79ba63b2ca09ac1aa097d2f2ed8f1616c0ce0a8c97c1861b0a17a96a307",
+          "bd04f38e7e9ceaa9171fac4fc0bcfb5ae50cf045ab7575adcd51fb8e3842220e"
+        ],
+        "pareto_size": 14,
+        "population_diversity": 1.0
+      },
+      {
+        "best_robustness_score": 0.5545975109841219,
+        "best_validation_score": 0.5773586857592325,
+        "evaluated_candidates": 48,
+        "generation": 2,
+        "pareto_genome_hashes": [
+          "52b19db0f61262da67e46f586205e39373d766580cd0dd98f9c2bb1ac51a7e8a",
+          "44975ff01698a88c1f4e002c8c7d36ee3950e7cd6ba7d5d0033dbc68afe4d8ec",
+          "6e95679faf654e9bf0b321a33ce88534bc50981b54d9d3ca19673b3d97069667",
+          "cf0ef076632052b8fee39f82a4df4ea058df094012894464c6bc4ecf13a2ff54",
+          "8487df076ac3b08fadee1e40632ea608be3cb9a16b84023e527ad1d2de05f4b4",
+          "16d55c0d16aea8f7c3b81dca1f2d87e2851b6a0bcce308db1e8f8c0a6efdb43f",
+          "8c7dfd7a2ad683f5ae25130661b2a2f8d64a39de5848b62a04a543cca721d8bc",
+          "aee95deca6e58f400990194c9a1a3e3b2560481ec15eecd8f4b75395ff485840",
+          "4caa343089297f3331278b1680652306b3a8fb81abfd44200d67ccff258b1820",
+          "4504fc94bcb561ac5683c9577c043869309bc219c723f186cf57691665358f21",
+          "88ac6f9a82e5f35e118527ba073c006feda0a26c6527740fd5e3d10ad4fe8736",
+          "cb83ddfae3724d1fb2a4d89a88735aa48061dbcb80d412dddab6470751735552",
+          "0e0cb79ba63b2ca09ac1aa097d2f2ed8f1616c0ce0a8c97c1861b0a17a96a307",
+          "bd04f38e7e9ceaa9171fac4fc0bcfb5ae50cf045ab7575adcd51fb8e3842220e",
+          "6c120e5185136ad2873776fa30783be86cca0c585f1a21eed044b86eb0b6cfea",
+          "dd6953b9d6df79d62c9f391cdcac8b8ad3933e1eff23a7af3241daa6c4d10c6d"
+        ],
+        "pareto_size": 16,
+        "population_diversity": 1.0
+      },
+      {
+        "best_robustness_score": 0.5618273204557107,
+        "best_validation_score": 0.5800497261839472,
+        "evaluated_candidates": 64,
+        "generation": 3,
+        "pareto_genome_hashes": [
+          "4caa343089297f3331278b1680652306b3a8fb81abfd44200d67ccff258b1820",
+          "8487df076ac3b08fadee1e40632ea608be3cb9a16b84023e527ad1d2de05f4b4",
+          "a915bc5c30985898e484626a9c46d9563ad28bc20a7cc5586535a0123586386a",
+          "aee95deca6e58f400990194c9a1a3e3b2560481ec15eecd8f4b75395ff485840",
+          "e13df5507c3dc404ddb20e2e9c46518a8f0bed2b27e2350f27189bcb5d5e91b9",
+          "44975ff01698a88c1f4e002c8c7d36ee3950e7cd6ba7d5d0033dbc68afe4d8ec",
+          "6c120e5185136ad2873776fa30783be86cca0c585f1a21eed044b86eb0b6cfea",
+          "88ac6f9a82e5f35e118527ba073c006feda0a26c6527740fd5e3d10ad4fe8736",
+          "bf69bffbcfe183798db571101544fed25f430a3566a935d35c87238b847ec5c3",
+          "95916e8bfecd585a2533485bb40166d7a1ff0d79c404bdb7a6711c1842ea6478",
+          "16d55c0d16aea8f7c3b81dca1f2d87e2851b6a0bcce308db1e8f8c0a6efdb43f",
+          "6e95679faf654e9bf0b321a33ce88534bc50981b54d9d3ca19673b3d97069667",
+          "bd04f38e7e9ceaa9171fac4fc0bcfb5ae50cf045ab7575adcd51fb8e3842220e",
+          "cf0ef076632052b8fee39f82a4df4ea058df094012894464c6bc4ecf13a2ff54",
+          "0e0cb79ba63b2ca09ac1aa097d2f2ed8f1616c0ce0a8c97c1861b0a17a96a307",
+          "4504fc94bcb561ac5683c9577c043869309bc219c723f186cf57691665358f21"
+        ],
+        "pareto_size": 16,
+        "population_diversity": 1.0
+      },
+      {
+        "best_robustness_score": 0.5687050166484813,
+        "best_validation_score": 0.5800497261839472,
+        "evaluated_candidates": 80,
+        "generation": 4,
+        "pareto_genome_hashes": [
+          "4caa343089297f3331278b1680652306b3a8fb81abfd44200d67ccff258b1820",
+          "8487df076ac3b08fadee1e40632ea608be3cb9a16b84023e527ad1d2de05f4b4",
+          "972be53ac58c8bff0eb3a9063350827cbc74432b9e87d11d5b29d35c76b055b7",
+          "a915bc5c30985898e484626a9c46d9563ad28bc20a7cc5586535a0123586386a",
+          "e13df5507c3dc404ddb20e2e9c46518a8f0bed2b27e2350f27189bcb5d5e91b9",
+          "fee05cadd303d4fd296903cda9f50744fd624d1abae20f66e6d8b10d432fd79a",
+          "44975ff01698a88c1f4e002c8c7d36ee3950e7cd6ba7d5d0033dbc68afe4d8ec",
+          "6c120e5185136ad2873776fa30783be86cca0c585f1a21eed044b86eb0b6cfea",
+          "3933f000524890744a21d131c2d1fc020153cd62f75985a7aabe9e44ac8f2db4",
+          "88ac6f9a82e5f35e118527ba073c006feda0a26c6527740fd5e3d10ad4fe8736",
+          "95916e8bfecd585a2533485bb40166d7a1ff0d79c404bdb7a6711c1842ea6478",
+          "6e95679faf654e9bf0b321a33ce88534bc50981b54d9d3ca19673b3d97069667",
+          "dc260e91ee70195b6e8ba6ab5f660adbace81df4be533ef375e4e6b8232c59d2",
+          "16d55c0d16aea8f7c3b81dca1f2d87e2851b6a0bcce308db1e8f8c0a6efdb43f",
+          "bd04f38e7e9ceaa9171fac4fc0bcfb5ae50cf045ab7575adcd51fb8e3842220e",
+          "bf69bffbcfe183798db571101544fed25f430a3566a935d35c87238b847ec5c3"
+        ],
+        "pareto_size": 16,
+        "population_diversity": 1.0
+      },
+      {
+        "best_robustness_score": 0.5736922401914365,
+        "best_validation_score": 0.5800497261839472,
+        "evaluated_candidates": 96,
+        "generation": 5,
+        "pareto_genome_hashes": [
+          "4471e4bd00ad4be38e29745024dede110a0fe075b3556137723224dcfb7c14b6",
+          "4caa343089297f3331278b1680652306b3a8fb81abfd44200d67ccff258b1820",
+          "a915bc5c30985898e484626a9c46d9563ad28bc20a7cc5586535a0123586386a",
+          "acc59831e7b7a02f219813ff16bc3894b280fee0a2d660c1b39a8df3aa491514",
+          "e13df5507c3dc404ddb20e2e9c46518a8f0bed2b27e2350f27189bcb5d5e91b9",
+          "8487df076ac3b08fadee1e40632ea608be3cb9a16b84023e527ad1d2de05f4b4",
+          "44975ff01698a88c1f4e002c8c7d36ee3950e7cd6ba7d5d0033dbc68afe4d8ec",
+          "6c120e5185136ad2873776fa30783be86cca0c585f1a21eed044b86eb0b6cfea",
+          "3933f000524890744a21d131c2d1fc020153cd62f75985a7aabe9e44ac8f2db4",
+          "fee05cadd303d4fd296903cda9f50744fd624d1abae20f66e6d8b10d432fd79a",
+          "88ac6f9a82e5f35e118527ba073c006feda0a26c6527740fd5e3d10ad4fe8736",
+          "6e95679faf654e9bf0b321a33ce88534bc50981b54d9d3ca19673b3d97069667",
+          "16d55c0d16aea8f7c3b81dca1f2d87e2851b6a0bcce308db1e8f8c0a6efdb43f",
+          "972be53ac58c8bff0eb3a9063350827cbc74432b9e87d11d5b29d35c76b055b7",
+          "95916e8bfecd585a2533485bb40166d7a1ff0d79c404bdb7a6711c1842ea6478",
+          "bd04f38e7e9ceaa9171fac4fc0bcfb5ae50cf045ab7575adcd51fb8e3842220e"
+        ],
+        "pareto_size": 16,
+        "population_diversity": 1.0
+      }
+    ],
+    "pareto_front": [
+      {
+        "crowding_distance": null,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "57b796453e4158e6e74f012d522f13106d0c6a8c72f7051e052fa59b51d7d56e",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 621.03996698,
+                "exposure": 0.83486121,
+                "fwhm": 22.46077666
+              },
+              {
+                "center": 643.39373966,
+                "exposure": 1.00862042,
+                "fwhm": 75.5264423
+              },
+              {
+                "center": 1614.29727466,
+                "exposure": 1.0,
+                "fwhm": 77.61879738
+              },
+              {
+                "center": 1711.3440904,
+                "exposure": 1.12105484,
+                "fwhm": 77.61879738
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 1241018206,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "1ef5da58dd77a7b6eefe40955939377d5ee9e73a03112b31b02066e7e7e1a4d7",
+          "manufacturability_penalty": 0.38907507449999995,
+          "overlap": 0.11764744288824795,
+          "primary_score": 0.5956634181361592,
+          "robustness_score": 0.5877151602364924,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.070645234777692,
+            "nrmse": 0.8751300239092686,
+            "r2": 0.5956634181361592,
+            "rmse": 2.413296347256634
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 621.03996698,
+              "exposure": 0.83486121,
+              "fwhm": 22.46077666
+            },
+            {
+              "center": 643.39373966,
+              "exposure": 1.00862042,
+              "fwhm": 75.5264423
+            },
+            {
+              "center": 1614.29727466,
+              "exposure": 1.0,
+              "fwhm": 77.61879738
+            },
+            {
+              "center": 1711.3440904,
+              "exposure": 1.12105484,
+              "fwhm": 77.61879738
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 1241018206,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "1ef5da58dd77a7b6eefe40955939377d5ee9e73a03112b31b02066e7e7e1a4d7",
+        "operation": "crossover+mutation",
+        "parents": [
+          "acc59831e7b7a02f219813ff16bc3894b280fee0a2d660c1b39a8df3aa491514",
+          "a915bc5c30985898e484626a9c46d9563ad28bc20a7cc5586535a0123586386a"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": null,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "9519dad59e092341afa05423bbe086528dab5e36044a311edca5bcf393aa4987",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 505.05570062,
+                "exposure": 1.0,
+                "fwhm": 118.33286997
+              },
+              {
+                "center": 1096.20605705,
+                "exposure": 1.0,
+                "fwhm": 113.53358842
+              },
+              {
+                "center": 1777.07140599,
+                "exposure": 1.0,
+                "fwhm": 83.61447892
+              },
+              {
+                "center": 2342.94182175,
+                "exposure": 1.0,
+                "fwhm": 67.69784112
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 557592556,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "4caa343089297f3331278b1680652306b3a8fb81abfd44200d67ccff258b1820",
+          "manufacturability_penalty": 0.16611484092892154,
+          "overlap": 3.754624623634541e-17,
+          "primary_score": 0.2291373427661091,
+          "robustness_score": 0.2238507837557131,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.3242536627339918,
+            "nrmse": 1.208341162259971,
+            "r2": 0.2291373427661091,
+            "rmse": 3.3321737724132245
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 505.05570062,
+              "exposure": 1.0,
+              "fwhm": 118.33286997
+            },
+            {
+              "center": 1096.20605705,
+              "exposure": 1.0,
+              "fwhm": 113.53358842
+            },
+            {
+              "center": 1777.07140599,
+              "exposure": 1.0,
+              "fwhm": 83.61447892
+            },
+            {
+              "center": 2342.94182175,
+              "exposure": 1.0,
+              "fwhm": 67.69784112
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 557592556,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "4caa343089297f3331278b1680652306b3a8fb81abfd44200d67ccff258b1820",
+        "operation": "initialized",
+        "parents": [],
+        "rank": 0
+      },
+      {
+        "crowding_distance": null,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "7a0c877539bdb5a6b0659521f5a20bb38efab938241fba9d10a6e01dea23b458",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 622.81458385,
+                "exposure": 1.0,
+                "fwhm": 46.44538152
+              },
+              {
+                "center": 1196.97227624,
+                "exposure": 0.83245332,
+                "fwhm": 21.16694425
+              },
+              {
+                "center": 1848.73678436,
+                "exposure": 1.15850871,
+                "fwhm": 45.59753933
+              },
+              {
+                "center": 2467.68473619,
+                "exposure": 1.1003321,
+                "fwhm": 59.80382255
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 1313734801,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "9791d26a93ec4fad16acb59aaf9e5483ee4ff70e7967bd704b32b8b9aeab7320",
+          "manufacturability_penalty": 0.5791466696705769,
+          "overlap": 4.552652863033124e-83,
+          "primary_score": 0.5297556263109899,
+          "robustness_score": 0.5263702357529125,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.0898147941848997,
+            "nrmse": 0.943762833239232,
+            "r2": 0.5297556263109899,
+            "rmse": 2.6025611462382465
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 622.81458385,
+              "exposure": 1.0,
+              "fwhm": 46.44538152
+            },
+            {
+              "center": 1196.97227624,
+              "exposure": 0.83245332,
+              "fwhm": 21.16694425
+            },
+            {
+              "center": 1848.73678436,
+              "exposure": 1.15850871,
+              "fwhm": 45.59753933
+            },
+            {
+              "center": 2467.68473619,
+              "exposure": 1.1003321,
+              "fwhm": 59.80382255
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 1313734801,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "9791d26a93ec4fad16acb59aaf9e5483ee4ff70e7967bd704b32b8b9aeab7320",
+        "operation": "mutation",
+        "parents": [
+          "4471e4bd00ad4be38e29745024dede110a0fe075b3556137723224dcfb7c14b6",
+          "3933f000524890744a21d131c2d1fc020153cd62f75985a7aabe9e44ac8f2db4"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": null,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "9fbcd4532b8a38c3b09ccf60a4109bd51909aa7f89ff1b5bea0e813ecd35b8bc",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 621.03996698,
+                "exposure": 1.00862042,
+                "fwhm": 24.95400329
+              },
+              {
+                "center": 1644.03138522,
+                "exposure": 1.06831949,
+                "fwhm": 77.61879738
+              },
+              {
+                "center": 1675.17229895,
+                "exposure": 1.0,
+                "fwhm": 77.61879738
+              },
+              {
+                "center": 1852.82385062,
+                "exposure": 1.07225082,
+                "fwhm": 23.04815581
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 757546448,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "e0b8dd3a5d3308b8aabe1ff5f8e8100345d2175ccb1c4fbe9dba528a6d913090",
+          "manufacturability_penalty": 0.4748337556323529,
+          "overlap": 0.1333335312138649,
+          "primary_score": 0.5653102402746129,
+          "robustness_score": 0.5906048409948399,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.0865578141917038,
+            "nrmse": 0.9073832766636727,
+            "r2": 0.5653102402746129,
+            "rmse": 2.502239309939649
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 621.03996698,
+              "exposure": 1.00862042,
+              "fwhm": 24.95400329
+            },
+            {
+              "center": 1644.03138522,
+              "exposure": 1.06831949,
+              "fwhm": 77.61879738
+            },
+            {
+              "center": 1675.17229895,
+              "exposure": 1.0,
+              "fwhm": 77.61879738
+            },
+            {
+              "center": 1852.82385062,
+              "exposure": 1.07225082,
+              "fwhm": 23.04815581
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 757546448,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "e0b8dd3a5d3308b8aabe1ff5f8e8100345d2175ccb1c4fbe9dba528a6d913090",
+        "operation": "mutation",
+        "parents": [
+          "acc59831e7b7a02f219813ff16bc3894b280fee0a2d660c1b39a8df3aa491514",
+          "e13df5507c3dc404ddb20e2e9c46518a8f0bed2b27e2350f27189bcb5d5e91b9"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": null,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "5003b2bf2869aac0d7feb7c4a76c5132a7202d7f3a4a7391b8499629e9e465d4",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 561.23814661,
+                "exposure": 0.9919168,
+                "fwhm": 120.0
+              },
+              {
+                "center": 609.38253656,
+                "exposure": 1.0,
+                "fwhm": 120.0
+              },
+              {
+                "center": 698.1038083,
+                "exposure": 1.04253614,
+                "fwhm": 120.0
+              },
+              {
+                "center": 1848.73678436,
+                "exposure": 1.15850871,
+                "fwhm": 87.97402592
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 227728365,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "e13df5507c3dc404ddb20e2e9c46518a8f0bed2b27e2350f27189bcb5d5e91b9",
+          "manufacturability_penalty": 0.054946524156862735,
+          "overlap": 0.238907694266419,
+          "primary_score": 0.3906063794800474,
+          "robustness_score": 0.4047224662999821,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.1907975272819902,
+            "nrmse": 1.074360463467583,
+            "r2": 0.3906063794800474,
+            "rmse": 2.9627028113391205
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 561.23814661,
+              "exposure": 0.9919168,
+              "fwhm": 120.0
+            },
+            {
+              "center": 609.38253656,
+              "exposure": 1.0,
+              "fwhm": 120.0
+            },
+            {
+              "center": 698.1038083,
+              "exposure": 1.04253614,
+              "fwhm": 120.0
+            },
+            {
+              "center": 1848.73678436,
+              "exposure": 1.15850871,
+              "fwhm": 87.97402592
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 227728365,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "e13df5507c3dc404ddb20e2e9c46518a8f0bed2b27e2350f27189bcb5d5e91b9",
+        "operation": "crossover+mutation",
+        "parents": [
+          "16d55c0d16aea8f7c3b81dca1f2d87e2851b6a0bcce308db1e8f8c0a6efdb43f",
+          "6c120e5185136ad2873776fa30783be86cca0c585f1a21eed044b86eb0b6cfea"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": null,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "c4c364f6c6e419a75d3fd5bfd632e1712363e5ada9cb5d79119a220af87e3314",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 653.63217329,
+                "exposure": 0.99457885,
+                "fwhm": 49.24127835
+              },
+              {
+                "center": 698.1038083,
+                "exposure": 0.90189177,
+                "fwhm": 120.0
+              },
+              {
+                "center": 746.24819825,
+                "exposure": 1.03446214,
+                "fwhm": 120.0
+              },
+              {
+                "center": 1605.614637,
+                "exposure": 0.97249285,
+                "fwhm": 64.98015733
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 209425468,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "e2204e9bf0bab90277095c5efd9c913985e4dd7bcdb05e1b49d3fec1057b859d",
+          "manufacturability_penalty": 0.21579655643137255,
+          "overlap": 0.2681482876580789,
+          "primary_score": 0.5554518587297887,
+          "robustness_score": 0.5425372752840409,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.042626705640276,
+            "nrmse": 0.9176149181821979,
+            "r2": 0.5554518587297887,
+            "rmse": 2.530454526454328
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 653.63217329,
+              "exposure": 0.99457885,
+              "fwhm": 49.24127835
+            },
+            {
+              "center": 698.1038083,
+              "exposure": 0.90189177,
+              "fwhm": 120.0
+            },
+            {
+              "center": 746.24819825,
+              "exposure": 1.03446214,
+              "fwhm": 120.0
+            },
+            {
+              "center": 1605.614637,
+              "exposure": 0.97249285,
+              "fwhm": 64.98015733
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 209425468,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "e2204e9bf0bab90277095c5efd9c913985e4dd7bcdb05e1b49d3fec1057b859d",
+        "operation": "crossover+mutation",
+        "parents": [
+          "e13df5507c3dc404ddb20e2e9c46518a8f0bed2b27e2350f27189bcb5d5e91b9",
+          "fee05cadd303d4fd296903cda9f50744fd624d1abae20f66e6d8b10d432fd79a"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.8691094107837078,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "7a357d4cc17e7fb7d892e9735aa55b020bec85293584831613c840110200ff06",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 556.03183134,
+                "exposure": 1.0,
+                "fwhm": 81.22417222
+              },
+              {
+                "center": 1231.31683639,
+                "exposure": 1.0,
+                "fwhm": 28.61387451
+              },
+              {
+                "center": 1605.614637,
+                "exposure": 1.0,
+                "fwhm": 48.02861512
+              },
+              {
+                "center": 2200.08005646,
+                "exposure": 1.0,
+                "fwhm": 64.36271586
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 1074747218,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "8487df076ac3b08fadee1e40632ea608be3cb9a16b84023e527ad1d2de05f4b4",
+          "manufacturability_penalty": 0.4422535186348039,
+          "overlap": 1.6593795223080366e-55,
+          "primary_score": 0.3086089608188127,
+          "robustness_score": 0.28543302337821463,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.252526345224837,
+            "nrmse": 1.1443607124296638,
+            "r2": 0.3086089608188127,
+            "rmse": 3.155738520904445
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 556.03183134,
+              "exposure": 1.0,
+              "fwhm": 81.22417222
+            },
+            {
+              "center": 1231.31683639,
+              "exposure": 1.0,
+              "fwhm": 28.61387451
+            },
+            {
+              "center": 1605.614637,
+              "exposure": 1.0,
+              "fwhm": 48.02861512
+            },
+            {
+              "center": 2200.08005646,
+              "exposure": 1.0,
+              "fwhm": 64.36271586
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 1074747218,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "8487df076ac3b08fadee1e40632ea608be3cb9a16b84023e527ad1d2de05f4b4",
+        "operation": "initialized",
+        "parents": [],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.6504192581344974,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "5b27bdd206ba9dba7e123ad08620681ab7fe8a959098ddbbf33a42d54952832f",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 570.79558102,
+                "exposure": 1.0,
+                "fwhm": 85.88640471
+              },
+              {
+                "center": 1092.09313201,
+                "exposure": 1.0,
+                "fwhm": 32.31545278
+              },
+              {
+                "center": 1768.82175944,
+                "exposure": 1.0,
+                "fwhm": 54.03307471
+              },
+              {
+                "center": 2347.22980013,
+                "exposure": 1.0,
+                "fwhm": 73.63918164
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 528677251,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "44975ff01698a88c1f4e002c8c7d36ee3950e7cd6ba7d5d0033dbc68afe4d8ec",
+          "manufacturability_penalty": 0.40168656939215697,
+          "overlap": 1.8729587417690407e-40,
+          "primary_score": 0.3545756831464475,
+          "robustness_score": 0.365906752814242,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.2201129593451157,
+            "nrmse": 1.1056654223189044,
+            "r2": 0.3545756831464475,
+            "rmse": 3.0490307178020193
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 570.79558102,
+              "exposure": 1.0,
+              "fwhm": 85.88640471
+            },
+            {
+              "center": 1092.09313201,
+              "exposure": 1.0,
+              "fwhm": 32.31545278
+            },
+            {
+              "center": 1768.82175944,
+              "exposure": 1.0,
+              "fwhm": 54.03307471
+            },
+            {
+              "center": 2347.22980013,
+              "exposure": 1.0,
+              "fwhm": 73.63918164
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 528677251,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "44975ff01698a88c1f4e002c8c7d36ee3950e7cd6ba7d5d0033dbc68afe4d8ec",
+        "operation": "initialized",
+        "parents": [],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.621173731578266,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "1cbbc8d1e5e5b11d3fa7f698fa9b4f8e1c9030a707b4b570fe312567d7cfe143",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 481.70410933,
+                "exposure": 1.0,
+                "fwhm": 120.0
+              },
+              {
+                "center": 610.85644723,
+                "exposure": 1.0426085,
+                "fwhm": 24.95400329
+              },
+              {
+                "center": 1848.73678436,
+                "exposure": 1.15850871,
+                "fwhm": 45.59753933
+              },
+              {
+                "center": 2446.95511404,
+                "exposure": 1.0,
+                "fwhm": 120.0
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 99329083,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "3933f000524890744a21d131c2d1fc020153cd62f75985a7aabe9e44ac8f2db4",
+          "manufacturability_penalty": 0.3287123325916324,
+          "overlap": 0.004843891011313598,
+          "primary_score": 0.5414485002123092,
+          "robustness_score": 0.5118115059312396,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.0976345780887475,
+            "nrmse": 0.931955391799642,
+            "r2": 0.5414485002123092,
+            "rmse": 2.5700004358088173
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 481.70410933,
+              "exposure": 1.0,
+              "fwhm": 120.0
+            },
+            {
+              "center": 610.85644723,
+              "exposure": 1.0426085,
+              "fwhm": 24.95400329
+            },
+            {
+              "center": 1848.73678436,
+              "exposure": 1.15850871,
+              "fwhm": 45.59753933
+            },
+            {
+              "center": 2446.95511404,
+              "exposure": 1.0,
+              "fwhm": 120.0
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 99329083,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "3933f000524890744a21d131c2d1fc020153cd62f75985a7aabe9e44ac8f2db4",
+        "operation": "mutation",
+        "parents": [
+          "6c120e5185136ad2873776fa30783be86cca0c585f1a21eed044b86eb0b6cfea",
+          "4caa343089297f3331278b1680652306b3a8fb81abfd44200d67ccff258b1820"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.5673219293902775,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "060d663a7fa329d10cc1b5c6627b43765190f50046465647de38aca2435755bc",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 608.41865082,
+                "exposure": 1.0,
+                "fwhm": 74.35141378
+              },
+              {
+                "center": 1605.614637,
+                "exposure": 1.0,
+                "fwhm": 77.61879738
+              },
+              {
+                "center": 1672.3056062,
+                "exposure": 1.11549175,
+                "fwhm": 96.60576584
+              },
+              {
+                "center": 2347.22980013,
+                "exposure": 1.01371129,
+                "fwhm": 73.63918164
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 816841393,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "7abdd6b98e9ff3d0b7378ba739520cb76368377cbccd8f1d57ccca01cd824edf",
+          "manufacturability_penalty": 0.2707092866470588,
+          "overlap": 0.07378397035603884,
+          "primary_score": 0.5417128842801948,
+          "robustness_score": 0.5271923534052992,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.0903363325868447,
+            "nrmse": 0.9316866873210838,
+            "r2": 0.5417128842801948,
+            "rmse": 2.5692594447344863
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 608.41865082,
+              "exposure": 1.0,
+              "fwhm": 74.35141378
+            },
+            {
+              "center": 1605.614637,
+              "exposure": 1.0,
+              "fwhm": 77.61879738
+            },
+            {
+              "center": 1672.3056062,
+              "exposure": 1.11549175,
+              "fwhm": 96.60576584
+            },
+            {
+              "center": 2347.22980013,
+              "exposure": 1.01371129,
+              "fwhm": 73.63918164
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 816841393,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "7abdd6b98e9ff3d0b7378ba739520cb76368377cbccd8f1d57ccca01cd824edf",
+        "operation": "crossover+mutation",
+        "parents": [
+          "44975ff01698a88c1f4e002c8c7d36ee3950e7cd6ba7d5d0033dbc68afe4d8ec",
+          "fee05cadd303d4fd296903cda9f50744fd624d1abae20f66e6d8b10d432fd79a"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.4086452706758662,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "a4f103bc1d890c3a398241eca253183ee9f502cfbe187ee7defde320995691e0",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 716.55403911,
+                "exposure": 1.0,
+                "fwhm": 46.44538152
+              },
+              {
+                "center": 1085.52368173,
+                "exposure": 1.0,
+                "fwhm": 21.16694425
+              },
+              {
+                "center": 1682.81556186,
+                "exposure": 1.0,
+                "fwhm": 117.13541052
+              },
+              {
+                "center": 2373.73334586,
+                "exposure": 1.0,
+                "fwhm": 91.56004862
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 550757038,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "6e95679faf654e9bf0b321a33ce88534bc50981b54d9d3ca19673b3d97069667",
+          "manufacturability_penalty": 0.34947193765441176,
+          "overlap": 1.6240125574991956e-27,
+          "primary_score": 0.4486399288195313,
+          "robustness_score": 0.45366093038583977,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.1453671125690388,
+            "nrmse": 1.0219242902456682,
+            "r2": 0.4486399288195313,
+            "rmse": 2.8181025555562353
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 716.55403911,
+              "exposure": 1.0,
+              "fwhm": 46.44538152
+            },
+            {
+              "center": 1085.52368173,
+              "exposure": 1.0,
+              "fwhm": 21.16694425
+            },
+            {
+              "center": 1682.81556186,
+              "exposure": 1.0,
+              "fwhm": 117.13541052
+            },
+            {
+              "center": 2373.73334586,
+              "exposure": 1.0,
+              "fwhm": 91.56004862
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 550757038,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "6e95679faf654e9bf0b321a33ce88534bc50981b54d9d3ca19673b3d97069667",
+        "operation": "initialized",
+        "parents": [],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.560089294908342,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "3165ccef3c11f1af02897e2384ef60d9276f91ad6364fdf1407290211247eaf5",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 561.23814661,
+                "exposure": 0.9919168,
+                "fwhm": 120.0
+              },
+              {
+                "center": 653.63217329,
+                "exposure": 1.0,
+                "fwhm": 71.68078018
+              },
+              {
+                "center": 698.1038083,
+                "exposure": 1.04253614,
+                "fwhm": 118.74692689
+              },
+              {
+                "center": 983.22495102,
+                "exposure": 0.9867951,
+                "fwhm": 100.0447601
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 30089792,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "e37f164fe5d2bd458019d618ae78db4625a9fe24927e5750d89a25cdf1e9f5d8",
+          "manufacturability_penalty": 0.11928743377696079,
+          "overlap": 0.19142374330127002,
+          "primary_score": 0.45034884911257367,
+          "robustness_score": 0.44109707207198057,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.121978478049506,
+            "nrmse": 1.0203393527739362,
+            "r2": 0.45034884911257367,
+            "rmse": 2.813731863537151
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 561.23814661,
+              "exposure": 0.9919168,
+              "fwhm": 120.0
+            },
+            {
+              "center": 653.63217329,
+              "exposure": 1.0,
+              "fwhm": 71.68078018
+            },
+            {
+              "center": 698.1038083,
+              "exposure": 1.04253614,
+              "fwhm": 118.74692689
+            },
+            {
+              "center": 983.22495102,
+              "exposure": 0.9867951,
+              "fwhm": 100.0447601
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 30089792,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "e37f164fe5d2bd458019d618ae78db4625a9fe24927e5750d89a25cdf1e9f5d8",
+        "operation": "crossover+mutation",
+        "parents": [
+          "e13df5507c3dc404ddb20e2e9c46518a8f0bed2b27e2350f27189bcb5d5e91b9",
+          "a915bc5c30985898e484626a9c46d9563ad28bc20a7cc5586535a0123586386a"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.32408522238152326,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "ecb7e5ecfbe4e471c356bbeef2f288eb015533905e226a42b261707e902f517d",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 576.08494336,
+                "exposure": 1.0,
+                "fwhm": 120.0
+              },
+              {
+                "center": 610.85644723,
+                "exposure": 1.06816345,
+                "fwhm": 24.95400329
+              },
+              {
+                "center": 1848.73678436,
+                "exposure": 1.15850871,
+                "fwhm": 45.59753933
+              },
+              {
+                "center": 2467.68473619,
+                "exposure": 1.0,
+                "fwhm": 104.31470894
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 423962942,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "6c120e5185136ad2873776fa30783be86cca0c585f1a21eed044b86eb0b6cfea",
+          "manufacturability_penalty": 0.3700858982563611,
+          "overlap": 0.08418610976377817,
+          "primary_score": 0.5458267740868723,
+          "robustness_score": 0.5545975109841219,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.0910568690264204,
+            "nrmse": 0.9274955409572023,
+            "r2": 0.5458267740868723,
+            "rmse": 2.557701758522795
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 576.08494336,
+              "exposure": 1.0,
+              "fwhm": 120.0
+            },
+            {
+              "center": 610.85644723,
+              "exposure": 1.06816345,
+              "fwhm": 24.95400329
+            },
+            {
+              "center": 1848.73678436,
+              "exposure": 1.15850871,
+              "fwhm": 45.59753933
+            },
+            {
+              "center": 2467.68473619,
+              "exposure": 1.0,
+              "fwhm": 104.31470894
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 423962942,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "6c120e5185136ad2873776fa30783be86cca0c585f1a21eed044b86eb0b6cfea",
+        "operation": "crossover+mutation",
+        "parents": [
+          "4caa343089297f3331278b1680652306b3a8fb81abfd44200d67ccff258b1820",
+          "aee95deca6e58f400990194c9a1a3e3b2560481ec15eecd8f4b75395ff485840"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.3168080084656422,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "bec8f2933b7dbcfcab6ca4006aca260b27b7a723f2d88596b031176bcc01dd66",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 653.63217329,
+                "exposure": 0.99457885,
+                "fwhm": 49.24127835
+              },
+              {
+                "center": 678.93158739,
+                "exposure": 1.0,
+                "fwhm": 74.35141378
+              },
+              {
+                "center": 1605.614637,
+                "exposure": 1.0,
+                "fwhm": 77.61879738
+              },
+              {
+                "center": 1672.3056062,
+                "exposure": 1.14894662,
+                "fwhm": 85.82493764
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 817473407,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "fee05cadd303d4fd296903cda9f50744fd624d1abae20f66e6d8b10d432fd79a",
+          "manufacturability_penalty": 0.3310649534191176,
+          "overlap": 0.1941307411942946,
+          "primary_score": 0.5643067406669444,
+          "robustness_score": 0.5687050166484813,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.0695351126142272,
+            "nrmse": 0.9084300391324023,
+            "r2": 0.5643067406669444,
+            "rmse": 2.505125907328853
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 653.63217329,
+              "exposure": 0.99457885,
+              "fwhm": 49.24127835
+            },
+            {
+              "center": 678.93158739,
+              "exposure": 1.0,
+              "fwhm": 74.35141378
+            },
+            {
+              "center": 1605.614637,
+              "exposure": 1.0,
+              "fwhm": 77.61879738
+            },
+            {
+              "center": 1672.3056062,
+              "exposure": 1.14894662,
+              "fwhm": 85.82493764
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 817473407,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "fee05cadd303d4fd296903cda9f50744fd624d1abae20f66e6d8b10d432fd79a",
+        "operation": "crossover+mutation",
+        "parents": [
+          "a915bc5c30985898e484626a9c46d9563ad28bc20a7cc5586535a0123586386a",
+          "8487df076ac3b08fadee1e40632ea608be3cb9a16b84023e527ad1d2de05f4b4"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.2581384536267942,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "339a95cbbbfc567bef61face694d8541cef78db90d9f2b46791042ab57b66c53",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 628.85474425,
+                "exposure": 1.03537054,
+                "fwhm": 61.57426386
+              },
+              {
+                "center": 1231.31683639,
+                "exposure": 1.08440104,
+                "fwhm": 28.61387451
+              },
+              {
+                "center": 1605.614637,
+                "exposure": 1.0,
+                "fwhm": 48.02861512
+              },
+              {
+                "center": 2200.08005646,
+                "exposure": 1.0,
+                "fwhm": 64.36271586
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 375380614,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "972be53ac58c8bff0eb3a9063350827cbc74432b9e87d11d5b29d35c76b055b7",
+          "manufacturability_penalty": 0.4759665967034313,
+          "overlap": 1.6593795223080366e-55,
+          "primary_score": 0.5531118472301974,
+          "robustness_score": 0.5489529616380255,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.0705744233261314,
+            "nrmse": 0.9200268180741404,
+            "r2": 0.5531118472301974,
+            "rmse": 2.5371056857565453
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 628.85474425,
+              "exposure": 1.03537054,
+              "fwhm": 61.57426386
+            },
+            {
+              "center": 1231.31683639,
+              "exposure": 1.08440104,
+              "fwhm": 28.61387451
+            },
+            {
+              "center": 1605.614637,
+              "exposure": 1.0,
+              "fwhm": 48.02861512
+            },
+            {
+              "center": 2200.08005646,
+              "exposure": 1.0,
+              "fwhm": 64.36271586
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 375380614,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "972be53ac58c8bff0eb3a9063350827cbc74432b9e87d11d5b29d35c76b055b7",
+        "operation": "crossover+mutation",
+        "parents": [
+          "88ac6f9a82e5f35e118527ba073c006feda0a26c6527740fd5e3d10ad4fe8736",
+          "8487df076ac3b08fadee1e40632ea608be3cb9a16b84023e527ad1d2de05f4b4"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.28601833066883253,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "fb94ccfb2eb585be8ca3ccce1feb2b070e6e61b8a2d78f1382dfcf5acf7d5864",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 753.14280828,
+                "exposure": 1.0,
+                "fwhm": 46.44538152
+              },
+              {
+                "center": 1085.52368173,
+                "exposure": 0.9414099,
+                "fwhm": 26.38287077
+              },
+              {
+                "center": 1682.81556186,
+                "exposure": 1.0,
+                "fwhm": 117.13541052
+              },
+              {
+                "center": 2380.11879733,
+                "exposure": 0.91105009,
+                "fwhm": 91.56004862
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 964602266,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "bd04f38e7e9ceaa9171fac4fc0bcfb5ae50cf045ab7575adcd51fb8e3842220e",
+          "manufacturability_penalty": 0.340523044115196,
+          "overlap": 5.34351471085031e-28,
+          "primary_score": 0.4554384131178586,
+          "robustness_score": 0.4424023305240291,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.146902383180736,
+            "nrmse": 1.0156043859533805,
+            "r2": 0.4554384131178586,
+            "rmse": 2.80067451454873
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 753.14280828,
+              "exposure": 1.0,
+              "fwhm": 46.44538152
+            },
+            {
+              "center": 1085.52368173,
+              "exposure": 0.9414099,
+              "fwhm": 26.38287077
+            },
+            {
+              "center": 1682.81556186,
+              "exposure": 1.0,
+              "fwhm": 117.13541052
+            },
+            {
+              "center": 2380.11879733,
+              "exposure": 0.91105009,
+              "fwhm": 91.56004862
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 964602266,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "bd04f38e7e9ceaa9171fac4fc0bcfb5ae50cf045ab7575adcd51fb8e3842220e",
+        "operation": "mutation",
+        "parents": [
+          "6e95679faf654e9bf0b321a33ce88534bc50981b54d9d3ca19673b3d97069667",
+          "cf0ef076632052b8fee39f82a4df4ea058df094012894464c6bc4ecf13a2ff54"
+        ],
+        "rank": 0
+      }
+    ],
+    "population": [
+      {
+        "crowding_distance": null,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "57b796453e4158e6e74f012d522f13106d0c6a8c72f7051e052fa59b51d7d56e",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 621.03996698,
+                "exposure": 0.83486121,
+                "fwhm": 22.46077666
+              },
+              {
+                "center": 643.39373966,
+                "exposure": 1.00862042,
+                "fwhm": 75.5264423
+              },
+              {
+                "center": 1614.29727466,
+                "exposure": 1.0,
+                "fwhm": 77.61879738
+              },
+              {
+                "center": 1711.3440904,
+                "exposure": 1.12105484,
+                "fwhm": 77.61879738
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 1241018206,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "1ef5da58dd77a7b6eefe40955939377d5ee9e73a03112b31b02066e7e7e1a4d7",
+          "manufacturability_penalty": 0.38907507449999995,
+          "overlap": 0.11764744288824795,
+          "primary_score": 0.5956634181361592,
+          "robustness_score": 0.5877151602364924,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.070645234777692,
+            "nrmse": 0.8751300239092686,
+            "r2": 0.5956634181361592,
+            "rmse": 2.413296347256634
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 621.03996698,
+              "exposure": 0.83486121,
+              "fwhm": 22.46077666
+            },
+            {
+              "center": 643.39373966,
+              "exposure": 1.00862042,
+              "fwhm": 75.5264423
+            },
+            {
+              "center": 1614.29727466,
+              "exposure": 1.0,
+              "fwhm": 77.61879738
+            },
+            {
+              "center": 1711.3440904,
+              "exposure": 1.12105484,
+              "fwhm": 77.61879738
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 1241018206,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "1ef5da58dd77a7b6eefe40955939377d5ee9e73a03112b31b02066e7e7e1a4d7",
+        "operation": "crossover+mutation",
+        "parents": [
+          "acc59831e7b7a02f219813ff16bc3894b280fee0a2d660c1b39a8df3aa491514",
+          "a915bc5c30985898e484626a9c46d9563ad28bc20a7cc5586535a0123586386a"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": null,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "9519dad59e092341afa05423bbe086528dab5e36044a311edca5bcf393aa4987",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 505.05570062,
+                "exposure": 1.0,
+                "fwhm": 118.33286997
+              },
+              {
+                "center": 1096.20605705,
+                "exposure": 1.0,
+                "fwhm": 113.53358842
+              },
+              {
+                "center": 1777.07140599,
+                "exposure": 1.0,
+                "fwhm": 83.61447892
+              },
+              {
+                "center": 2342.94182175,
+                "exposure": 1.0,
+                "fwhm": 67.69784112
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 557592556,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "4caa343089297f3331278b1680652306b3a8fb81abfd44200d67ccff258b1820",
+          "manufacturability_penalty": 0.16611484092892154,
+          "overlap": 3.754624623634541e-17,
+          "primary_score": 0.2291373427661091,
+          "robustness_score": 0.2238507837557131,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.3242536627339918,
+            "nrmse": 1.208341162259971,
+            "r2": 0.2291373427661091,
+            "rmse": 3.3321737724132245
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 505.05570062,
+              "exposure": 1.0,
+              "fwhm": 118.33286997
+            },
+            {
+              "center": 1096.20605705,
+              "exposure": 1.0,
+              "fwhm": 113.53358842
+            },
+            {
+              "center": 1777.07140599,
+              "exposure": 1.0,
+              "fwhm": 83.61447892
+            },
+            {
+              "center": 2342.94182175,
+              "exposure": 1.0,
+              "fwhm": 67.69784112
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 557592556,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "4caa343089297f3331278b1680652306b3a8fb81abfd44200d67ccff258b1820",
+        "operation": "initialized",
+        "parents": [],
+        "rank": 0
+      },
+      {
+        "crowding_distance": null,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "7a0c877539bdb5a6b0659521f5a20bb38efab938241fba9d10a6e01dea23b458",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 622.81458385,
+                "exposure": 1.0,
+                "fwhm": 46.44538152
+              },
+              {
+                "center": 1196.97227624,
+                "exposure": 0.83245332,
+                "fwhm": 21.16694425
+              },
+              {
+                "center": 1848.73678436,
+                "exposure": 1.15850871,
+                "fwhm": 45.59753933
+              },
+              {
+                "center": 2467.68473619,
+                "exposure": 1.1003321,
+                "fwhm": 59.80382255
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 1313734801,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "9791d26a93ec4fad16acb59aaf9e5483ee4ff70e7967bd704b32b8b9aeab7320",
+          "manufacturability_penalty": 0.5791466696705769,
+          "overlap": 4.552652863033124e-83,
+          "primary_score": 0.5297556263109899,
+          "robustness_score": 0.5263702357529125,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.0898147941848997,
+            "nrmse": 0.943762833239232,
+            "r2": 0.5297556263109899,
+            "rmse": 2.6025611462382465
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 622.81458385,
+              "exposure": 1.0,
+              "fwhm": 46.44538152
+            },
+            {
+              "center": 1196.97227624,
+              "exposure": 0.83245332,
+              "fwhm": 21.16694425
+            },
+            {
+              "center": 1848.73678436,
+              "exposure": 1.15850871,
+              "fwhm": 45.59753933
+            },
+            {
+              "center": 2467.68473619,
+              "exposure": 1.1003321,
+              "fwhm": 59.80382255
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 1313734801,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "9791d26a93ec4fad16acb59aaf9e5483ee4ff70e7967bd704b32b8b9aeab7320",
+        "operation": "mutation",
+        "parents": [
+          "4471e4bd00ad4be38e29745024dede110a0fe075b3556137723224dcfb7c14b6",
+          "3933f000524890744a21d131c2d1fc020153cd62f75985a7aabe9e44ac8f2db4"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": null,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "9fbcd4532b8a38c3b09ccf60a4109bd51909aa7f89ff1b5bea0e813ecd35b8bc",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 621.03996698,
+                "exposure": 1.00862042,
+                "fwhm": 24.95400329
+              },
+              {
+                "center": 1644.03138522,
+                "exposure": 1.06831949,
+                "fwhm": 77.61879738
+              },
+              {
+                "center": 1675.17229895,
+                "exposure": 1.0,
+                "fwhm": 77.61879738
+              },
+              {
+                "center": 1852.82385062,
+                "exposure": 1.07225082,
+                "fwhm": 23.04815581
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 757546448,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "e0b8dd3a5d3308b8aabe1ff5f8e8100345d2175ccb1c4fbe9dba528a6d913090",
+          "manufacturability_penalty": 0.4748337556323529,
+          "overlap": 0.1333335312138649,
+          "primary_score": 0.5653102402746129,
+          "robustness_score": 0.5906048409948399,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.0865578141917038,
+            "nrmse": 0.9073832766636727,
+            "r2": 0.5653102402746129,
+            "rmse": 2.502239309939649
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 621.03996698,
+              "exposure": 1.00862042,
+              "fwhm": 24.95400329
+            },
+            {
+              "center": 1644.03138522,
+              "exposure": 1.06831949,
+              "fwhm": 77.61879738
+            },
+            {
+              "center": 1675.17229895,
+              "exposure": 1.0,
+              "fwhm": 77.61879738
+            },
+            {
+              "center": 1852.82385062,
+              "exposure": 1.07225082,
+              "fwhm": 23.04815581
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 757546448,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "e0b8dd3a5d3308b8aabe1ff5f8e8100345d2175ccb1c4fbe9dba528a6d913090",
+        "operation": "mutation",
+        "parents": [
+          "acc59831e7b7a02f219813ff16bc3894b280fee0a2d660c1b39a8df3aa491514",
+          "e13df5507c3dc404ddb20e2e9c46518a8f0bed2b27e2350f27189bcb5d5e91b9"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": null,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "5003b2bf2869aac0d7feb7c4a76c5132a7202d7f3a4a7391b8499629e9e465d4",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 561.23814661,
+                "exposure": 0.9919168,
+                "fwhm": 120.0
+              },
+              {
+                "center": 609.38253656,
+                "exposure": 1.0,
+                "fwhm": 120.0
+              },
+              {
+                "center": 698.1038083,
+                "exposure": 1.04253614,
+                "fwhm": 120.0
+              },
+              {
+                "center": 1848.73678436,
+                "exposure": 1.15850871,
+                "fwhm": 87.97402592
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 227728365,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "e13df5507c3dc404ddb20e2e9c46518a8f0bed2b27e2350f27189bcb5d5e91b9",
+          "manufacturability_penalty": 0.054946524156862735,
+          "overlap": 0.238907694266419,
+          "primary_score": 0.3906063794800474,
+          "robustness_score": 0.4047224662999821,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.1907975272819902,
+            "nrmse": 1.074360463467583,
+            "r2": 0.3906063794800474,
+            "rmse": 2.9627028113391205
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 561.23814661,
+              "exposure": 0.9919168,
+              "fwhm": 120.0
+            },
+            {
+              "center": 609.38253656,
+              "exposure": 1.0,
+              "fwhm": 120.0
+            },
+            {
+              "center": 698.1038083,
+              "exposure": 1.04253614,
+              "fwhm": 120.0
+            },
+            {
+              "center": 1848.73678436,
+              "exposure": 1.15850871,
+              "fwhm": 87.97402592
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 227728365,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "e13df5507c3dc404ddb20e2e9c46518a8f0bed2b27e2350f27189bcb5d5e91b9",
+        "operation": "crossover+mutation",
+        "parents": [
+          "16d55c0d16aea8f7c3b81dca1f2d87e2851b6a0bcce308db1e8f8c0a6efdb43f",
+          "6c120e5185136ad2873776fa30783be86cca0c585f1a21eed044b86eb0b6cfea"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": null,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "c4c364f6c6e419a75d3fd5bfd632e1712363e5ada9cb5d79119a220af87e3314",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 653.63217329,
+                "exposure": 0.99457885,
+                "fwhm": 49.24127835
+              },
+              {
+                "center": 698.1038083,
+                "exposure": 0.90189177,
+                "fwhm": 120.0
+              },
+              {
+                "center": 746.24819825,
+                "exposure": 1.03446214,
+                "fwhm": 120.0
+              },
+              {
+                "center": 1605.614637,
+                "exposure": 0.97249285,
+                "fwhm": 64.98015733
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 209425468,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "e2204e9bf0bab90277095c5efd9c913985e4dd7bcdb05e1b49d3fec1057b859d",
+          "manufacturability_penalty": 0.21579655643137255,
+          "overlap": 0.2681482876580789,
+          "primary_score": 0.5554518587297887,
+          "robustness_score": 0.5425372752840409,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.042626705640276,
+            "nrmse": 0.9176149181821979,
+            "r2": 0.5554518587297887,
+            "rmse": 2.530454526454328
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 653.63217329,
+              "exposure": 0.99457885,
+              "fwhm": 49.24127835
+            },
+            {
+              "center": 698.1038083,
+              "exposure": 0.90189177,
+              "fwhm": 120.0
+            },
+            {
+              "center": 746.24819825,
+              "exposure": 1.03446214,
+              "fwhm": 120.0
+            },
+            {
+              "center": 1605.614637,
+              "exposure": 0.97249285,
+              "fwhm": 64.98015733
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 209425468,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "e2204e9bf0bab90277095c5efd9c913985e4dd7bcdb05e1b49d3fec1057b859d",
+        "operation": "crossover+mutation",
+        "parents": [
+          "e13df5507c3dc404ddb20e2e9c46518a8f0bed2b27e2350f27189bcb5d5e91b9",
+          "fee05cadd303d4fd296903cda9f50744fd624d1abae20f66e6d8b10d432fd79a"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.8691094107837078,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "7a357d4cc17e7fb7d892e9735aa55b020bec85293584831613c840110200ff06",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 556.03183134,
+                "exposure": 1.0,
+                "fwhm": 81.22417222
+              },
+              {
+                "center": 1231.31683639,
+                "exposure": 1.0,
+                "fwhm": 28.61387451
+              },
+              {
+                "center": 1605.614637,
+                "exposure": 1.0,
+                "fwhm": 48.02861512
+              },
+              {
+                "center": 2200.08005646,
+                "exposure": 1.0,
+                "fwhm": 64.36271586
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 1074747218,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "8487df076ac3b08fadee1e40632ea608be3cb9a16b84023e527ad1d2de05f4b4",
+          "manufacturability_penalty": 0.4422535186348039,
+          "overlap": 1.6593795223080366e-55,
+          "primary_score": 0.3086089608188127,
+          "robustness_score": 0.28543302337821463,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.252526345224837,
+            "nrmse": 1.1443607124296638,
+            "r2": 0.3086089608188127,
+            "rmse": 3.155738520904445
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 556.03183134,
+              "exposure": 1.0,
+              "fwhm": 81.22417222
+            },
+            {
+              "center": 1231.31683639,
+              "exposure": 1.0,
+              "fwhm": 28.61387451
+            },
+            {
+              "center": 1605.614637,
+              "exposure": 1.0,
+              "fwhm": 48.02861512
+            },
+            {
+              "center": 2200.08005646,
+              "exposure": 1.0,
+              "fwhm": 64.36271586
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 1074747218,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "8487df076ac3b08fadee1e40632ea608be3cb9a16b84023e527ad1d2de05f4b4",
+        "operation": "initialized",
+        "parents": [],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.6504192581344974,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "5b27bdd206ba9dba7e123ad08620681ab7fe8a959098ddbbf33a42d54952832f",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 570.79558102,
+                "exposure": 1.0,
+                "fwhm": 85.88640471
+              },
+              {
+                "center": 1092.09313201,
+                "exposure": 1.0,
+                "fwhm": 32.31545278
+              },
+              {
+                "center": 1768.82175944,
+                "exposure": 1.0,
+                "fwhm": 54.03307471
+              },
+              {
+                "center": 2347.22980013,
+                "exposure": 1.0,
+                "fwhm": 73.63918164
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 528677251,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "44975ff01698a88c1f4e002c8c7d36ee3950e7cd6ba7d5d0033dbc68afe4d8ec",
+          "manufacturability_penalty": 0.40168656939215697,
+          "overlap": 1.8729587417690407e-40,
+          "primary_score": 0.3545756831464475,
+          "robustness_score": 0.365906752814242,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.2201129593451157,
+            "nrmse": 1.1056654223189044,
+            "r2": 0.3545756831464475,
+            "rmse": 3.0490307178020193
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 570.79558102,
+              "exposure": 1.0,
+              "fwhm": 85.88640471
+            },
+            {
+              "center": 1092.09313201,
+              "exposure": 1.0,
+              "fwhm": 32.31545278
+            },
+            {
+              "center": 1768.82175944,
+              "exposure": 1.0,
+              "fwhm": 54.03307471
+            },
+            {
+              "center": 2347.22980013,
+              "exposure": 1.0,
+              "fwhm": 73.63918164
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 528677251,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "44975ff01698a88c1f4e002c8c7d36ee3950e7cd6ba7d5d0033dbc68afe4d8ec",
+        "operation": "initialized",
+        "parents": [],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.621173731578266,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "1cbbc8d1e5e5b11d3fa7f698fa9b4f8e1c9030a707b4b570fe312567d7cfe143",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 481.70410933,
+                "exposure": 1.0,
+                "fwhm": 120.0
+              },
+              {
+                "center": 610.85644723,
+                "exposure": 1.0426085,
+                "fwhm": 24.95400329
+              },
+              {
+                "center": 1848.73678436,
+                "exposure": 1.15850871,
+                "fwhm": 45.59753933
+              },
+              {
+                "center": 2446.95511404,
+                "exposure": 1.0,
+                "fwhm": 120.0
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 99329083,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "3933f000524890744a21d131c2d1fc020153cd62f75985a7aabe9e44ac8f2db4",
+          "manufacturability_penalty": 0.3287123325916324,
+          "overlap": 0.004843891011313598,
+          "primary_score": 0.5414485002123092,
+          "robustness_score": 0.5118115059312396,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.0976345780887475,
+            "nrmse": 0.931955391799642,
+            "r2": 0.5414485002123092,
+            "rmse": 2.5700004358088173
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 481.70410933,
+              "exposure": 1.0,
+              "fwhm": 120.0
+            },
+            {
+              "center": 610.85644723,
+              "exposure": 1.0426085,
+              "fwhm": 24.95400329
+            },
+            {
+              "center": 1848.73678436,
+              "exposure": 1.15850871,
+              "fwhm": 45.59753933
+            },
+            {
+              "center": 2446.95511404,
+              "exposure": 1.0,
+              "fwhm": 120.0
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 99329083,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "3933f000524890744a21d131c2d1fc020153cd62f75985a7aabe9e44ac8f2db4",
+        "operation": "mutation",
+        "parents": [
+          "6c120e5185136ad2873776fa30783be86cca0c585f1a21eed044b86eb0b6cfea",
+          "4caa343089297f3331278b1680652306b3a8fb81abfd44200d67ccff258b1820"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.5673219293902775,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "060d663a7fa329d10cc1b5c6627b43765190f50046465647de38aca2435755bc",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 608.41865082,
+                "exposure": 1.0,
+                "fwhm": 74.35141378
+              },
+              {
+                "center": 1605.614637,
+                "exposure": 1.0,
+                "fwhm": 77.61879738
+              },
+              {
+                "center": 1672.3056062,
+                "exposure": 1.11549175,
+                "fwhm": 96.60576584
+              },
+              {
+                "center": 2347.22980013,
+                "exposure": 1.01371129,
+                "fwhm": 73.63918164
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 816841393,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "7abdd6b98e9ff3d0b7378ba739520cb76368377cbccd8f1d57ccca01cd824edf",
+          "manufacturability_penalty": 0.2707092866470588,
+          "overlap": 0.07378397035603884,
+          "primary_score": 0.5417128842801948,
+          "robustness_score": 0.5271923534052992,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.0903363325868447,
+            "nrmse": 0.9316866873210838,
+            "r2": 0.5417128842801948,
+            "rmse": 2.5692594447344863
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 608.41865082,
+              "exposure": 1.0,
+              "fwhm": 74.35141378
+            },
+            {
+              "center": 1605.614637,
+              "exposure": 1.0,
+              "fwhm": 77.61879738
+            },
+            {
+              "center": 1672.3056062,
+              "exposure": 1.11549175,
+              "fwhm": 96.60576584
+            },
+            {
+              "center": 2347.22980013,
+              "exposure": 1.01371129,
+              "fwhm": 73.63918164
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 816841393,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "7abdd6b98e9ff3d0b7378ba739520cb76368377cbccd8f1d57ccca01cd824edf",
+        "operation": "crossover+mutation",
+        "parents": [
+          "44975ff01698a88c1f4e002c8c7d36ee3950e7cd6ba7d5d0033dbc68afe4d8ec",
+          "fee05cadd303d4fd296903cda9f50744fd624d1abae20f66e6d8b10d432fd79a"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.4086452706758662,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "a4f103bc1d890c3a398241eca253183ee9f502cfbe187ee7defde320995691e0",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 716.55403911,
+                "exposure": 1.0,
+                "fwhm": 46.44538152
+              },
+              {
+                "center": 1085.52368173,
+                "exposure": 1.0,
+                "fwhm": 21.16694425
+              },
+              {
+                "center": 1682.81556186,
+                "exposure": 1.0,
+                "fwhm": 117.13541052
+              },
+              {
+                "center": 2373.73334586,
+                "exposure": 1.0,
+                "fwhm": 91.56004862
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 550757038,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "6e95679faf654e9bf0b321a33ce88534bc50981b54d9d3ca19673b3d97069667",
+          "manufacturability_penalty": 0.34947193765441176,
+          "overlap": 1.6240125574991956e-27,
+          "primary_score": 0.4486399288195313,
+          "robustness_score": 0.45366093038583977,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.1453671125690388,
+            "nrmse": 1.0219242902456682,
+            "r2": 0.4486399288195313,
+            "rmse": 2.8181025555562353
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 716.55403911,
+              "exposure": 1.0,
+              "fwhm": 46.44538152
+            },
+            {
+              "center": 1085.52368173,
+              "exposure": 1.0,
+              "fwhm": 21.16694425
+            },
+            {
+              "center": 1682.81556186,
+              "exposure": 1.0,
+              "fwhm": 117.13541052
+            },
+            {
+              "center": 2373.73334586,
+              "exposure": 1.0,
+              "fwhm": 91.56004862
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 550757038,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "6e95679faf654e9bf0b321a33ce88534bc50981b54d9d3ca19673b3d97069667",
+        "operation": "initialized",
+        "parents": [],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.560089294908342,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "3165ccef3c11f1af02897e2384ef60d9276f91ad6364fdf1407290211247eaf5",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 561.23814661,
+                "exposure": 0.9919168,
+                "fwhm": 120.0
+              },
+              {
+                "center": 653.63217329,
+                "exposure": 1.0,
+                "fwhm": 71.68078018
+              },
+              {
+                "center": 698.1038083,
+                "exposure": 1.04253614,
+                "fwhm": 118.74692689
+              },
+              {
+                "center": 983.22495102,
+                "exposure": 0.9867951,
+                "fwhm": 100.0447601
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 30089792,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "e37f164fe5d2bd458019d618ae78db4625a9fe24927e5750d89a25cdf1e9f5d8",
+          "manufacturability_penalty": 0.11928743377696079,
+          "overlap": 0.19142374330127002,
+          "primary_score": 0.45034884911257367,
+          "robustness_score": 0.44109707207198057,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.121978478049506,
+            "nrmse": 1.0203393527739362,
+            "r2": 0.45034884911257367,
+            "rmse": 2.813731863537151
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 561.23814661,
+              "exposure": 0.9919168,
+              "fwhm": 120.0
+            },
+            {
+              "center": 653.63217329,
+              "exposure": 1.0,
+              "fwhm": 71.68078018
+            },
+            {
+              "center": 698.1038083,
+              "exposure": 1.04253614,
+              "fwhm": 118.74692689
+            },
+            {
+              "center": 983.22495102,
+              "exposure": 0.9867951,
+              "fwhm": 100.0447601
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 30089792,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "e37f164fe5d2bd458019d618ae78db4625a9fe24927e5750d89a25cdf1e9f5d8",
+        "operation": "crossover+mutation",
+        "parents": [
+          "e13df5507c3dc404ddb20e2e9c46518a8f0bed2b27e2350f27189bcb5d5e91b9",
+          "a915bc5c30985898e484626a9c46d9563ad28bc20a7cc5586535a0123586386a"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.32408522238152326,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "ecb7e5ecfbe4e471c356bbeef2f288eb015533905e226a42b261707e902f517d",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 576.08494336,
+                "exposure": 1.0,
+                "fwhm": 120.0
+              },
+              {
+                "center": 610.85644723,
+                "exposure": 1.06816345,
+                "fwhm": 24.95400329
+              },
+              {
+                "center": 1848.73678436,
+                "exposure": 1.15850871,
+                "fwhm": 45.59753933
+              },
+              {
+                "center": 2467.68473619,
+                "exposure": 1.0,
+                "fwhm": 104.31470894
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 423962942,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "6c120e5185136ad2873776fa30783be86cca0c585f1a21eed044b86eb0b6cfea",
+          "manufacturability_penalty": 0.3700858982563611,
+          "overlap": 0.08418610976377817,
+          "primary_score": 0.5458267740868723,
+          "robustness_score": 0.5545975109841219,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.0910568690264204,
+            "nrmse": 0.9274955409572023,
+            "r2": 0.5458267740868723,
+            "rmse": 2.557701758522795
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 576.08494336,
+              "exposure": 1.0,
+              "fwhm": 120.0
+            },
+            {
+              "center": 610.85644723,
+              "exposure": 1.06816345,
+              "fwhm": 24.95400329
+            },
+            {
+              "center": 1848.73678436,
+              "exposure": 1.15850871,
+              "fwhm": 45.59753933
+            },
+            {
+              "center": 2467.68473619,
+              "exposure": 1.0,
+              "fwhm": 104.31470894
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 423962942,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "6c120e5185136ad2873776fa30783be86cca0c585f1a21eed044b86eb0b6cfea",
+        "operation": "crossover+mutation",
+        "parents": [
+          "4caa343089297f3331278b1680652306b3a8fb81abfd44200d67ccff258b1820",
+          "aee95deca6e58f400990194c9a1a3e3b2560481ec15eecd8f4b75395ff485840"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.3168080084656422,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "bec8f2933b7dbcfcab6ca4006aca260b27b7a723f2d88596b031176bcc01dd66",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 653.63217329,
+                "exposure": 0.99457885,
+                "fwhm": 49.24127835
+              },
+              {
+                "center": 678.93158739,
+                "exposure": 1.0,
+                "fwhm": 74.35141378
+              },
+              {
+                "center": 1605.614637,
+                "exposure": 1.0,
+                "fwhm": 77.61879738
+              },
+              {
+                "center": 1672.3056062,
+                "exposure": 1.14894662,
+                "fwhm": 85.82493764
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 817473407,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "fee05cadd303d4fd296903cda9f50744fd624d1abae20f66e6d8b10d432fd79a",
+          "manufacturability_penalty": 0.3310649534191176,
+          "overlap": 0.1941307411942946,
+          "primary_score": 0.5643067406669444,
+          "robustness_score": 0.5687050166484813,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.0695351126142272,
+            "nrmse": 0.9084300391324023,
+            "r2": 0.5643067406669444,
+            "rmse": 2.505125907328853
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 653.63217329,
+              "exposure": 0.99457885,
+              "fwhm": 49.24127835
+            },
+            {
+              "center": 678.93158739,
+              "exposure": 1.0,
+              "fwhm": 74.35141378
+            },
+            {
+              "center": 1605.614637,
+              "exposure": 1.0,
+              "fwhm": 77.61879738
+            },
+            {
+              "center": 1672.3056062,
+              "exposure": 1.14894662,
+              "fwhm": 85.82493764
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 817473407,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "fee05cadd303d4fd296903cda9f50744fd624d1abae20f66e6d8b10d432fd79a",
+        "operation": "crossover+mutation",
+        "parents": [
+          "a915bc5c30985898e484626a9c46d9563ad28bc20a7cc5586535a0123586386a",
+          "8487df076ac3b08fadee1e40632ea608be3cb9a16b84023e527ad1d2de05f4b4"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.2581384536267942,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "339a95cbbbfc567bef61face694d8541cef78db90d9f2b46791042ab57b66c53",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 628.85474425,
+                "exposure": 1.03537054,
+                "fwhm": 61.57426386
+              },
+              {
+                "center": 1231.31683639,
+                "exposure": 1.08440104,
+                "fwhm": 28.61387451
+              },
+              {
+                "center": 1605.614637,
+                "exposure": 1.0,
+                "fwhm": 48.02861512
+              },
+              {
+                "center": 2200.08005646,
+                "exposure": 1.0,
+                "fwhm": 64.36271586
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 375380614,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "972be53ac58c8bff0eb3a9063350827cbc74432b9e87d11d5b29d35c76b055b7",
+          "manufacturability_penalty": 0.4759665967034313,
+          "overlap": 1.6593795223080366e-55,
+          "primary_score": 0.5531118472301974,
+          "robustness_score": 0.5489529616380255,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.0705744233261314,
+            "nrmse": 0.9200268180741404,
+            "r2": 0.5531118472301974,
+            "rmse": 2.5371056857565453
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 628.85474425,
+              "exposure": 1.03537054,
+              "fwhm": 61.57426386
+            },
+            {
+              "center": 1231.31683639,
+              "exposure": 1.08440104,
+              "fwhm": 28.61387451
+            },
+            {
+              "center": 1605.614637,
+              "exposure": 1.0,
+              "fwhm": 48.02861512
+            },
+            {
+              "center": 2200.08005646,
+              "exposure": 1.0,
+              "fwhm": 64.36271586
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 375380614,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "972be53ac58c8bff0eb3a9063350827cbc74432b9e87d11d5b29d35c76b055b7",
+        "operation": "crossover+mutation",
+        "parents": [
+          "88ac6f9a82e5f35e118527ba073c006feda0a26c6527740fd5e3d10ad4fe8736",
+          "8487df076ac3b08fadee1e40632ea608be3cb9a16b84023e527ad1d2de05f4b4"
+        ],
+        "rank": 0
+      },
+      {
+        "crowding_distance": 0.28601833066883253,
+        "evaluation": {
+          "cache_hit": false,
+          "cache_key": "fb94ccfb2eb585be8ca3ccce1feb2b070e6e61b8a2d78f1382dfcf5acf7d5864",
+          "genome": {
+            "channel_count": 4,
+            "channels": [
+              {
+                "center": 753.14280828,
+                "exposure": 1.0,
+                "fwhm": 46.44538152
+              },
+              {
+                "center": 1085.52368173,
+                "exposure": 0.9414099,
+                "fwhm": 26.38287077
+              },
+              {
+                "center": 1682.81556186,
+                "exposure": 1.0,
+                "fwhm": 117.13541052
+              },
+              {
+                "center": 2380.11879733,
+                "exposure": 0.91105009,
+                "fwhm": 91.56004862
+              }
+            ],
+            "estimator": "extra_trees",
+            "estimator_config": {},
+            "seed": 964602266,
+            "version": "evolens-genome/v1",
+            "wavelength_range": [
+              350.0,
+              2500.0
+            ]
+          },
+          "genome_hash": "bd04f38e7e9ceaa9171fac4fc0bcfb5ae50cf045ab7575adcd51fb8e3842220e",
+          "manufacturability_penalty": 0.340523044115196,
+          "overlap": 5.34351471085031e-28,
+          "primary_score": 0.4554384131178586,
+          "robustness_score": 0.4424023305240291,
+          "test_metrics": null,
+          "validation_metrics": {
+            "mae": 1.146902383180736,
+            "nrmse": 1.0156043859533805,
+            "r2": 0.4554384131178586,
+            "rmse": 2.80067451454873
+          }
+        },
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 753.14280828,
+              "exposure": 1.0,
+              "fwhm": 46.44538152
+            },
+            {
+              "center": 1085.52368173,
+              "exposure": 0.9414099,
+              "fwhm": 26.38287077
+            },
+            {
+              "center": 1682.81556186,
+              "exposure": 1.0,
+              "fwhm": 117.13541052
+            },
+            {
+              "center": 2380.11879733,
+              "exposure": 0.91105009,
+              "fwhm": 91.56004862
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 964602266,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "bd04f38e7e9ceaa9171fac4fc0bcfb5ae50cf045ab7575adcd51fb8e3842220e",
+        "operation": "mutation",
+        "parents": [
+          "6e95679faf654e9bf0b321a33ce88534bc50981b54d9d3ca19673b3d97069667",
+          "cf0ef076632052b8fee39f82a4df4ea058df094012894464c6bc4ecf13a2ff54"
+        ],
+        "rank": 0
+      }
+    ],
+    "selected": {
+      "crowding_distance": null,
+      "evaluation": {
+        "cache_hit": false,
+        "cache_key": "57b796453e4158e6e74f012d522f13106d0c6a8c72f7051e052fa59b51d7d56e",
+        "genome": {
+          "channel_count": 4,
+          "channels": [
+            {
+              "center": 621.03996698,
+              "exposure": 0.83486121,
+              "fwhm": 22.46077666
+            },
+            {
+              "center": 643.39373966,
+              "exposure": 1.00862042,
+              "fwhm": 75.5264423
+            },
+            {
+              "center": 1614.29727466,
+              "exposure": 1.0,
+              "fwhm": 77.61879738
+            },
+            {
+              "center": 1711.3440904,
+              "exposure": 1.12105484,
+              "fwhm": 77.61879738
+            }
+          ],
+          "estimator": "extra_trees",
+          "estimator_config": {},
+          "seed": 1241018206,
+          "version": "evolens-genome/v1",
+          "wavelength_range": [
+            350.0,
+            2500.0
+          ]
+        },
+        "genome_hash": "1ef5da58dd77a7b6eefe40955939377d5ee9e73a03112b31b02066e7e7e1a4d7",
+        "manufacturability_penalty": 0.38907507449999995,
+        "overlap": 0.11764744288824795,
+        "primary_score": 0.5956634181361592,
+        "robustness_score": 0.5877151602364924,
+        "test_metrics": null,
+        "validation_metrics": {
+          "mae": 1.070645234777692,
+          "nrmse": 0.8751300239092686,
+          "r2": 0.5956634181361592,
+          "rmse": 2.413296347256634
+        }
+      },
+      "genome": {
+        "channel_count": 4,
+        "channels": [
+          {
+            "center": 621.03996698,
+            "exposure": 0.83486121,
+            "fwhm": 22.46077666
+          },
+          {
+            "center": 643.39373966,
+            "exposure": 1.00862042,
+            "fwhm": 75.5264423
+          },
+          {
+            "center": 1614.29727466,
+            "exposure": 1.0,
+            "fwhm": 77.61879738
+          },
+          {
+            "center": 1711.3440904,
+            "exposure": 1.12105484,
+            "fwhm": 77.61879738
+          }
+        ],
+        "estimator": "extra_trees",
+        "estimator_config": {},
+        "seed": 1241018206,
+        "version": "evolens-genome/v1",
+        "wavelength_range": [
+          350.0,
+          2500.0
+        ]
+      },
+      "genome_hash": "1ef5da58dd77a7b6eefe40955939377d5ee9e73a03112b31b02066e7e7e1a4d7",
+      "operation": "crossover+mutation",
+      "parents": [
+        "acc59831e7b7a02f219813ff16bc3894b280fee0a2d660c1b39a8df3aa491514",
+        "a915bc5c30985898e484626a9c46d9563ad28bc20a7cc5586535a0123586386a"
+      ],
+      "rank": 0
+    }
+  },
+  "showcase": {
+    "dataset_registry_id": "ossl-icraf-isric-visnir",
+    "generated_from": "data/showcases/ossl-icraf-isric-visnir-v1.npz",
+    "kind": "precomputed measured public demonstration",
+    "rebuild_command": "make showcase-build DATASET=ossl-icraf-isric-visnir",
+    "synthetic": false,
+    "wall_time_seconds_at_generation": 42.305781041002774
+  },
+  "split": {
+    "group_aware": true,
+    "seed": 5602,
+    "selection_context_id": "959f0a0c6793ec23e2698a21b55d28c79d0f2227ecab617ca5f8b8299471164a",
+    "strategy": "group_stratified",
+    "test": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      15,
+      16,
+      17,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      60,
+      61,
+      62,
+      78,
+      79,
+      80,
+      87,
+      88,
+      89,
+      96,
+      97,
+      98,
+      105,
+      106,
+      107,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      152,
+      153,
+      154,
+      158,
+      159,
+      160,
+      187,
+      188,
+      189,
+      193,
+      194,
+      195,
+      220,
+      221,
+      222,
+      241,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      295,
+      296,
+      300,
+      301,
+      302,
+      342,
+      343,
+      344,
+      354,
+      355,
+      356,
+      360,
+      361,
+      362,
+      375,
+      376,
+      377,
+      378,
+      379,
+      380,
+      441,
+      442,
+      443,
+      504,
+      505,
+      506,
+      507,
+      508,
+      509,
+      525,
+      526,
+      527,
+      537,
+      538,
+      539,
+      540,
+      541,
+      542,
+      563,
+      564,
+      565,
+      566,
+      567,
+      568,
+      575,
+      576,
+      577,
+      600,
+      601,
+      602,
+      603,
+      604,
+      605,
+      606,
+      607,
+      608,
+      640,
+      641,
+      642,
+      651,
+      652,
+      653,
+      657,
+      658,
+      659,
+      674,
+      675,
+      676,
+      691,
+      692,
+      693,
+      697,
+      698,
+      699,
+      706,
+      707,
+      708,
+      709,
+      710,
+      711,
+      712,
+      713,
+      714,
+      717,
+      718,
+      746,
+      747,
+      748,
+      752,
+      753,
+      754,
+      791,
+      792,
+      793,
+      818,
+      819,
+      820,
+      830,
+      831,
+      832,
+      833,
+      834,
+      835,
+      839,
+      840,
+      841,
+      878,
+      879,
+      880,
+      881,
+      882,
+      883,
+      887,
+      888,
+      889,
+      893,
+      894,
+      895,
+      905,
+      906,
+      907,
+      911,
+      912,
+      913,
+      974,
+      975,
+      976,
+      989,
+      990,
+      991,
+      992,
+      993,
+      994,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1034,
+      1044,
+      1045,
+      1046,
+      1083,
+      1084,
+      1085,
+      1108,
+      1109,
+      1110,
+      1117,
+      1118,
+      1119,
+      1126,
+      1127,
+      1128,
+      1159,
+      1160,
+      1161,
+      1171,
+      1172,
+      1173,
+      1189,
+      1190,
+      1191,
+      1231,
+      1232,
+      1233,
+      1256,
+      1257,
+      1258,
+      1259,
+      1260,
+      1261,
+      1306,
+      1307,
+      1308,
+      1312,
+      1313,
+      1314,
+      1315,
+      1316,
+      1317,
+      1324,
+      1325,
+      1326,
+      1330,
+      1331,
+      1332,
+      1333,
+      1334,
+      1335,
+      1362,
+      1363,
+      1364,
+      1368,
+      1369,
+      1370,
+      1386,
+      1387,
+      1388,
+      1401,
+      1402,
+      1403,
+      1410,
+      1411,
+      1412,
+      1419,
+      1420,
+      1421,
+      1428,
+      1429,
+      1430,
+      1437,
+      1438,
+      1439,
+      1464,
+      1465,
+      1466,
+      1467,
+      1468,
+      1469,
+      1479,
+      1480,
+      1481,
+      1506,
+      1507,
+      1508,
+      1512,
+      1513,
+      1514,
+      1518,
+      1519,
+      1520,
+      1565,
+      1566,
+      1567,
+      1589,
+      1590,
+      1591,
+      1607,
+      1608,
+      1609,
+      1616,
+      1617,
+      1618,
+      1622,
+      1623,
+      1624,
+      1646,
+      1647,
+      1648,
+      1655,
+      1659,
+      1660,
+      1661,
+      1671,
+      1672,
+      1673,
+      1674,
+      1675,
+      1676,
+      1686,
+      1687,
+      1688,
+      1689,
+      1690,
+      1691,
+      1711,
+      1712,
+      1713,
+      1732,
+      1733,
+      1734,
+      1780,
+      1781,
+      1782,
+      1783,
+      1784,
+      1785,
+      1789,
+      1790,
+      1791,
+      1804,
+      1805,
+      1806,
+      1810,
+      1811,
+      1812,
+      1816,
+      1817,
+      1818,
+      1825,
+      1826,
+      1835,
+      1836,
+      1837,
+      1877,
+      1878,
+      1879,
+      1889,
+      1890,
+      1891,
+      1907,
+      1908,
+      1909,
+      1910,
+      1911,
+      1912,
+      1913,
+      1914,
+      1915,
+      1922,
+      1923,
+      1924,
+      1943,
+      1944,
+      1945,
+      1946,
+      1947,
+      1948,
+      1952,
+      1953,
+      1954,
+      1964,
+      1965,
+      1966,
+      1967,
+      1968,
+      1969,
+      1976,
+      1977,
+      1978
+    ],
+    "train": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      18,
+      19,
+      20,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      84,
+      85,
+      86,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      102,
+      103,
+      104,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      199,
+      200,
+      201,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      217,
+      218,
+      219,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      232,
+      233,
+      234,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      292,
+      293,
+      294,
+      297,
+      298,
+      299,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      339,
+      340,
+      341,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      357,
+      358,
+      359,
+      363,
+      364,
+      365,
+      366,
+      367,
+      368,
+      369,
+      370,
+      371,
+      372,
+      373,
+      374,
+      381,
+      382,
+      383,
+      384,
+      385,
+      386,
+      387,
+      388,
+      389,
+      390,
+      391,
+      392,
+      393,
+      394,
+      395,
+      396,
+      397,
+      398,
+      399,
+      400,
+      401,
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      408,
+      409,
+      410,
+      411,
+      412,
+      413,
+      417,
+      418,
+      419,
+      420,
+      421,
+      422,
+      423,
+      424,
+      425,
+      426,
+      427,
+      428,
+      429,
+      430,
+      431,
+      432,
+      433,
+      434,
+      435,
+      436,
+      437,
+      444,
+      445,
+      446,
+      447,
+      448,
+      449,
+      453,
+      454,
+      455,
+      462,
+      463,
+      464,
+      465,
+      466,
+      467,
+      468,
+      469,
+      470,
+      471,
+      472,
+      473,
+      474,
+      475,
+      476,
+      477,
+      478,
+      479,
+      480,
+      481,
+      482,
+      483,
+      484,
+      485,
+      486,
+      487,
+      488,
+      489,
+      490,
+      491,
+      492,
+      493,
+      494,
+      498,
+      499,
+      500,
+      501,
+      502,
+      503,
+      510,
+      511,
+      512,
+      516,
+      517,
+      518,
+      522,
+      523,
+      524,
+      528,
+      529,
+      530,
+      531,
+      532,
+      533,
+      546,
+      547,
+      548,
+      552,
+      553,
+      554,
+      555,
+      556,
+      569,
+      570,
+      571,
+      572,
+      573,
+      574,
+      581,
+      582,
+      583,
+      584,
+      585,
+      586,
+      587,
+      591,
+      592,
+      593,
+      594,
+      595,
+      596,
+      609,
+      610,
+      611,
+      612,
+      613,
+      614,
+      615,
+      616,
+      617,
+      618,
+      619,
+      620,
+      621,
+      622,
+      623,
+      626,
+      627,
+      628,
+      629,
+      630,
+      631,
+      632,
+      633,
+      634,
+      635,
+      636,
+      637,
+      638,
+      639,
+      646,
+      647,
+      654,
+      655,
+      656,
+      660,
+      661,
+      662,
+      663,
+      664,
+      665,
+      666,
+      667,
+      668,
+      669,
+      670,
+      677,
+      678,
+      679,
+      680,
+      681,
+      682,
+      685,
+      686,
+      687,
+      694,
+      695,
+      696,
+      700,
+      701,
+      702,
+      703,
+      704,
+      705,
+      719,
+      720,
+      721,
+      722,
+      723,
+      724,
+      728,
+      729,
+      730,
+      734,
+      735,
+      736,
+      740,
+      741,
+      742,
+      743,
+      744,
+      745,
+      749,
+      750,
+      751,
+      758,
+      759,
+      760,
+      761,
+      762,
+      763,
+      764,
+      765,
+      766,
+      770,
+      771,
+      772,
+      773,
+      774,
+      775,
+      776,
+      777,
+      778,
+      779,
+      780,
+      781,
+      782,
+      783,
+      784,
+      785,
+      786,
+      787,
+      788,
+      789,
+      790,
+      800,
+      801,
+      802,
+      809,
+      810,
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817,
+      821,
+      822,
+      823,
+      824,
+      825,
+      826,
+      827,
+      828,
+      829,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      857,
+      858,
+      859,
+      863,
+      864,
+      865,
+      866,
+      867,
+      868,
+      869,
+      870,
+      871,
+      872,
+      873,
+      874,
+      875,
+      876,
+      877,
+      884,
+      885,
+      886,
+      896,
+      897,
+      898,
+      899,
+      900,
+      901,
+      908,
+      909,
+      910,
+      914,
+      915,
+      916,
+      920,
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936,
+      937,
+      941,
+      942,
+      943,
+      944,
+      945,
+      946,
+      950,
+      951,
+      952,
+      956,
+      957,
+      958,
+      959,
+      960,
+      961,
+      962,
+      963,
+      964,
+      965,
+      966,
+      967,
+      968,
+      969,
+      970,
+      971,
+      972,
+      973,
+      977,
+      978,
+      979,
+      980,
+      981,
+      982,
+      986,
+      987,
+      988,
+      995,
+      996,
+      997,
+      998,
+      999,
+      1000,
+      1001,
+      1002,
+      1003,
+      1010,
+      1011,
+      1012,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1047,
+      1048,
+      1049,
+      1053,
+      1054,
+      1055,
+      1059,
+      1060,
+      1061,
+      1065,
+      1066,
+      1067,
+      1071,
+      1072,
+      1073,
+      1074,
+      1075,
+      1076,
+      1089,
+      1090,
+      1091,
+      1092,
+      1093,
+      1094,
+      1095,
+      1096,
+      1097,
+      1101,
+      1102,
+      1103,
+      1105,
+      1106,
+      1107,
+      1114,
+      1115,
+      1116,
+      1120,
+      1121,
+      1122,
+      1123,
+      1124,
+      1125,
+      1144,
+      1145,
+      1146,
+      1147,
+      1148,
+      1149,
+      1150,
+      1151,
+      1152,
+      1156,
+      1157,
+      1158,
+      1162,
+      1163,
+      1164,
+      1165,
+      1166,
+      1167,
+      1168,
+      1169,
+      1170,
+      1174,
+      1175,
+      1176,
+      1180,
+      1181,
+      1182,
+      1183,
+      1184,
+      1185,
+      1186,
+      1187,
+      1188,
+      1192,
+      1193,
+      1194,
+      1195,
+      1196,
+      1197,
+      1198,
+      1199,
+      1200,
+      1201,
+      1202,
+      1203,
+      1204,
+      1205,
+      1206,
+      1207,
+      1208,
+      1209,
+      1210,
+      1211,
+      1212,
+      1213,
+      1214,
+      1215,
+      1216,
+      1217,
+      1218,
+      1225,
+      1226,
+      1227,
+      1228,
+      1229,
+      1230,
+      1240,
+      1241,
+      1248,
+      1249,
+      1250,
+      1262,
+      1263,
+      1264,
+      1265,
+      1266,
+      1267,
+      1268,
+      1269,
+      1270,
+      1271,
+      1272,
+      1273,
+      1274,
+      1275,
+      1276,
+      1277,
+      1278,
+      1279,
+      1280,
+      1281,
+      1282,
+      1283,
+      1284,
+      1285,
+      1286,
+      1287,
+      1288,
+      1289,
+      1290,
+      1291,
+      1292,
+      1293,
+      1294,
+      1295,
+      1296,
+      1297,
+      1298,
+      1299,
+      1300,
+      1301,
+      1302,
+      1309,
+      1310,
+      1311,
+      1318,
+      1319,
+      1320,
+      1321,
+      1322,
+      1323,
+      1327,
+      1328,
+      1329,
+      1339,
+      1340,
+      1341,
+      1342,
+      1343,
+      1344,
+      1345,
+      1346,
+      1347,
+      1348,
+      1349,
+      1350,
+      1351,
+      1352,
+      1353,
+      1354,
+      1355,
+      1356,
+      1357,
+      1358,
+      1365,
+      1366,
+      1367,
+      1371,
+      1372,
+      1373,
+      1374,
+      1375,
+      1376,
+      1380,
+      1381,
+      1382,
+      1383,
+      1384,
+      1385,
+      1389,
+      1390,
+      1391,
+      1392,
+      1393,
+      1394,
+      1395,
+      1396,
+      1397,
+      1398,
+      1399,
+      1400,
+      1404,
+      1405,
+      1406,
+      1407,
+      1408,
+      1409,
+      1413,
+      1414,
+      1415,
+      1422,
+      1423,
+      1424,
+      1425,
+      1426,
+      1427,
+      1431,
+      1432,
+      1433,
+      1434,
+      1435,
+      1436,
+      1446,
+      1447,
+      1448,
+      1452,
+      1453,
+      1454,
+      1455,
+      1456,
+      1457,
+      1470,
+      1471,
+      1472,
+      1473,
+      1474,
+      1475,
+      1476,
+      1477,
+      1478,
+      1482,
+      1483,
+      1484,
+      1485,
+      1486,
+      1487,
+      1488,
+      1489,
+      1490,
+      1491,
+      1492,
+      1493,
+      1494,
+      1495,
+      1496,
+      1500,
+      1501,
+      1502,
+      1503,
+      1504,
+      1505,
+      1521,
+      1522,
+      1523,
+      1524,
+      1525,
+      1526,
+      1527,
+      1528,
+      1529,
+      1530,
+      1531,
+      1535,
+      1536,
+      1537,
+      1547,
+      1548,
+      1549,
+      1550,
+      1551,
+      1552,
+      1553,
+      1554,
+      1555,
+      1556,
+      1557,
+      1558,
+      1559,
+      1560,
+      1561,
+      1562,
+      1563,
+      1564,
+      1568,
+      1569,
+      1570,
+      1574,
+      1575,
+      1576,
+      1583,
+      1584,
+      1585,
+      1592,
+      1593,
+      1594,
+      1595,
+      1596,
+      1597,
+      1598,
+      1599,
+      1600,
+      1601,
+      1602,
+      1603,
+      1604,
+      1605,
+      1606,
+      1613,
+      1614,
+      1615,
+      1619,
+      1620,
+      1621,
+      1625,
+      1626,
+      1627,
+      1628,
+      1629,
+      1630,
+      1631,
+      1632,
+      1633,
+      1634,
+      1635,
+      1636,
+      1637,
+      1638,
+      1639,
+      1640,
+      1641,
+      1642,
+      1649,
+      1650,
+      1651,
+      1652,
+      1653,
+      1654,
+      1656,
+      1657,
+      1658,
+      1665,
+      1666,
+      1667,
+      1668,
+      1669,
+      1670,
+      1677,
+      1678,
+      1679,
+      1680,
+      1681,
+      1682,
+      1683,
+      1684,
+      1685,
+      1692,
+      1693,
+      1694,
+      1695,
+      1696,
+      1702,
+      1703,
+      1704,
+      1705,
+      1706,
+      1707,
+      1708,
+      1709,
+      1710,
+      1714,
+      1715,
+      1716,
+      1717,
+      1718,
+      1719,
+      1720,
+      1721,
+      1722,
+      1723,
+      1724,
+      1725,
+      1729,
+      1730,
+      1731,
+      1735,
+      1736,
+      1737,
+      1738,
+      1739,
+      1740,
+      1744,
+      1745,
+      1746,
+      1747,
+      1748,
+      1749,
+      1750,
+      1751,
+      1752,
+      1753,
+      1754,
+      1755,
+      1756,
+      1757,
+      1758,
+      1762,
+      1763,
+      1764,
+      1765,
+      1766,
+      1767,
+      1771,
+      1772,
+      1773,
+      1774,
+      1775,
+      1776,
+      1777,
+      1778,
+      1779,
+      1786,
+      1787,
+      1788,
+      1792,
+      1793,
+      1794,
+      1795,
+      1796,
+      1797,
+      1798,
+      1799,
+      1800,
+      1807,
+      1808,
+      1809,
+      1819,
+      1820,
+      1821,
+      1822,
+      1823,
+      1824,
+      1838,
+      1839,
+      1840,
+      1844,
+      1845,
+      1846,
+      1847,
+      1848,
+      1849,
+      1850,
+      1851,
+      1852,
+      1853,
+      1854,
+      1855,
+      1856,
+      1857,
+      1858,
+      1862,
+      1863,
+      1864,
+      1865,
+      1866,
+      1867,
+      1868,
+      1869,
+      1870,
+      1871,
+      1872,
+      1873,
+      1874,
+      1875,
+      1876,
+      1883,
+      1884,
+      1885,
+      1886,
+      1887,
+      1888,
+      1892,
+      1893,
+      1894,
+      1895,
+      1896,
+      1897,
+      1898,
+      1899,
+      1900,
+      1901,
+      1902,
+      1903,
+      1904,
+      1905,
+      1906,
+      1916,
+      1917,
+      1918,
+      1919,
+      1920,
+      1921,
+      1925,
+      1926,
+      1927,
+      1928,
+      1929,
+      1930,
+      1931,
+      1932,
+      1933,
+      1955,
+      1956,
+      1957,
+      1958,
+      1959,
+      1960,
+      1961,
+      1962,
+      1963,
+      1970,
+      1971,
+      1972,
+      1973,
+      1974,
+      1975
+    ],
+    "validation": [
+      12,
+      13,
+      14,
+      39,
+      40,
+      41,
+      81,
+      82,
+      83,
+      99,
+      100,
+      101,
+      149,
+      150,
+      151,
+      155,
+      156,
+      157,
+      161,
+      162,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      184,
+      185,
+      186,
+      190,
+      191,
+      192,
+      196,
+      197,
+      198,
+      202,
+      203,
+      204,
+      214,
+      215,
+      216,
+      229,
+      230,
+      231,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      268,
+      269,
+      270,
+      277,
+      278,
+      279,
+      289,
+      290,
+      291,
+      315,
+      316,
+      317,
+      336,
+      337,
+      338,
+      414,
+      415,
+      416,
+      438,
+      439,
+      440,
+      450,
+      451,
+      452,
+      456,
+      457,
+      458,
+      459,
+      460,
+      461,
+      495,
+      496,
+      497,
+      513,
+      514,
+      515,
+      519,
+      520,
+      521,
+      534,
+      535,
+      536,
+      543,
+      544,
+      545,
+      549,
+      550,
+      551,
+      557,
+      558,
+      559,
+      560,
+      561,
+      562,
+      578,
+      579,
+      580,
+      588,
+      589,
+      590,
+      597,
+      598,
+      599,
+      624,
+      625,
+      643,
+      644,
+      645,
+      648,
+      649,
+      650,
+      671,
+      672,
+      673,
+      683,
+      684,
+      688,
+      689,
+      690,
+      715,
+      716,
+      725,
+      726,
+      727,
+      731,
+      732,
+      733,
+      737,
+      738,
+      739,
+      755,
+      756,
+      757,
+      767,
+      768,
+      769,
+      794,
+      795,
+      796,
+      797,
+      798,
+      799,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      836,
+      837,
+      838,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      860,
+      861,
+      862,
+      890,
+      891,
+      892,
+      902,
+      903,
+      904,
+      917,
+      918,
+      919,
+      938,
+      939,
+      940,
+      947,
+      948,
+      949,
+      953,
+      954,
+      955,
+      983,
+      984,
+      985,
+      1013,
+      1014,
+      1015,
+      1031,
+      1032,
+      1033,
+      1050,
+      1051,
+      1052,
+      1056,
+      1057,
+      1058,
+      1062,
+      1063,
+      1064,
+      1068,
+      1069,
+      1070,
+      1077,
+      1078,
+      1079,
+      1080,
+      1081,
+      1082,
+      1086,
+      1087,
+      1088,
+      1098,
+      1099,
+      1100,
+      1104,
+      1111,
+      1112,
+      1113,
+      1129,
+      1130,
+      1131,
+      1132,
+      1133,
+      1134,
+      1135,
+      1136,
+      1137,
+      1138,
+      1139,
+      1140,
+      1141,
+      1142,
+      1143,
+      1153,
+      1154,
+      1155,
+      1177,
+      1178,
+      1179,
+      1219,
+      1220,
+      1221,
+      1222,
+      1223,
+      1224,
+      1234,
+      1235,
+      1236,
+      1237,
+      1238,
+      1239,
+      1242,
+      1243,
+      1244,
+      1245,
+      1246,
+      1247,
+      1251,
+      1252,
+      1253,
+      1254,
+      1255,
+      1303,
+      1304,
+      1305,
+      1336,
+      1337,
+      1338,
+      1359,
+      1360,
+      1361,
+      1377,
+      1378,
+      1379,
+      1416,
+      1417,
+      1418,
+      1440,
+      1441,
+      1442,
+      1443,
+      1444,
+      1445,
+      1449,
+      1450,
+      1451,
+      1458,
+      1459,
+      1460,
+      1461,
+      1462,
+      1463,
+      1497,
+      1498,
+      1499,
+      1509,
+      1510,
+      1511,
+      1515,
+      1516,
+      1517,
+      1532,
+      1533,
+      1534,
+      1538,
+      1539,
+      1540,
+      1541,
+      1542,
+      1543,
+      1544,
+      1545,
+      1546,
+      1571,
+      1572,
+      1573,
+      1577,
+      1578,
+      1579,
+      1580,
+      1581,
+      1582,
+      1586,
+      1587,
+      1588,
+      1610,
+      1611,
+      1612,
+      1643,
+      1644,
+      1645,
+      1662,
+      1663,
+      1664,
+      1697,
+      1698,
+      1699,
+      1700,
+      1701,
+      1726,
+      1727,
+      1728,
+      1741,
+      1742,
+      1743,
+      1759,
+      1760,
+      1761,
+      1768,
+      1769,
+      1770,
+      1801,
+      1802,
+      1803,
+      1813,
+      1814,
+      1815,
+      1827,
+      1828,
+      1829,
+      1830,
+      1831,
+      1832,
+      1833,
+      1834,
+      1841,
+      1842,
+      1843,
+      1859,
+      1860,
+      1861,
+      1880,
+      1881,
+      1882,
+      1934,
+      1935,
+      1936,
+      1937,
+      1938,
+      1939,
+      1940,
+      1941,
+      1942,
+      1949,
+      1950,
+      1951
+    ]
+  },
+  "status": "completed",
+  "task": {
+    "positive_label": null,
+    "primary_metric": "r2",
+    "target_index": 0,
+    "target_name": "soil organic carbon (weight percent)",
+    "task_type": "regression"
+  }
+}

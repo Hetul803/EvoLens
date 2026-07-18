@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use an EvoLens dataset adapter, cite the underlying dataset and this software."
+title: "EvoLens public dataset adapters"
+type: dataset
+authors:
+  - name: "EvoLens contributors"
+references:
+  - type: dataset
+    title: "HYPSO-1 Sea-Land-Cloud Labeled Dataset"
+    doi: "10.18710/ZR0MVS"
+  - type: article
+    title: "Open Soil Spectral Library (OSSL): Building reproducible soil calibration models through open development and community engagement"
+    doi: "10.1371/journal.pone.0296545"

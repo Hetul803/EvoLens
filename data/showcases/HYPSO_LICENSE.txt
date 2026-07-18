@@ -1,0 +1,7 @@
+The HYPSO-1 showcase derivative is licensed under CC BY-NC-SA 4.0.
+
+Source: Alvarez Justo, Jon (2026), "HYPSO-1 Sea-Land-Cloud Labeled Dataset",
+DataverseNO, V1, https://doi.org/10.18710/ZR0MVS.
+
+The derivative contains calibrated and deterministically sampled measurements, labels,
+and a downsampled spatial scene. It does not contain the complete source archive.
