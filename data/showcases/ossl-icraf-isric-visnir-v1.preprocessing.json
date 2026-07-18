@@ -16,8 +16,6 @@
   "citation": "Safanelli, J. L. et al. (2025). Open Soil Spectral Library (OSSL): Building reproducible soil calibration models through open development and community engagement. PLOS ONE 20(1): e0296545. https://doi.org/10.1371/journal.pone.0296545",
   "source_doi": "10.34725/DVN/MFHA9C",
   "ossl_citation_doi": "10.1371/journal.pone.0296545",
-  "created_at": "2026-07-18T19:21:37.134563+00:00",
-  "code_commit": "0c2547dca5b65a677e5d0514921240b6db67f29f",
   "raw_files": {
     "ossl_visnir_L0_v1.2.csv.gz": {
       "sha256": "e5a08c0deda182b7c123505c9f39adf9f5c9f6313c0022e74c51bc1f10b27a83",
@@ -32,6 +30,8 @@
       "bytes": 6371319
     }
   },
+  "created_at": "2026-07-18T19:44:20.740960+00:00",
+  "code_commit": "cbb4c1a7f47b2c36870320a0856c99441a718501",
   "selection": {
     "complete_target_and_spectra": true,
     "maximum_layers_per_source_site": 3,
@@ -45,6 +45,6 @@
   },
   "output": {
     "path": "data/showcases/ossl-icraf-isric-visnir-v1.npz",
-    "sha256": "a816e9e2d2c1e43f54f4a4ff855716893b6e95d3001a0c62ac019622567a4699"
+    "sha256": "3c85b8a38074a902101110fbbc809f8d0dddd91ddced2166e95bef7d9cadeb8a"
   }
 }

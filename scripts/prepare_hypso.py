@@ -10,6 +10,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
+from evolens_engine.datasets import save_npz_payload
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "hypso1"
@@ -150,20 +151,23 @@ def prepare(max_per_class_per_scene: int = 600) -> dict[str, object]:
             "DataverseNO, V1. https://doi.org/10.18710/ZR0MVS"
         ),
         "source_doi": "10.18710/ZR0MVS",
+        "raw_files": raw_manifest,
         "calibration": {"hypso": "26.5.1", "coeff_type": "moved"},
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(
+    save_npz_payload(
+        {
+            "X": X,
+            "wavelengths": wavelengths,
+            "y": y,
+            "groups": groups,
+            "sample_ids": sample_ids,
+            "cube": spatial_cube,
+            "spatial_shape": np.asarray(spatial_y.shape),
+            "spatial_y": spatial_y,
+            "metadata": json.dumps(metadata, sort_keys=True),
+        },
         OUTPUT,
-        X=X,
-        wavelengths=wavelengths,
-        y=y,
-        groups=groups,
-        sample_ids=sample_ids,
-        cube=spatial_cube,
-        spatial_shape=np.asarray(spatial_y.shape),
-        spatial_y=spatial_y,
-        metadata=json.dumps(metadata, sort_keys=True),
     )
     preprocessing = {
         **metadata,

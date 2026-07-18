@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from evolens_engine.datasets import save_npz_payload
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "ossl"
@@ -88,6 +89,10 @@ def prepare() -> dict[str, object]:
     if not np.isfinite(X).all() or not np.isfinite(y).all():
         raise ValueError("OSSL derivative contains non-finite measurements")
 
+    raw_files = {
+        path.name: {"sha256": digest(path), "bytes": path.stat().st_size}
+        for path in (visnir_path, lab_path, site_path)
+    }
     metadata = {
         "dataset_id": "ossl-icraf-isric-visnir",
         "dataset_version": "1.2",
@@ -111,25 +116,25 @@ def prepare() -> dict[str, object]:
         ),
         "source_doi": "10.34725/DVN/MFHA9C",
         "ossl_citation_doi": "10.1371/journal.pone.0296545",
+        "raw_files": raw_files,
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(
+    save_npz_payload(
+        {
+            "X": X,
+            "wavelengths": wavelengths,
+            "y": y,
+            "groups": groups,
+            "sample_ids": sample_ids,
+            "metadata": json.dumps(metadata, sort_keys=True),
+        },
         OUTPUT,
-        X=X,
-        wavelengths=wavelengths,
-        y=y,
-        groups=groups,
-        sample_ids=sample_ids,
-        metadata=json.dumps(metadata, sort_keys=True),
     )
     preprocessing = {
         **metadata,
         "created_at": datetime.now(UTC).isoformat(),
         "code_commit": git_revision(),
-        "raw_files": {
-            path.name: {"sha256": digest(path), "bytes": path.stat().st_size}
-            for path in (visnir_path, lab_path, site_path)
-        },
+        "raw_files": raw_files,
         "selection": {
             "complete_target_and_spectra": True,
             "maximum_layers_per_source_site": 3,

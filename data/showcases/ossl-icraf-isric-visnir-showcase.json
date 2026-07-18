@@ -22,7 +22,7 @@
     "declared_source": "https://docs.soilspectroscopy.org/db-access.html",
     "private_data_included": false,
     "provenance_complete": true,
-    "source_file_sha256": "a816e9e2d2c1e43f54f4a4ff855716893b6e95d3001a0c62ac019622567a4699",
+    "source_file_sha256": "3c85b8a38074a902101110fbbc809f8d0dddd91ddced2166e95bef7d9cadeb8a",
     "source_filename": "ossl-icraf-isric-visnir-v1.npz",
     "summary": {
       "bands": 1076,
@@ -267,6 +267,38 @@
         }
       }
     ],
+    "deployment_profile": {
+      "benchmark_notice": "Local benchmark, not a guarantee for embedded hardware",
+      "channel_count": 4,
+      "estimated_runtime_memory_bytes": 11338433,
+      "estimator_type": "ExtraTreesRegressor",
+      "input_shape": [
+        256,
+        4
+      ],
+      "latency_unit": "milliseconds per measured batch",
+      "measured_batch_size": 256,
+      "measured_host_cpu": "arm; macOS-26.5.2-arm64-arm-64bit",
+      "median_inference_latency": 4.53125,
+      "p95_inference_latency": 4.7572414,
+      "peak_memory_if_measurable": null,
+      "portability_status": "Portable JSON sensor specification and examples; trusted-environment model refit required",
+      "preprocessing_median_latency": 3.595375,
+      "preprocessing_p95_latency": 4.0283,
+      "preprocessing_steps": [
+        "Gaussian weighted spectral integration",
+        "No learned feature scaling"
+      ],
+      "quantization_status": "not performed",
+      "serialized_model_format": "joblib measurement only — executable model not exported",
+      "serialized_model_size_bytes": 9126593,
+      "task_type": "regression",
+      "unsupported_hardware_claims": [
+        "No embedded-device latency, memory, energy, or deadline guarantee",
+        "No detector, filter, microcontroller, accelerator, or ONNX compatibility claim",
+        "No physical calibration, fabrication, environmental, or field validation claim"
+      ]
+    },
     "robustness": {
       "additive_sensor_noise": {
         "0.01": {
@@ -3755,7 +3787,7 @@
     "kind": "precomputed measured public demonstration",
     "rebuild_command": "make showcase-build DATASET=ossl-icraf-isric-visnir",
     "synthetic": false,
-    "wall_time_seconds_at_generation": 42.305781041002774
+    "wall_time_seconds_at_generation": 41.94673045799573
   },
   "split": {
     "group_aware": true,

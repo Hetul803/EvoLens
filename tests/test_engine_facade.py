@@ -55,6 +55,13 @@ def test_serializable_facade_and_export(tmp_path: Path) -> None:
     assert result["claims"]["wavelength_display_verified"] is False
     assert "wavelength_min_nm" not in result["dataset"]["summary"]
     assert result["post_selection"]["selected"]["test_metrics"]
+    profile = result["post_selection"]["deployment_profile"]
+    assert profile["channel_count"] == 3
+    assert profile["serialized_model_size_bytes"] > 0
+    assert profile["median_inference_latency"] > 0
+    assert profile["p95_inference_latency"] >= profile["median_inference_latency"]
+    assert profile["peak_memory_if_measurable"] is None
+    assert "not a guarantee" in profile["benchmark_notice"]
     json.dumps(result, allow_nan=False)
     assert events[-1]["type"] == "completed"
 
@@ -62,6 +69,7 @@ def test_serializable_facade_and_export(tmp_path: Path) -> None:
     assert exported.name.endswith(".evolens.zip")
     with zipfile.ZipFile(exported) as archive:
         assert "sensor_spec.json" in archive.namelist()
+        assert len(archive.namelist()) == 20
 
 
 def test_showcase_discovery_never_generates_data(tmp_path: Path) -> None:

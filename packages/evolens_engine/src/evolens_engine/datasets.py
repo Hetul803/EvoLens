@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import re
 import zipfile
@@ -412,6 +413,22 @@ def load_dataset(
     raise DatasetValidationError("only .npz and .csv spectral datasets are supported")
 
 
+def save_npz_payload(payload: dict[str, Any], path: str | Path) -> Path:
+    """Write a deterministic compressed NPZ with fixed entry order and timestamps."""
+
+    destination = Path(path).expanduser().resolve()
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(destination, "w") as archive:
+        for name in sorted(payload):
+            buffer = io.BytesIO()
+            np.save(buffer, np.asarray(payload[name]), allow_pickle=False)
+            info = zipfile.ZipInfo(f"{name}.npy", date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, buffer.getvalue(), compress_type=zipfile.ZIP_DEFLATED)
+    return destination
+
+
 def save_npz(dataset: SpectralDataset, path: str | Path) -> Path:
     destination = Path(path).expanduser().resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -428,5 +445,4 @@ def save_npz(dataset: SpectralDataset, path: str | Path) -> Path:
         value = getattr(dataset, name)
         if value is not None:
             payload[name] = np.asarray(value)
-    np.savez_compressed(destination, **payload)
-    return destination
+    return save_npz_payload(payload, destination)

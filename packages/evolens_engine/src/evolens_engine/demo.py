@@ -13,6 +13,7 @@ import numpy as np
 from .baselines import evaluate_baselines
 from .constraints import ConstraintConfig
 from .datasets import load_dataset
+from .deployment import measure_deployment_profile
 from .evaluation import CandidateEvaluation, EvaluationConfig, finalize_candidate
 from .evolution import EvolutionConfig, run_search
 from .export import create_export
@@ -161,7 +162,7 @@ def run_evolution(
 
     if search.selected.evaluation is None:
         raise RuntimeError("search returned an unevaluated selected candidate")
-    finalized, _ = finalize_candidate(
+    finalized, fitted = finalize_candidate(
         dataset,
         split,
         task,
@@ -169,6 +170,13 @@ def run_evolution(
         evaluation_config,
     )
     post_selection: Serializable = {"selected": finalized.to_dict()}
+    post_selection["deployment_profile"] = measure_deployment_profile(
+        dataset,
+        task,
+        finalized.genome,
+        fitted.model,
+        split.test,
+    ).to_dict()
     if bool(config.get("include_baselines", True)):
         post_selection["baselines"] = [
             item.to_dict()
@@ -308,6 +316,8 @@ def export_candidate(
         constraints,
         out_path,
         robustness=post_selection.get("robustness"),
+        baselines=post_selection.get("baselines"),
+        deployment_profile=post_selection.get("deployment_profile"),
         lineage={
             "generations": result.get("search", {}).get("generations", []),
             "selected": result.get("search", {}).get("selected"),

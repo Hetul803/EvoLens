@@ -81,10 +81,10 @@ def prepare(dataset_id: str) -> None:
         from prepare_hypso import prepare as run
     elif dataset_id.startswith("ossl"):
         from prepare_ossl import prepare as run
+    elif dataset_id == "indian-pines":
+        from prepare_indian_pines import prepare as run
     else:
-        raise SystemExit(
-            "Indian Pines requires guided import; its adapter validates user-supplied files."
-        )
+        raise SystemExit(f"No preparation adapter is registered for {dataset_id}")
     result = run()
     print(json.dumps(result["output"], indent=2))
 

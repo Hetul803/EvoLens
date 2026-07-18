@@ -22,7 +22,7 @@
     "declared_source": "https://dataverse.no/dataset.xhtml?persistentId=doi:10.18710/ZR0MVS&version=1.0",
     "private_data_included": false,
     "provenance_complete": true,
-    "source_file_sha256": "349ddd7c676f2176686e6182d338df648fde256f0fed4aa4e73ad21408ff0a94",
+    "source_file_sha256": "84a949c2966094312ab34246249947b598ce21d61f17aa0c77236557a58bc2e5",
     "source_filename": "hypso1-sea-land-cloud-v1.npz",
     "summary": {
       "bands": 112,
@@ -275,6 +275,38 @@
         }
       }
     ],
+    "deployment_profile": {
+      "benchmark_notice": "Local benchmark, not a guarantee for embedded hardware",
+      "channel_count": 4,
+      "estimated_runtime_memory_bytes": 9285633,
+      "estimator_type": "ExtraTreesClassifier",
+      "input_shape": [
+        256,
+        4
+      ],
+      "latency_unit": "milliseconds per measured batch",
+      "measured_batch_size": 256,
+      "measured_host_cpu": "arm; macOS-26.5.2-arm64-arm-64bit",
+      "median_inference_latency": 3.593041,
+      "p95_inference_latency": 3.7883164,
+      "peak_memory_if_measurable": null,
+      "portability_status": "Portable JSON sensor specification and examples; trusted-environment model refit required",
+      "preprocessing_median_latency": 0.40275,
+      "preprocessing_p95_latency": 0.4297338,
+      "preprocessing_steps": [
+        "Gaussian weighted spectral integration",
+        "No learned feature scaling"
+      ],
+      "quantization_status": "not performed",
+      "serialized_model_format": "joblib measurement only — executable model not exported",
+      "serialized_model_size_bytes": 9048065,
+      "task_type": "classification",
+      "unsupported_hardware_claims": [
+        "No embedded-device latency, memory, energy, or deadline guarantee",
+        "No detector, filter, microcontroller, accelerator, or ONNX compatibility claim",
+        "No physical calibration, fabrication, environmental, or field validation claim"
+      ]
+    },
     "robustness": {
       "additive_sensor_noise": {
         "0.01": {
@@ -40398,7 +40430,7 @@
     "kind": "precomputed measured public demonstration",
     "rebuild_command": "make showcase-build DATASET=hypso1-sea-land-cloud",
     "synthetic": false,
-    "wall_time_seconds_at_generation": 24.223105750003015
+    "wall_time_seconds_at_generation": 24.10686862500006
   },
   "split": {
     "group_aware": true,
