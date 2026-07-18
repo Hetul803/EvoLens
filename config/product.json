@@ -1,0 +1,6 @@
+{
+  "name": "EvoLens",
+  "tagline": "AI that evolves new eyes.",
+  "description": "Turn hundreds of spectral measurements into a compact, task-specific virtual sensor.",
+  "artifact_extension": ".evolens.zip"
+}

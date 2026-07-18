@@ -1,0 +1,43 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { LabShell } from "@/components/lab-shell";
+import { useLab } from "@/components/lab-provider";
+import { Badge, Button, Card, EmptyState, Notice } from "@/components/ui";
+import { Icon } from "@/components/icons";
+
+export default function ScientistPage() {
+  const {
+    selectedCandidate, dataset, scientist, proposalId, runId, error, clearError,
+    privateSummaryApproved, setPrivateSummaryApproved,
+    requestScientist, approveScientist, executeScientist,
+  } = useLab();
+  const [action, setAction] = useState<"request"|"approve"|"execute">();
+  const hasProposal = Boolean(proposalId || scientist.responseId !== "Unavailable");
+
+  async function perform(kind: "request"|"approve"|"execute", fn: () => Promise<boolean>) {
+    setAction(kind); await fn(); setAction(undefined);
+  }
+
+  return <LabShell>
+    <div className="page-header"><div className="page-header-main"><div className="eyebrow">Stage 05 · GPT-5.6 scientist</div><h1>Turn measured failures into testable ideas.</h1><p>This is an evidence-grounded experimental workflow—not a chatbot. The model can propose a hypothesis; EvoLens validates the schema and deterministic code produces every measurement.</p></div><div className="page-actions"><Button disabled={!selectedCandidate||action!==undefined||(dataset?.kind==="uploaded"&&!privateSummaryApproved)} icon="spark" onClick={()=>void perform("request",requestScientist)}>{action==="request"?"Building evidence package…":hasProposal?"Request another proposal":"Request scientist proposal"}</Button></div></div>
+    {error && <Notice tone="error"><div>{error} <button className="inline-button" onClick={clearError}>Dismiss</button></div></Notice>}
+    <div className="science-boundary"><div><Icon name="shield"/><span><strong>Hard boundary</strong><small>Model output is a proposal, never a metric. Raw private spectra and held-out test records are excluded.</small></span></div><Badge tone="success">Structured outputs · allowlisted</Badge></div>
+    {dataset?.kind === "uploaded" && <label className="private-consent"><input checked={privateSummaryApproved} onChange={(event)=>setPrivateSummaryApproved(event.target.checked)} type="checkbox"/><span><strong>Approve compact private evidence for GPT</strong><small>I understand that aggregate metrics, candidate summaries, and robustness results—not raw spectra or target records—will be sent to the configured OpenAI API.</small></span></label>}
+
+    {!selectedCandidate ? <Card><EmptyState icon="scientist" title="Measured evidence is required" description="Complete a run and select a candidate before asking the scientist to propose an experiment." action={<Link className="button button-primary" href="/">Open Launch Laboratory</Link>}/></Card> : <div className="scientist-flow">
+      <div className="flow-rail" aria-hidden="true"><i className="complete"/><span/><i className={hasProposal?"complete":""}/><span/><i className={scientist.approved?"complete":""}/><span/><i className={scientist.executed?"complete":""}/><span/><i className={scientist.interpretation?"complete":""}/></div>
+
+      <Card className="scientist-step"><div className="step-number">01</div><div className="step-content"><div className="step-heading"><div><span>Deterministic EvoLens</span><h2>Evidence package</h2></div><Badge tone="success">Measured aggregate</Badge></div><div className="evidence-grid"><div><span>Run</span><strong>{runId ?? "Not reported"}</strong></div><div><span>Candidate</span><strong>{selectedCandidate.id}</strong></div><div><span>Task</span><strong>{dataset?.task ?? "Not reported"}</strong></div><div><span>{selectedCandidate.validation.primaryLabel}</span><strong>{selectedCandidate.validation.primary.toFixed(3)}</strong></div><div><span>Robustness</span><strong>{selectedCandidate.validation.robustness?.toFixed(3) ?? "Not reported"}</strong></div><div><span>Channels</span><strong>{selectedCandidate.channels.length}</strong></div></div><Notice>No raw spectra, target records, or held-out test observations are sent to the model.</Notice></div></Card>
+
+      <Card className={`scientist-step ${hasProposal?"":"step-muted"}`}><div className="step-number">02</div><div className="step-content"><div className="step-heading"><div><span>Model-authored · unmeasured</span><h2>{scientist.mode === "fallback" && hasProposal ? "Sample scientist report — live GPT-5.6 disabled" : "Hypothesis proposed by GPT-5.6"}</h2></div>{hasProposal&&<Badge tone={scientist.mode==="live"?"accent":"warning"}>{scientist.mode==="live"?"Live response":"Offline fallback"}</Badge>}</div>{hasProposal ? <><blockquote>{scientist.hypothesis}</blockquote><div className="proposal-columns"><div><h3>Evidence used</h3>{scientist.evidence.length?<ul>{scientist.evidence.map(item=><li key={item}>{item}</li>)}</ul>:<p>No evidence citations reported.</p>}</div><div><h3>Uncertainty</h3><p>{scientist.uncertainty}</p></div></div><div className="audit-row"><span>Model <code>{scientist.model}</code></span><span>Response ID <code>{scientist.responseId}</code></span></div></> : <EmptyState title="No model proposal requested" description="EvoLens is ready to send the compact measured evidence package."/>}</div></Card>
+
+      <Card className={`scientist-step ${hasProposal?"":"step-muted"}`}><div className="step-number">03</div><div className="step-content"><div className="step-heading"><div><span>Deterministic allowlist gate</span><h2>Experiment validated by EvoLens</h2></div><Badge tone={scientist.approved?"success":hasProposal?"warning":"neutral"}>{scientist.approved?"Approved":hasProposal?"Awaiting approval":"Waiting"}</Badge></div>{hasProposal&&scientist.experimentType ? <><div className="experiment-title"><Icon name="settings"/><div><span>Experiment type</span><strong>{scientist.experimentType.replaceAll("_"," ")}</strong></div></div><div className="parameter-grid">{Object.entries(scientist.parameters).map(([key,value])=><div key={key}><span>{key.replaceAll("_"," ")}</span><code>{String(value)}</code></div>)}</div><div className="proposal-columns"><div><h3>Control</h3><p>{scientist.control || "Not reported"}</p><h3>Expected observation</h3><p>{scientist.expected || "Not reported"}</p></div><div><h3>Falsification</h3><p>{scientist.falsification || "Not reported"}</p><h3>Stop condition</h3><p>{scientist.stopCondition || "Not reported"}</p></div></div>{scientist.cautions.map(caution=><Notice key={caution} tone="warning">{caution}</Notice>)}<Button disabled={!proposalId||scientist.approved||action!==undefined} icon="check" onClick={()=>void perform("approve",approveScientist)}>{action==="approve"?"Validating schema…":scientist.approved?"Experiment approved":"Validate and approve"}</Button></> : <EmptyState title="No proposed experiment" description="The allowlist gate opens after a structured proposal is returned."/>}</div></Card>
+
+      <Card className={`scientist-step ${scientist.approved?"":"step-muted"}`}><div className="step-number">04</div><div className="step-content"><div className="step-heading"><div><span>Deterministic engine only</span><h2>Experiment executed</h2></div><Badge tone={scientist.executed?"success":scientist.approved?"accent":"neutral"}>{scientist.executed?"Measured":scientist.approved?"Ready":"Locked"}</Badge></div>{scientist.executed ? <div className="measured-result"><Icon name="pulse" size={24}/><div><span>Measured result</span><strong>{scientist.measuredResult ?? "Execution completed; result summary was not returned."}</strong></div></div> : <EmptyState title={scientist.approved?"Approved experiment is ready":"Approval required"} description={scientist.approved?"Run the allowlisted experiment with deterministic code.":"The execution control remains locked until validation and explicit approval."} action={scientist.approved?<Button disabled={action!==undefined} icon="play" onClick={()=>void perform("execute",executeScientist)}>{action==="execute"?"Executing measured experiment…":"Execute controlled experiment"}</Button>:undefined}/>}</div></Card>
+
+      <Card className={`scientist-step ${scientist.interpretation?"":"step-muted"}`}><div className="step-number">05</div><div className="step-content"><div className="step-heading"><div><span>Model interpretation · grounded in result</span><h2>Post-experiment interpretation</h2></div><Badge>{scientist.interpretation?"Available":"Waiting for measurement"}</Badge></div>{scientist.interpretation ? <blockquote>{scientist.interpretation}</blockquote> : <EmptyState title="No interpretation yet" description="Interpretation remains empty until a deterministic measured result exists."/>}</div></Card>
+    </div>}
+  </LabShell>;
+}
