@@ -67,7 +67,7 @@ export function ParetoChart({ candidates }: { candidates: Candidate[] }) {
   const y=(v:number)=>top+(1-(v-yMin)/Math.max(yMax-yMin,.01))*(height-top-bottom);
   return <div className="chart-wrap"><svg aria-label="Measured candidate Pareto front" className="chart" role="img" viewBox={`0 0 ${width} ${height}`}>
     {[0,.25,.5,.75,1].map(t=><g key={t}><line className="grid-line" x1={left} x2={width-right} y1={top+t*(height-top-bottom)} y2={top+t*(height-top-bottom)}/><line className="grid-line" x1={left+t*(width-left-right)} x2={left+t*(width-left-right)} y1={top} y2={height-bottom}/></g>)}
-    {measurable.map((candidate,index)=><g key={candidate.id}><circle className={index===0?"pareto-winner":"pareto-point"} cx={x(candidate.validation.primary)} cy={y(candidate.validation.robustness ?? 0)} r={index===0?8:6}/><text className="point-label" x={x(candidate.validation.primary)+10} y={y(candidate.validation.robustness ?? 0)+4}>{candidate.id}</text></g>)}
+    {measurable.map((candidate,index)=><g key={candidate.id}><circle className={index===0?"pareto-selected":"pareto-point"} cx={x(candidate.validation.primary)} cy={y(candidate.validation.robustness ?? 0)} r={index===0?8:6}/><text className="point-label" x={x(candidate.validation.primary)+10} y={y(candidate.validation.robustness ?? 0)+4}>{candidate.id}</text></g>)}
     <text className="axis-title" x={width/2} y={height-4} textAnchor="middle">{measurable[0].validation.primaryLabel} →</text><text className="axis-title" textAnchor="middle" transform={`translate(12 ${height/2}) rotate(-90)`}>Robustness →</text>
   </svg></div>;
 }

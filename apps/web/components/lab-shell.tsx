@@ -24,8 +24,8 @@ const NAV: Array<{ href: string; label: string; icon: IconName; stage: string }>
 
 export function LabShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const { apiStatus, selectedStory, source, phase, artifactLabel, runId } = useLab();
-  const { currentProject, mode } = useCompleteLab();
+  const { apiStatus, source, phase, artifactLabel, runId } = useLab();
+  const { currentProject, aggregate, mode } = useCompleteLab();
   const route = NAV.find((item) => item.href === pathname);
   return (
     <div className="lab-shell">
@@ -42,21 +42,26 @@ export function LabShell({ children }: { children: ReactNode }) {
           })}
         </nav>
         <div className="sidebar-run">
-          <div className="sidebar-run-top"><span>{currentProject ? "Current project" : "Current story"}</span><Badge tone={phase === "running" ? "live" : currentProject ? "accent" : source === "precomputed" ? "success" : "neutral"}>{currentProject ? mode : phase === "running" ? "Live" : source === "precomputed" ? "Public artifact" : "Not prepared"}</Badge></div>
-          <strong>{currentProject?.name ?? selectedStory.eyeName}</strong><small>{currentProject ? `${currentProject.status.replaceAll("_", " ")} · ${currentProject.task_type ?? "task not set"}` : `${selectedStory.datasetName} · ${selectedStory.taskLabel}`}</small>
+          <div className="sidebar-run-top"><span>{currentProject ? "Current project" : "Project context"}</span><Badge tone={phase === "running" ? "live" : currentProject ? "accent" : source === "precomputed" ? "success" : "neutral"}>{currentProject ? mode : phase === "running" ? "Live" : source === "precomputed" ? "Public reference" : "Not selected"}</Badge></div>
+          <strong>{currentProject?.name ?? "No active project"}</strong><small>{currentProject ? `${aggregate?.current_stage.replaceAll("_", " ") ?? currentProject.status.replaceAll("_", " ")} · ${currentProject.task_type ?? "task not set"}` : "Create or open a project to connect evidence."}</small>
           {!currentProject && artifactLabel && <span className="artifact-label">{artifactLabel}</span>}
           <code>{currentProject?.id ?? runId}</code>
+          {aggregate?.recommended_next_action && <Link className="sidebar-next-action" href={aggregate.recommended_next_action.href}>{aggregate.recommended_next_action.label} <Icon name="arrow" size={13}/></Link>}
         </div>
         <div className="sidebar-notice"><Icon name="shield"/><span>{SCIENCE_NOTICE}</span></div>
       </aside>
       <div className="workspace">
         <header className="topbar">
           <div className="mobile-brand"><ApertureMark size={28}/><strong>{PRODUCT.name}</strong></div>
-          <div className="crumb"><span>{currentProject?.name ?? selectedStory.eyeName}</span><Icon name="chevron" size={14}/><strong>{route?.label ?? "Laboratory"}</strong></div>
+          <div className="crumb"><span>{currentProject?.name ?? PRODUCT.name}</span><Icon name="chevron" size={14}/><strong>{route?.label ?? "Laboratory"}</strong></div>
           <div className={`api-status api-${apiStatus}`}><i/>{apiStatus === "online" ? "Engine connected" : apiStatus === "checking" ? "Checking engine" : "Engine offline"}</div>
         </header>
         <main id="main-content" className="main-content">{children}</main>
-        <nav className="mobile-nav" aria-label="Mobile laboratory workflow">{NAV.map((item) => <Link aria-label={item.label} className={pathname === item.href ? "active" : ""} href={item.href} key={item.href}><Icon name={item.icon}/><span>{item.stage}</span></Link>)}</nav>
+        <nav className="mobile-nav" aria-label="Mobile laboratory workflow">
+          <Link className={pathname.startsWith("/projects") ? "active" : ""} href={currentProject ? `/projects/${currentProject.id}` : "/projects"}><Icon name="database"/><span>Project</span></Link>
+          {NAV.filter((item) => ["/data", "/design", "/models"].includes(item.href)).map((item) => <Link className={pathname === item.href ? "active" : ""} href={item.href} key={item.href}><Icon name={item.icon}/><span>{item.label.replace(" Lab", "")}</span></Link>)}
+          <details className="mobile-more"><summary><Icon name="settings"/><span>More</span></summary><div>{NAV.filter((item) => ["/", "/verification", "/inference", "/scientist", "/export", "/settings"].includes(item.href)).map((item) => <Link className={pathname === item.href ? "active" : ""} href={item.href} key={item.href}><Icon name={item.icon}/><span>{item.label}</span></Link>)}</div></details>
+        </nav>
       </div>
     </div>
   );

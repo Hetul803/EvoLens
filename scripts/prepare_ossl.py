@@ -77,7 +77,7 @@ def prepare() -> dict[str, object]:
     complete = joined[band_columns].notna().all(axis=1)
     joined = joined.loc[complete].sort_values(["id.dataset.site_ascii_txt", "id.layer_uuid_txt"])
 
-    # Keep source diversity while bounding judge compute: at most three layers per site.
+    # Keep source diversity while bounding reference-build compute: at most three layers per site.
     joined = joined.groupby("id.dataset.site_ascii_txt", sort=True, group_keys=False).head(3)
     if len(joined) < 300 or joined["id.dataset.site_ascii_txt"].nunique() < 30:
         raise ValueError("OSSL derivative has insufficient complete samples or source groups")

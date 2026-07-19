@@ -160,3 +160,20 @@ runtime rather than deleting uncertain user state.
 
 No autonomous publication, private-data upload, key creation, or physical-sensor claim was
 performed. The only intended user-supplied secret is the OpenAI API key in ignored `.env`.
+
+## Project-coherence remediation
+
+The primary task subsequently traced a critical defect: saved channel designs were not
+immutably referenced by model records, so downstream verification and inference could use
+the full source spectrum. Codex added linkage/parity tests before accepting the remediation,
+then implemented versioned project aggregates, exact sensor transforms and checksums,
+selected-eye/full-spectrum separation, linked verification/inference/export, deterministic
+result status, K recommendation, durable recovery jobs, project rehydration, and project
+management.
+
+The same task restored the tracked HYPSO derivative, preserved its unfavorable held-out
+comparison, and labeled the result Fragile rather than altering metrics. It then added the
+contextual Scientist and Dataset Scout only after the scientific chain tests were green.
+Official OpenAI model guidance, DataCite API documentation, and NASA CMR API documentation
+were consulted for the corresponding integrations. No raw private data, external account
+write, or `/feedback` action was performed.

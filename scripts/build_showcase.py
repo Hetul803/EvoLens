@@ -1,4 +1,4 @@
-"""Build tracked, measured showcase results from prepared public derivatives."""
+"""Build tracked, measured public reference results from prepared derivatives."""
 
 from __future__ import annotations
 
@@ -116,12 +116,12 @@ def build(dataset_id: str) -> dict[str, Any]:
     started = time.perf_counter()
     result = run_evolution(source, definition["config"])
     duration = time.perf_counter() - started
-    result["showcase"] = {
-        "kind": "precomputed measured public demonstration",
+    result["reference_experiment"] = {
+        "kind": "precomputed measured public reference",
         "dataset_registry_id": dataset_id,
         "wall_time_seconds_at_generation": duration,
         "generated_from": str(source.relative_to(ROOT)),
-        "rebuild_command": f"make showcase-build DATASET={dataset_id}",
+        "rebuild_command": f"make reference-build DATASET={dataset_id}",
         "synthetic": False,
     }
     serialized = json.dumps(

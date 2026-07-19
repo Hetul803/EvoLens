@@ -21,6 +21,12 @@ type Verification = {
   robustness: Array<{ stress: string; primary_score: number; degradation: number }>;
   calibration: Record<string, unknown>;
   physical_validation: false;
+  assessment?: {
+    policy_version: string;
+    status: string;
+    reasons: string[];
+    recommended_action?: string;
+  };
 };
 
 function tone(status: string): "success" | "warning" | "neutral" {
@@ -29,13 +35,18 @@ function tone(status: string): "success" | "warning" | "neutral" {
 }
 
 export default function VerificationLabPage() {
-  const { projectId, modelExperimentId, setModelExperimentId, setVerificationReportId, refreshProjects } = useCompleteLab();
+  const { projectId, aggregate, modelExperimentId, setModelExperimentId, setVerificationReportId, refreshProjects, refreshProjectAggregate } = useCompleteLab();
   const [experimentIdOverride, setExperimentId] = useState<string>();
   const experimentId = experimentIdOverride ?? modelExperimentId ?? "";
   const [repeatedSeeds, setRepeatedSeeds] = useState(3);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
-  const [report, setReport] = useState<Verification>();
+  const [reportOverride, setReport] = useState<Verification>();
+  const savedReport = aggregate?.selected_verification;
+  const persistedReport: Verification | undefined = savedReport?.report
+    ? { ...(savedReport.report as unknown as Verification), id: savedReport.id, status: savedReport.status, assessment: savedReport.assessment }
+    : undefined;
+  const report = reportOverride?.id === savedReport?.id ? reportOverride : persistedReport;
 
   async function verify() {
     setBusy(true);
@@ -49,6 +60,7 @@ export default function VerificationLabPage() {
       setModelExperimentId(experimentId);
       setVerificationReportId(value.id);
       await refreshProjects();
+      await refreshProjectAggregate();
     } catch (caught) {
       setError(readableError(caught));
     } finally {
@@ -60,6 +72,7 @@ export default function VerificationLabPage() {
   return <LabShell>
     <header className="page-header"><div className="page-header-main"><div className="eyebrow">Challenge the claim</div><h1>Verification Lab</h1><p>Run leakage, duplicate, shuffled-label, seed-stability, bootstrap, robustness, and calibration checks after selection. This lab can downgrade evidence; it cannot establish physical readiness.</p></div><div className="page-actions"><Link className="button button-secondary" href="/inference">Inference Lab</Link></div></header>
     {error && <Notice tone="error">{error}</Notice>}
+    {report?.assessment && <Notice tone={report.assessment.status === "Strong evidence" || report.assessment.status === "Promising" ? "info" : "warning"}><strong>{report.assessment.status}.</strong> {report.assessment.reasons.join(" ")} {report.assessment.recommended_action}</Notice>}
     <Card>
       <div className="card-header"><div><h3>Verification target</h3><p>Only internally generated completed classical bundles are accepted in this prototype path.</p></div><Badge tone="accent">Post-selection</Badge></div>
       <div className="card-body verify-controls"><div className="field"><label htmlFor="verify-model">Model experiment ID</label><input className="input" id="verify-model" onChange={(event) => setExperimentId(event.target.value)} placeholder="Train a model first" value={experimentId}/></div><div className="field"><label htmlFor="verify-seeds">Repeated seeds</label><input className="input" id="verify-seeds" max={10} min={2} onChange={(event) => setRepeatedSeeds(Number(event.target.value))} type="number" value={repeatedSeeds}/></div><Button disabled={!experimentId || busy} icon="shield" onClick={() => void verify()}>{busy ? <LoadingDots label="Challenging model"/> : "Run verification battery"}</Button></div>

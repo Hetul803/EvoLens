@@ -10,7 +10,7 @@ ENGINE_PATH := packages/evolens_engine/src
 .DEFAULT_GOAL := help
 
 .PHONY: help install install-python install-web test test-backend check check-python check-web \
-	dataset-list dataset-fetch dataset-prepare showcase-build dev dev-api dev-web \
+	dataset-list dataset-fetch dataset-prepare reference-build showcase-build dev dev-api dev-web \
 	start stop status docker-up docker-down clean
 
 help: ## Show available development commands
@@ -54,9 +54,11 @@ dataset-prepare: ## Prepare a deterministic real-data derivative (requires DATAS
 	@test -n "$(DATASET)" || (echo "DATASET is required; run 'make dataset-list'" >&2; exit 2)
 	PYTHONPATH=$(ENGINE_PATH):$${PYTHONPATH:-} $(VENV_PYTHON) scripts/datasets.py prepare --dataset "$(DATASET)"
 
-showcase-build: ## Build a traceable real-data showcase (requires DATASET=<id>)
+reference-build: ## Build a traceable public reference result (requires DATASET=<id>)
 	@test -n "$(DATASET)" || (echo "DATASET is required; run 'make dataset-list'" >&2; exit 2)
-	PYTHONPATH=$(ENGINE_PATH):$${PYTHONPATH:-} $(VENV_PYTHON) scripts/datasets.py showcase --dataset "$(DATASET)"
+	PYTHONPATH=$(ENGINE_PATH):$${PYTHONPATH:-} $(VENV_PYTHON) scripts/datasets.py reference --dataset "$(DATASET)"
+
+showcase-build: reference-build
 
 dev: ## Start the API and web development servers together
 	API_HOST=$(API_HOST) API_PORT=$(API_PORT) WEB_PORT=$(WEB_PORT) ./scripts/dev.sh

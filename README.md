@@ -1,8 +1,8 @@
 # EvoLens
 
-> **AI that evolves new eyes.**  
-> Turn a high-dimensional public spectral reference into a compact, task-specific
-> candidate virtual sensor.
+> **Design a compact spectral sensor for your task.**
+> Use real spectra and ground truth to discover candidate channels, compare models,
+> challenge the result, and export reproducible evidence.
 
 EvoLens is a scientific prototype for R&D teams exploring whether a hyperspectral
 instrument can be approximated by a smaller task-specific sensing design. It evolves
@@ -12,16 +12,16 @@ experiments, stress-tests selected designs, and exports an auditable evidence pa
 The complete local prototype also provides persistent projects, multi-format table/cube
 ingestion, a broad classical and PyTorch model registry, ten independent channel-discovery
 routes, post-selection verification, compatibility-gated inference, guided GPT-5.6
-onboarding, and a declarative Algorithm Forge. The original measured two-dataset showcase
-remains the fastest judge path rather than being replaced by generated product data.
+onboarding, and an Expert-only Experiment Builder. Two measured public reference
+experiments remain available without being replaced by generated product data.
 
 EvoLens does **not** manufacture or certify optical hardware. Its output is a candidate
 virtual sensor that still requires optical engineering, fabrication, calibration, and
 physical validation.
 
-## Real evidence, two tasks
+## Real evidence, two reference tasks
 
-The showcase uses named public scientific datasets—never generated product data or
+The public references use named scientific datasets—never generated product data or
 untraceable hard-coded metrics:
 
 - **HYPSO-1 sea/land/cloud classification.** A scene-grouped hyperspectral satellite
@@ -31,7 +31,7 @@ untraceable hard-coded metrics:
 
 Raw third-party data is not committed. Dataset manifests identify the source, version,
 license, expected checksums, task, grouping key, and wavelength status. Downloads are
-explicit and user-initiated; derived showcase data and every visible metric must remain
+explicit and user-initiated; prepared reference data and every visible metric must remain
 traceable to the source manifest and run manifest. Dataset details and current readiness
 are maintained in [Dataset catalog](docs/DATASET_CATALOG.md).
 
@@ -58,7 +58,7 @@ flowchart LR
     D --> E["Deterministic evolution engine"]
     E --> F["Pareto candidate virtual sensors"]
     F --> G["Baselines + robustness + ablation"]
-    G --> H["Real-data showcase artifact"]
+    G --> H["Measured public reference artifact"]
     G --> I["Compact evidence package"]
     I --> J["GPT-5.6 hypothesis"]
     J --> K["Schema + allowlist validation"]
@@ -103,19 +103,19 @@ Open [http://localhost:3000](http://localhost:3000). The API runs at
 [http://localhost:8000](http://localhost:8000), with interactive documentation at
 [http://localhost:8000/docs](http://localhost:8000/docs).
 
-`make start` installs missing dependencies, verifies the tracked showcase artifacts,
+`make start` installs missing dependencies, verifies the tracked reference artifacts,
 builds the frontend, launches persistent local services, and waits for health. Use
 `make status` and `make stop` to inspect or stop only the recorded EvoLens processes.
 `make dev` remains the foreground hot-reload path.
 
-The application can start without third-party data, but a scientific showcase cannot.
+The application can start without third-party data, but a public reference experiment cannot.
 Inspect and prepare an approved real-data lane explicitly:
 
 ```bash
 make dataset-list
 make dataset-fetch DATASET=hypso1-sea-land-cloud
 make dataset-prepare DATASET=hypso1-sea-land-cloud
-make showcase-build DATASET=hypso1-sea-land-cloud
+make reference-build DATASET=hypso1-sea-land-cloud
 make dev
 ```
 
@@ -148,7 +148,7 @@ The internal engine accepts task-typed prepared data:
 - `X`: finite numeric matrix shaped `samples × bands`;
 - `wavelengths`: strictly increasing, unique coordinates for the bands;
 - `y`: a numeric regression target or encoded classification labels;
-- `groups`: required for public showcases and strongly recommended for uploads;
+- `groups`: required for public references and strongly recommended for uploads;
 - provenance: dataset ID/version, source hashes, preparation version, target definition,
   units or class mapping, grouping semantics, and wavelength calibration status.
 
@@ -200,19 +200,19 @@ CI runs Python and frontend gates without downloading multi-gigabyte datasets. T
 construct small numeric fixtures inside isolated test code, but generated arrays are not
 product data, demo evidence, or visible results.
 
-To reproduce a showcase, record the dataset manifest revision and run:
+To reproduce a public reference result, record the dataset manifest revision and run:
 
 ```bash
 make dataset-fetch DATASET=<dataset-id>
 make dataset-prepare DATASET=<dataset-id>
-make showcase-build DATASET=<dataset-id>
+make reference-build DATASET=<dataset-id>
 ```
 
 The resulting artifact must contain source hashes, preparation parameters, split seed,
 task and metric definitions, optimizer and estimator settings, candidate hashes, code
 version, and attribution. A changed source hash is an error, not an automatic update.
 
-## Judge path
+## Public reference review path
 
 The recommended review uses a prepared real-data artifact and a small live run:
 
@@ -228,9 +228,9 @@ The recommended review uses a prepared real-data artifact and a small live run:
    boundary.
 9. Export the candidate and verify provenance, limitations, and attribution.
 
-No judge path silently generates or downloads data. Full instructions and readiness
-checks are in [Judge testing](docs/JUDGE_TESTING.md); narration is in
-[Demo script notes](docs/DEMO_SCRIPT_NOTES.md).
+No reference path silently generates or downloads data. Historical event-testing notes
+remain in the repository for provenance; ordinary product use follows the
+[Product guide](docs/PRODUCT_GUIDE.md).
 
 ## Screenshots
 
@@ -250,7 +250,7 @@ Do not replace live product charts with static screenshots.
 - Raw and prepared third-party data, private spectra, generated databases, export bundles,
   secrets, and local environment files are excluded from Git.
 - Dataset licenses are separate from this repository's MIT source-code license. HYPSO-1
-  is noncommercial and ShareAlike under its current Dataverse license. The OSSL showcase
+  is noncommercial and ShareAlike under its current Dataverse license. The OSSL reference
   uses only the `ICRAF.ISRIC` component whose site and scan license fields identify CC BY 4.0;
   no blanket license is asserted for OSSL. Verify current source terms before each
   redistribution.
@@ -275,6 +275,9 @@ Complete-product documentation:
 - [Data import](docs/DATA_IMPORT_GUIDE.md), [Model Lab](docs/MODEL_LAB.md), and [Channel discovery](docs/CHANNEL_DISCOVERY.md)
 - [Verification Lab](docs/VERIFICATION_LAB.md) and [Inference Lab](docs/INFERENCE_LAB.md)
 - [GPT-5.6 Scientist](docs/GPT56_SCIENTIST.md) and [Algorithm Forge](docs/ALGORITHM_FORGE.md)
+- [Project state](docs/PROJECT_STATE_MODEL.md), [sensor/model linkage](docs/SENSOR_MODEL_LINKAGE.md), and [result status](docs/RESULT_STATUS_POLICY.md)
+- [Channel-count recommendation](docs/CHANNEL_COUNT_RECOMMENDATION.md), [Visual Evidence](docs/VISUAL_EVIDENCE.md), and [Dataset Scout](docs/DATASET_SCOUT.md)
+- [Simple/Expert modes](docs/SIMPLE_AND_EXPERT_MODES.md), [migration](docs/MIGRATION.md), and [local data/security](docs/LOCAL_DATA_AND_SECURITY.md)
 - [Local runbook](docs/LOCAL_RUNBOOK.md)
 
 ## Build Week scope and prior work

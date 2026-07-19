@@ -300,7 +300,7 @@ async function uploadRequest<T>(path: string, body: FormData): Promise<T> {
   }
 }
 
-export type DemoPayload = {
+export type ReferencePayload = {
   dataset: DatasetSummary;
   config?: EvolutionConfig;
   runId?: string;
@@ -313,7 +313,7 @@ export type DemoPayload = {
   artifactLabel?: string;
 };
 
-export type ShowcaseComparison = {
+export type ReferenceComparison = {
   dataset: DatasetSummary;
   candidate: Candidate;
   artifactSha256: string;
@@ -328,12 +328,12 @@ export const api = {
     return request<unknown[]>("/datasets");
   },
 
-  async compareShowcases(): Promise<ShowcaseComparison[]> {
-    const raw = await request<JsonObject>("/showcases/comparison");
+  async compareReferences(): Promise<ReferenceComparison[]> {
+    const raw = await request<JsonObject>("/references/comparison");
     const items = Array.isArray(raw.items) ? raw.items : [];
     return items.flatMap((item, index) => {
       const value = object(item);
-      const dataset = normalizeDataset(value.dataset, `showcase-${index + 1}`);
+      const dataset = normalizeDataset(value.dataset, `reference-${index + 1}`);
       const candidate = normalizeCandidate(value.candidate, index, dataset.task);
       return candidate ? [{
         dataset,
@@ -364,8 +364,8 @@ export const api = {
     return normalizeDataset(raw, "uploaded-dataset");
   },
 
-  async initializeDemo(datasetId: string): Promise<DemoPayload> {
-    const raw = await request<JsonObject>("/demo/initialize", {
+  async initializeReference(datasetId: string): Promise<ReferencePayload> {
+    const raw = await request<JsonObject>("/references/initialize", {
       method: "POST",
       body: JSON.stringify({ dataset_id: datasetId }),
     });

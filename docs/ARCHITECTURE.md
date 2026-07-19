@@ -1,5 +1,31 @@
 # Architecture
 
+## Current project-centered evidence architecture
+
+The active product is rooted in a durable project aggregate, not the earlier in-memory
+reference-run provider. Immutable records connect dataset/import, preprocessing, split,
+sensor design, compact transform checksum, selected-eye model, full-spectrum reference,
+verification, inference, and export. Arena, Candidate, and Visual Evidence rehydrate from
+project-linked endpoints. The legacy provider remains only for compatibility with recorded
+public-reference routes and is not the authority for completed project evidence.
+
+```mermaid
+flowchart LR
+  Q["Scientific question"] --> D["Dataset + mapping + provenance"]
+  D --> S["Immutable sensor design"]
+  S --> T["Exact response transform + checksum"]
+  T --> M["Selected-eye model"]
+  D --> R["Full-spectrum reference"]
+  M --> V["Verification + deterministic status"]
+  R --> V
+  M --> I["Compatibility-gated inference"]
+  V --> E["Linked export"]
+  I --> E
+```
+
+See [Project state model](PROJECT_STATE_MODEL.md) and
+[Sensor-to-model linkage](SENSOR_MODEL_LINKAGE.md) for identifiers and fail-closed checks.
+
 ## Design goals
 
 EvoLens is a local-first scientific monorepo with four hard boundaries:
@@ -31,7 +57,7 @@ EvoLens/
 │   ├── processed/                   deterministic derivatives; ignored by Git
 │   ├── cache/                       rebuildable evaluation cache; ignored by Git
 │   └── private/                     user-controlled private data; ignored by Git
-├── data/showcases/                  reviewed compact real-data derivatives + provenance
+├── data/showcases/                  reviewed public-reference derivatives + provenance
 ├── artifacts/                       run outputs; large local state ignored
 ├── scripts/                         dataset and developer entry points
 ├── tests/                           engine and API verification
@@ -54,7 +80,7 @@ flowchart TB
         R["Registry manifests"]
         RAW["Immutable raw files"]
         PREP["Prepared task dataset"]
-        ART["Run + showcase artifacts"]
+        ART["Run + reference-result artifacts"]
         DB["SQLite metadata"]
     end
 
@@ -102,19 +128,19 @@ Each JSON manifest is a reviewable supply-chain contract containing:
 - task type, target or class mapping, grouping semantics, and split strategy;
 - spectral coordinate type (`verified_sensor_calibration`, `exact_per_band`, or
   `band_index_only`);
-- preparation version and showcase eligibility.
+- preparation version and public-reference eligibility.
 
 `scripts/datasets.py` implements four explicit operations:
 
 ```text
-list -> fetch -> prepare -> showcase
+list -> fetch -> prepare -> reference
 ```
 
 `fetch` refuses mismatched expected metadata and computes local hashes. It never runs as a
 side effect of installation, tests, application startup, or container builds. `prepare`
 reads immutable raw inputs and writes a derivative plus a provenance manifest. Reviewed,
 compact real-data derivatives may be published under `data/showcases/` only with their
-source license/attribution; ordinary prepared/user data remains ignored. `showcase`
+source license/attribution; ordinary prepared/user data remains ignored. `reference`
 evaluates only the prepared derivative and stores a complete run manifest. Generated
 arrays may be used inside isolated numerical unit tests, but cannot cross this lifecycle
 as product data.
@@ -191,7 +217,7 @@ stateDiagram-v2
 ```
 
 Test metrics become eligible only after validation selection is frozen. A failed run never
-silently becomes a precomputed showcase.
+silently becomes a precomputed public reference.
 
 ## Scientist control plane
 
@@ -240,7 +266,7 @@ would be required before that claim.
 ## Failure and security model
 
 - A checksum mismatch, unknown license, missing group key, unverified target, or unverified
-  wavelength calibration blocks showcase preparation.
+  wavelength calibration blocks public-reference preparation.
 - Filenames are sanitized and accepted formats are parsed as data, never executed.
 - Dataset adapters cannot run commands received from metadata or GPT output.
 - The browser receives no API key, raw third-party file path, or database credential.

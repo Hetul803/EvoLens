@@ -252,3 +252,54 @@ explicitly identified as source metadata.
   `make dev` remains the hot-reload path; persistent `make start` remains the judge path.
 - The final implementation is split into two intentional commits: scientific engine/API
   and tests first, then the connected product workflow, documentation, and local operations.
+
+## 2026-07-18 — Project-centered scientific evidence chain
+
+- Confirmed the inherited Design → Model disconnection and replaced pointer-only workflow
+  state with an aggregate of immutable sensor, model, verification, inference, export,
+  proposal, activity, and job records. Historical uncertain links remain
+  `legacy_unlinked` and cannot be promoted by proximity.
+- Implemented one exact normalized response transform across design, selected-eye training,
+  inference, and exported example code. Compact-input checksums, dataset/preprocessing/split
+  versions, response curves, code version, and seeds are persisted and checked fail-closed.
+  A separately trained full-spectrum reference uses the identical split and no design ID.
+- Added project command center/next-action logic and rehydrated Design, Model, Verification,
+  Inference, Export, Arena, Candidate, and Visual Evidence from persistent project evidence.
+  Added project rename, duplicate, archive, restore, and confirmed soft deletion.
+- Added deterministic `evolens-result-status/v1`, validation-only K recommendation, real
+  Simple-mode translation, full Expert access, durable jobs/restart recovery, per-dataset
+  availability, local settings/security, request IDs, route recovery UI, accessible/mobile
+  navigation, and clean public-reference product language.
+- Restored the tracked HYPSO derivative and retained its measured Fragile result: 112 source
+  bands to four virtual channels, 0.9344 validation balanced accuracy and 0.7639 held-out,
+  below every recorded held-out spectral baseline. No metric was changed.
+- Consulted current official OpenAI GPT-5.6 model guidance and implemented contextual
+  Responses API structured outputs with explicit low reasoning, bounded summaries,
+  `store=false`, stable safety identifiers, call guards, separate proposals, deterministic
+  validation, and explicit offline state. Raw private spectra are excluded by default.
+- Added Dataset Scout with editable structured requirements, the official public DataCite
+  REST API and NASA Earthdata CMR API, isolated connector failures, inspectable compatibility,
+  hard scientific/legal rejection, distinct discovery/download/redistribution/use states,
+  no automatic download/gallery mutation, and a data-collection-plan fallback.
+- Canonicalized `reference-build`, `/references/initialize`, and
+  `/references/comparison`; old routes/manifest keys remain hidden compatibility aliases.
+  A stale ignored cloud duplicate of the old browser test was moved into the existing
+  ignored recovery directory.
+
+### Verification before local browser acceptance
+
+- `make test` — 61 passed; three disclosed upstream/difficult-fixture warnings.
+- `make check` — Ruff lint/format, strict mypy (35 source files), ESLint, TypeScript, and
+  Next.js production build passed; 15 routes generated.
+- `npm --prefix apps/web run test:e2e` — three Chromium tests passed: project creation,
+  complete selected-eye evidence rehydration through export/refresh, isolated unavailable
+  dataset handling, and 390 × 844 mobile navigation.
+- `.venv/bin/python -m pip check` — no broken requirements.
+- `npm --prefix apps/web audit --audit-level=high` — zero vulnerabilities.
+- Shell syntax, tracked local-artifact paths, and secret-pattern checks passed. The tracked
+  `.env.example` files and `data/private/.gitkeep` are intentional; no live key or private
+  scientific file was found.
+- A mypy cache metastore and duplicate cloud-synced `@types`/`.next/dev` entries caused tool
+  failures before code diagnostics. Each disposable cache/dependency duplicate was moved to
+  `/tmp`, then the corresponding clean gate passed. No user data or scientific artifact was
+  deleted.

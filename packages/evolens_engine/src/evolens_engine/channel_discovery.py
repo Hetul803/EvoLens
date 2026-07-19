@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 from typing import Any, Literal
 
@@ -18,6 +19,7 @@ from sklearn.preprocessing import LabelEncoder, StandardScaler
 
 from .datasets import SpectralDataset, load_dataset
 from .modeling import ComputeBudget, TaskType, train_model
+from .sensor import transform_with_channels
 from .splits import DataSplit, make_split
 from .tasks import TaskSpec
 
@@ -103,6 +105,29 @@ def _score(
         balanced_accuracy_score(target[split.validation], prediction)
         if task_type == "classification"
         else r2_score(target[split.validation], prediction)
+    )
+
+
+def _exact_response_score(
+    dataset: SpectralDataset,
+    split: DataSplit,
+    channels: list[dict[str, float]],
+    task_type: TaskType,
+    seed: int,
+) -> float:
+    compact, _, _ = transform_with_channels(dataset.X, dataset.wavelengths, channels, seed=seed)
+    compact_dataset = replace(
+        dataset,
+        X=compact,
+        wavelengths=np.asarray([item["center"] for item in channels], dtype=float),
+        cube=None,
+    )
+    return _score(
+        compact_dataset,
+        split,
+        np.arange(compact.shape[1], dtype=int),
+        task_type,
+        seed,
     )
 
 
@@ -340,10 +365,13 @@ def run_channel_discovery(
             differentiable_channels=channels,
             open_test=False,
         )
+        response_channels = trained["sensor_channels"]
+        exact_validation = _exact_response_score(dataset, split, response_channels, task_type, seed)
         return {
             "method": method,
-            "channels": trained["sensor_channels"],
-            "validation_score": trained["validation_primary"],
+            "channels": response_channels,
+            "validation_score": exact_validation,
+            "search_proxy_validation_score": trained["validation_primary"],
             "validation_metrics": trained["validation_metrics"],
             "test_metrics": None,
             "selection_split": "validation",
@@ -369,12 +397,15 @@ def run_channel_discovery(
         selected, trace = _bayesian_search(dataset, split, task_type, channels, seed, trials)
     else:
         raise ValueError(f"unsupported channel discovery method: {method}")
-    validation = _score(dataset, split, selected, task_type, seed)
+    search_proxy_validation = _score(dataset, split, selected, task_type, seed)
+    response_channels = _channels(dataset, selected)
+    validation = _exact_response_score(dataset, split, response_channels, task_type, seed)
     return {
         "method": method,
         "selected_band_indices": selected.tolist(),
-        "channels": _channels(dataset, selected),
+        "channels": response_channels,
         "validation_score": validation,
+        "search_proxy_validation_score": search_proxy_validation,
         "test_metrics": None,
         "selection_split": "validation",
         "split": split.to_dict(),

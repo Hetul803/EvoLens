@@ -214,20 +214,20 @@ def load_demo_artifact(path: str | Path) -> Serializable:
 
     artifact = Path(path).expanduser().resolve()
     if artifact.suffix.lower() != ".json" or not artifact.is_file():
-        raise ValueError("showcase artifact must be an existing JSON file")
+        raise ValueError("reference-result artifact must be an existing JSON file")
     if artifact.stat().st_size > 25 * 1024 * 1024:
-        raise ValueError("showcase artifact exceeds the 25 MB limit")
+        raise ValueError("reference-result artifact exceeds the 25 MB limit")
     try:
         value = json.loads(artifact.read_text(encoding="utf-8"))
     except json.JSONDecodeError as error:
-        raise ValueError("showcase artifact contains invalid JSON") from error
+        raise ValueError("reference-result artifact contains invalid JSON") from error
     if not isinstance(value, dict) or not str(value.get("schema", "")).startswith("evolens."):
-        raise ValueError("showcase artifact does not have an EvoLens schema")
+        raise ValueError("reference-result artifact does not have an EvoLens schema")
     return value
 
 
 def initialize_demo(output_dir: str | Path) -> Serializable:
-    """Discover a real/public precomputed showcase without generating substitute data."""
+    """Discover a real/public precomputed reference without generating substitute data."""
 
     directory = Path(output_dir).expanduser().resolve()
     candidates = sorted(directory.glob("*.json")) if directory.is_dir() else []
@@ -247,7 +247,7 @@ def initialize_demo(output_dir: str | Path) -> Serializable:
         "artifact_path": None,
         "generated": False,
         "message": (
-            "No real/public showcase artifact is installed; "
+            "No real/public reference-result artifact is installed; "
             "EvoLens will not generate substitute data."
         ),
     }

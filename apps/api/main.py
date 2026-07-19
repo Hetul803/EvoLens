@@ -12,12 +12,14 @@ import json
 import os
 import shutil
 import subprocess
+import zipfile
 from collections.abc import AsyncIterator, Mapping
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from threading import Event, Lock, Thread
 from typing import Any
+from uuid import uuid4
 
 import numpy as np
 from evolens_engine.datasets import DatasetValidationError, load_dataset
@@ -25,10 +27,11 @@ from evolens_engine.demo import export_candidate, load_demo_artifact, run_evolut
 from evolens_engine.evaluation import EvaluationConfig, fit_and_measure
 from evolens_engine.genome import Genome
 from evolens_engine.registry import load_dataset_manifest
+from evolens_engine.result_status import assess_result
 from evolens_engine.sensor import integrate_spectra
 from evolens_engine.splits import DataSplit
 from evolens_engine.tasks import TaskSpec, infer_task
-from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile, status
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
@@ -81,7 +84,7 @@ _cancel_events: dict[str, Event] = {}
 _worker_lock = Lock()
 
 
-class DemoRequest(BaseModel):
+class ReferenceInitializeRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     dataset_id: str
@@ -242,21 +245,95 @@ def _dataset_summary(record: DatasetRecord) -> dict[str, Any]:
         "checksum_sha256": record.checksum,
         "number_of_bands": manifest.get("number_of_bands"),
         "hardware_readiness_grade": manifest.get("hardware_readiness_grade"),
-        "judge_showcase": bool(manifest.get("judge_showcase")),
+        "public_reference": bool(
+            manifest.get("public_reference", manifest.get("judge_showcase", False))
+        ),
     }
-    if record.installed and record.processed_path:
-        dataset = load_dataset(record.processed_path, **_record_load_kwargs(record))
-        loaded = dataset.summary()
-        summary.update(
-            {
-                "samples": loaded["samples"],
-                "bands": loaded["bands"],
-                "groups": loaded["groups"],
-                "wavelength_min": loaded["wavelength_min"],
-                "wavelength_max": loaded["wavelength_max"],
-                "wavelength_metadata": loaded["wavelength_metadata"],
+    availability: dict[str, Any]
+    if not record.installed or not record.processed_path:
+        availability = {
+            "status": "not_installed",
+            "ready": False,
+            "explanation": "Prepare this public dataset before running an experiment.",
+            "technical_reason": "No prepared derivative is registered.",
+            "recovery_action": f"make dataset-prepare DATASET={record.id}",
+            "other_datasets_remain_usable": True,
+        }
+    else:
+        path = Path(record.processed_path)
+        try:
+            stat_result = path.stat()
+            if stat_result.st_size > 0 and stat_result.st_blocks == 0:
+                raise OSError("file bytes are unavailable locally (dataless placeholder)")
+            if not path.is_file():
+                raise FileNotFoundError(path)
+            dataset = load_dataset(path, **_record_load_kwargs(record))
+            loaded = dataset.summary()
+            actual_checksum = _sha256(path)
+            if record.checksum and actual_checksum != record.checksum:
+                availability = {
+                    "status": "checksum_mismatch",
+                    "ready": False,
+                    "explanation": "The local dataset artifact no longer matches its record.",
+                    "technical_reason": (
+                        f"Expected {record.checksum}; measured {actual_checksum}."
+                    ),
+                    "recovery_action": f"make dataset-prepare DATASET={record.id}",
+                    "other_datasets_remain_usable": True,
+                }
+            else:
+                availability = {
+                    "status": "ready",
+                    "ready": True,
+                    "explanation": "The prepared dataset is available and validated.",
+                    "technical_reason": None,
+                    "recovery_action": None,
+                    "other_datasets_remain_usable": True,
+                }
+                summary.update(
+                    {
+                        "samples": loaded["samples"],
+                        "bands": loaded["bands"],
+                        "groups": loaded["groups"],
+                        "wavelength_min": loaded["wavelength_min"],
+                        "wavelength_max": loaded["wavelength_max"],
+                        "wavelength_metadata": loaded["wavelength_metadata"],
+                    }
+                )
+        except FileNotFoundError:
+            availability = {
+                "status": "unavailable",
+                "ready": False,
+                "explanation": (
+                    "The local dataset artifact is unavailable. Restore or prepare it before "
+                    "running this reference experiment."
+                ),
+                "technical_reason": "The registered artifact path does not exist.",
+                "recovery_action": f"make dataset-prepare DATASET={record.id}",
+                "other_datasets_remain_usable": True,
             }
-        )
+        except OSError as error:
+            availability = {
+                "status": "unavailable",
+                "ready": False,
+                "explanation": (
+                    "The local dataset artifact is unavailable. Restore or prepare it before "
+                    "running this reference experiment."
+                ),
+                "technical_reason": str(error),
+                "recovery_action": f"make dataset-prepare DATASET={record.id}",
+                "other_datasets_remain_usable": True,
+            }
+        except (DatasetValidationError, ValueError, zipfile.BadZipFile) as error:
+            availability = {
+                "status": "corrupt",
+                "ready": False,
+                "explanation": "The prepared dataset failed scientific container validation.",
+                "technical_reason": str(error),
+                "recovery_action": f"make dataset-prepare DATASET={record.id}",
+                "other_datasets_remain_usable": True,
+            }
+    summary["availability"] = availability
     return summary
 
 
@@ -806,6 +883,17 @@ def _execute_target_ranges(
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    bind_host = os.getenv("API_HOST", os.getenv("EVOLENS_HOST", "127.0.0.1")).strip()
+    loopback = bind_host.lower() in {"127.0.0.1", "localhost", "::1"}
+    boundary = os.getenv("EVOLENS_AUTH_BOUNDARY")
+    if not loopback and boundary not in {
+        "authenticated_reverse_proxy",
+        "private_network_gateway",
+    }:
+        raise RuntimeError(
+            "EvoLens refuses a non-loopback API bind without EVOLENS_AUTH_BOUNDARY="
+            "authenticated_reverse_proxy or private_network_gateway"
+        )
     initialize_database()
     _sync_registry()
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
@@ -830,9 +918,19 @@ app.add_middleware(
         if item.strip()
     ],
     allow_credentials=False,
-    allow_methods=["GET", "POST", "DELETE"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["*"],
+    expose_headers=["X-Request-ID"],
 )
+
+
+@app.middleware("http")
+async def request_identifier(request: Request, call_next: Any) -> Any:
+    request_id = request.headers.get("X-Request-ID") or f"evl-{uuid4()}"
+    request.state.request_id = request_id
+    response = await call_next(request)
+    response.headers["X-Request-ID"] = request_id
+    return response
 
 
 @app.get("/health")
@@ -857,38 +955,119 @@ def list_datasets(session: Session = Depends(session_dependency)) -> list[dict[s
     return [_dataset_summary(item) for item in records]
 
 
-@app.get("/showcases/comparison")
-def compare_showcase_eyes(
+@app.get("/references/comparison")
+@app.get("/showcases/comparison", include_in_schema=False)
+def compare_reference_eyes(
     session: Session = Depends(session_dependency),
 ) -> dict[str, Any]:
     items = []
     for dataset_id in ("hypso1-sea-land-cloud", "ossl-icraf-isric-visnir"):
         record = session.get(DatasetRecord, dataset_id)
         artifact_path = ARTIFACT_PATHS[dataset_id]
-        if record is None or not record.installed or not artifact_path.is_file():
-            raise HTTPException(
-                status.HTTP_409_CONFLICT, "both measured showcase artifacts must be installed"
+        if record is None:
+            items.append(
+                {
+                    "dataset": {"id": dataset_id, "availability": {"status": "not_installed"}},
+                    "candidate": None,
+                    "error": "The reference dataset is not registered.",
+                }
             )
+            continue
+        dataset_summary = _dataset_summary(record)
+        if not artifact_path.is_file():
+            items.append(
+                {
+                    "dataset": dataset_summary,
+                    "candidate": None,
+                    "error": "The measured reference-result artifact is unavailable.",
+                }
+            )
+            continue
         result = load_demo_artifact(artifact_path)
         selected = (result.get("post_selection") or {}).get("selected")
         if not isinstance(selected, Mapping):
-            raise HTTPException(status.HTTP_409_CONFLICT, "showcase candidate is unavailable")
+            items.append(
+                {
+                    "dataset": dataset_summary,
+                    "candidate": None,
+                    "error": "The measured reference candidate is unavailable.",
+                }
+            )
+            continue
+        baselines = (result.get("post_selection") or {}).get("baselines") or []
+        assessment = assess_result(
+            task_type=str((result.get("task") or {}).get("task_type", "classification")),
+            validation_metrics=selected.get("validation_metrics"),
+            test_metrics=selected.get("test_metrics"),
+            baselines=baselines,
+        )
         items.append(
             {
-                "dataset": _dataset_summary(record),
+                "dataset": dataset_summary,
                 "candidate": _candidate_payload(
                     selected,
                     candidate_id=f"{dataset_id}-selected-eye",
                     selected=True,
                 ),
                 "task": result.get("task"),
+                "assessment": assessment,
                 "artifact_sha256": _sha256(artifact_path),
             }
         )
     return {
-        "title": "One spectrum does not fit every task",
+        "title": "Different tasks require different spectral designs",
         "items": items,
         "claim": "Task-specific measured candidates; no cross-dataset transfer claim.",
+    }
+
+
+@app.get("/references/{dataset_id}")
+def get_public_reference(
+    dataset_id: str, session: Session = Depends(session_dependency)
+) -> dict[str, Any]:
+    resolved = _resolve_dataset_id(dataset_id)
+    record = session.get(DatasetRecord, resolved)
+    if record is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "public reference dataset not found")
+    artifact_path = ARTIFACT_PATHS.get(resolved)
+    if artifact_path is None or not artifact_path.is_file():
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "The measured public reference result is unavailable. Restore it before opening "
+            "this experiment.",
+        )
+    result = load_demo_artifact(artifact_path)
+    post = result.get("post_selection") or {}
+    selected = post.get("selected")
+    if not isinstance(selected, Mapping):
+        raise HTTPException(status.HTTP_409_CONFLICT, "selected reference candidate is unavailable")
+    task = result.get("task") or {}
+    assessment = assess_result(
+        task_type=str(task.get("task_type", "classification")),
+        validation_metrics=selected.get("validation_metrics"),
+        test_metrics=selected.get("test_metrics"),
+        baselines=post.get("baselines") or [],
+    )
+    return {
+        "schema": "evolens.public-reference/v1",
+        "dataset": _dataset_summary(record),
+        "task": task,
+        "candidate": _candidate_payload(selected, candidate_id="selected-candidate", selected=True),
+        "assessment": assessment,
+        "baselines": _result_payload(result)["baselines"],
+        "spatial": post.get("spatial") or {},
+        "generations": _result_payload(result)["generations"],
+        "configuration": _frontend_config(result),
+        "artifact_sha256": _sha256(artifact_path),
+        "source_file_sha256": (result.get("dataset") or {}).get("source_file_sha256"),
+        "measured_result": True,
+        "precomputed_reference": True,
+        "live_run": False,
+        "physical_validation": False,
+        "claims_boundary": (
+            "This is a reproducible measured software reference on the recorded public dataset. "
+            "It is not a live run and does not establish physical sensor readiness."
+        ),
     }
 
 
@@ -1310,9 +1489,10 @@ def download_export(run_id: str, session: Session = Depends(session_dependency))
     )
 
 
-@app.post("/demo/initialize")
-def initialize_demo(
-    request: DemoRequest, session: Session = Depends(session_dependency)
+@app.post("/references/initialize")
+@app.post("/demo/initialize", include_in_schema=False)
+def initialize_reference(
+    request: ReferenceInitializeRequest, session: Session = Depends(session_dependency)
 ) -> dict[str, Any]:
     dataset_id = _resolve_dataset_id(request.dataset_id)
     record = session.get(DatasetRecord, dataset_id)
@@ -1332,7 +1512,7 @@ def initialize_demo(
         }
     result = load_demo_artifact(artifact_path)
     payload = _result_payload(result)
-    artifact_run_id = f"showcase-{dataset_id}"
+    artifact_run_id = f"reference-{dataset_id}"
     artifact_run = session.get(RunRecord, artifact_run_id)
     if artifact_run is None:
         artifact_run = RunRecord(
@@ -1364,5 +1544,5 @@ def initialize_demo(
         },
         **payload,
         "configuration": _frontend_config(result),
-        "artifact_label": "Precomputed measured public showcase — reproducible from pinned inputs",
+        "artifact_label": "Precomputed measured public reference — reproducible from pinned inputs",
     }

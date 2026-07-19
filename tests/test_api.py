@@ -37,7 +37,7 @@ def test_health_and_real_registry(client: TestClient) -> None:
     assert records["ossl-icraf-isric-visnir"]["samples"] == 1_979
     assert "selected ICRAF.ISRIC" in records["ossl-icraf-isric-visnir"]["license"]
 
-    comparison = client.get("/showcases/comparison")
+    comparison = client.get("/references/comparison")
     assert comparison.status_code == 200
     items = comparison.json()["items"]
     assert len(items) == 2
@@ -49,16 +49,16 @@ def test_health_and_real_registry(client: TestClient) -> None:
 
 
 @pytest.mark.parametrize("dataset_id", ["hypso1", "ossl"])
-def test_precomputed_showcase_is_measured_and_persisted(
+def test_precomputed_reference_is_measured_and_persisted(
     client: TestClient, dataset_id: str
 ) -> None:
-    response = client.post("/demo/initialize", json={"dataset_id": dataset_id})
+    response = client.post("/references/initialize", json={"dataset_id": dataset_id})
     assert response.status_code == 200
     payload = response.json()
     assert payload["candidates"]
     assert payload["candidates"][0]["selected"] is True
     assert payload["candidates"][0]["test_metrics"]
-    assert "Precomputed measured public showcase" in payload["artifact_label"]
+    assert "Precomputed measured public reference" in payload["artifact_label"]
     persisted = client.get(f"/runs/{payload['run']['id']}")
     assert persisted.status_code == 200
     assert persisted.json()["status"] == "completed"
@@ -169,8 +169,8 @@ def test_offline_scientist_approval_execution_and_export(
     client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
-    demo = client.post("/demo/initialize", json={"dataset_id": "hypso1"}).json()
-    run_id = demo["run"]["id"]
+    reference = client.post("/references/initialize", json={"dataset_id": "hypso1"}).json()
+    run_id = reference["run"]["id"]
     proposed = client.post("/scientist/proposals", json={"run_id": run_id, "evidence": {}})
     assert proposed.status_code == 201
     proposal = proposed.json()

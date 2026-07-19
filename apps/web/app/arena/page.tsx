@@ -1,65 +1,45 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { useCompleteLab } from "@/components/complete-lab-provider";
 import { LabShell } from "@/components/lab-shell";
-import { useLab } from "@/components/lab-provider";
-import { EvolutionChart, ParetoChart, SpectralResponseChart } from "@/components/charts";
-import { Badge, Button, Card, EmptyState, Metric, Notice, SectionHeading } from "@/components/ui";
-import { Icon } from "@/components/icons";
-
-function formatMetric(value?: number) {
-  return value === undefined ? "Not reported" : value.toFixed(3);
-}
+import { Badge, Button, Card, EmptyState, Notice, SectionHeading } from "@/components/ui";
+import { labJson, readableError } from "@/lib/lab-api";
 
 export default function ArenaPage() {
-  const {
-    phase, source, artifactLabel, generations, candidates, dataset, selectedCandidate,
-    selectCandidate, config, cancelRun, error, clearError,
-  } = useLab();
-  const latest = generations.at(-1);
-  const progress = latest ? Math.min(100, ((latest.generation + 1) / config.generations) * 100) : 0;
-  const hasRun = phase === "running" || generations.length > 0 || candidates.length > 0;
+  const { aggregate, refreshProjectAggregate } = useCompleteLab();
+  const designs = aggregate?.versions.sensor_designs ?? [];
+  const selected = aggregate?.selected_sensor_design;
+  const [selectedId, setSelectedId] = useState<string>();
+  const [error, setError] = useState<string>();
+  const [busy, setBusy] = useState(false);
+  const shown = designs.find((item) => item.id === selectedId) ?? selected ?? designs[0];
+  const trace = shown?.result?.trace ?? [];
+  const activeJob = aggregate?.jobs.find((job) => job.job_type === "sensor_design" && ["queued", "running", "cancelling"].includes(job.status));
+
+  async function cancel() {
+    if (!activeJob) return;
+    setBusy(true);
+    setError(undefined);
+    try {
+      await labJson(`/lab/jobs/${encodeURIComponent(activeJob.id)}/cancel`, { method: "POST" });
+      await refreshProjectAggregate();
+    } catch (caught) {
+      setError(readableError(caught));
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return <LabShell>
-    <div className="page-header">
-      <div className="page-header-main"><div className="eyebrow">Stage 02 · Evolution arena</div><h1>Watch candidate eyes compete.</h1><p>Every point is returned by the deterministic engine. Selection uses isolated validation groups; held-out test data stays sealed until the winner is frozen.</p></div>
-      <div className="page-actions">{phase === "running" ? <Button icon="pause" onClick={() => void cancelRun()} variant="danger">Cancel run</Button> : <Link className="button button-secondary" href="/">Configure another run</Link>}<Link className="button button-primary" href="/candidate">Inspect winner <Icon name="arrow"/></Link></div>
-    </div>
-
-    <div className="arena-status">
-      <div className="arena-status-title"><div><Badge tone={phase === "running" ? "live" : source === "precomputed" ? "success" : "neutral"}>{phase === "running" ? "Measured live run" : source === "precomputed" ? "Real public · reproducible" : "No run"}</Badge>{artifactLabel && <span>{artifactLabel}</span>}</div><strong>{phase === "running" ? `Generation ${latest?.generation ?? 0} of ${config.generations}` : phase === "complete" ? "Evolution complete" : "Arena waiting"}</strong></div>
-      <div className="progress-track"><div className="progress-fill" style={{ width: `${phase === "complete" ? 100 : progress}%` }}/></div><div className="progress-meta"><span>{latest ? `${latest.evaluated.toLocaleString()} candidates evaluated` : "No evaluations received"}</span><span>{phase === "running" ? `${Math.round(progress)}%` : phase === "complete" ? "Manifest frozen" : "—"}</span></div>
-    </div>
-
-    {error && <div className="section"><Notice tone="error"><div>{error} <button className="inline-button" onClick={clearError}>Dismiss</button></div></Notice></div>}
-
-    {!hasRun ? <Card className="arena-empty"><EmptyState icon="arena" title="The arena has no measured run" description="Return to Launch Laboratory to prepare a reproducible public artifact or start a live mini evolution." action={<Link className="button button-primary" href="/">Open Launch Laboratory</Link>}/></Card> : <>
-      <div className="grid-4 arena-metrics">
-        <Metric label="Current generation" value={latest ? String(latest.generation) : "Not reported"} detail={`Configured maximum ${config.generations}`}/>
-        <Metric accent label={latest?.primaryLabel ?? selectedCandidate?.validation.primaryLabel ?? "Primary metric"} value={formatMetric(latest?.primaryMetric ?? selectedCandidate?.validation.primary)} detail="Validation split only during selection"/>
-        <Metric label="Robustness" value={formatMetric(latest?.robustness ?? selectedCandidate?.validation.robustness)} detail="Separate measured objective"/>
-        <Metric label="Pareto candidates" value={latest ? String(latest.paretoSize) : candidates.length ? String(candidates.length) : "Not reported"} detail="Non-dominated measured designs"/>
-      </div>
-
-      <section className="section split-main">
-        <Card><div className="card-header"><div><h3>Validation convergence</h3><p>{latest?.primaryLabel ?? "Task-aware primary metric"} across genuine engine generations</p></div><Badge tone={phase === "running" ? "live" : "neutral"}>{phase === "running" ? "Streaming" : `${generations.length} snapshots`}</Badge></div><div className="card-body"><EvolutionChart generations={generations}/></div></Card>
-        <Card><div className="card-header"><div><h3>Progress events</h3><p>Stored, auditable engine events</p></div><Icon name="pulse"/></div><div className="card-body event-card">{generations.length === 0 ? <EmptyState title="No events received" description="The stream will list real generation events here."/> : <ul className="event-feed">{generations.slice(-8).reverse().map((generation)=><li key={generation.generation}><time>G{String(generation.generation).padStart(2,"0")}</time><i/><span>{generation.event}</span></li>)}</ul>}</div></Card>
-      </section>
-
-      <section className="section grid-2">
-        <Card><div className="card-header"><div><h3>Multi-objective Pareto front</h3><p>Predictive performance and robustness stay separate</p></div><Badge>Measured only</Badge></div><div className="card-body"><ParetoChart candidates={candidates}/></div></Card>
-        <Card><div className="card-header"><div><h3>Leading spectral eye</h3><p>Normalized Gaussian response functions</p></div>{selectedCandidate && <Badge tone="accent">{selectedCandidate.id}</Badge>}</div><div className="card-body"><SpectralResponseChart candidate={selectedCandidate} dataset={dataset} compact/></div></Card>
-      </section>
-
-      <section className="section">
-        <SectionHeading eyebrow="Population" title="Leading candidate eyes" description="Select a measured candidate to compare its objectives and response geometry."/>
-        {candidates.length ? <div className="candidate-strip">{candidates.slice(0,6).map((candidate)=><button className={`candidate-mini ${candidate.id===selectedCandidate?.id?"selected":""}`} key={candidate.id} onClick={()=>selectCandidate(candidate.id)}><span className="candidate-rank">#{candidate.rank}</span><div><strong>{candidate.id}</strong><small>{candidate.channels.length} channels · {candidate.validation.primaryLabel}</small></div><b>{candidate.validation.primary.toFixed(3)}</b><Icon name="chevron"/></button>)}</div> : <Card><EmptyState title="Candidates not returned yet" description="The run is active, but the API has not published a measured Pareto candidate."/></Card>}
-      </section>
-
-      <section className="section grid-2">
-        <Card className="card-pad"><SectionHeading eyebrow="Diversity" title="Population pressure"/><div className="diversity-row"><span>Genome diversity</span><strong>{formatMetric(latest?.diversity)}</strong></div><div className="progress-track"><div className="progress-fill diversity-fill" style={{width: `${latest?.diversity !== undefined ? Math.max(0,Math.min(100,latest.diversity*100)) : 0}%`}}/></div><p className="microcopy">This value is shown only when reported by the engine; it is not inferred from candidate count.</p></Card>
-        <Card className="card-pad"><SectionHeading eyebrow="Lineage" title="Latest measured winner"/>{selectedCandidate ? <><div className="lineage-flow"><span>{selectedCandidate.parents[0] ?? "Parent not reported"}</span><span>{selectedCandidate.parents[1] ?? "Parent not reported"}</span><i><Icon name="arrow"/></i><strong>{selectedCandidate.id}</strong></div><div className="notice"><Icon name="spark"/><span>{selectedCandidate.mutation}</span></div></> : <EmptyState title="Lineage unavailable" description="No measured candidate has been selected."/>}</Card>
-      </section>
+    <header className="page-header"><div className="page-header-main"><div className="eyebrow">Persistent Design Lab run evidence</div><h1>Design runs</h1><p>Inspect saved configurations, validation traces, response specifications, status, and provenance. Completed results reload from the project database; held-out test evidence is not used for design selection.</p></div><div className="page-actions">{activeJob && <Button disabled={busy} onClick={() => void cancel()} variant="danger">Request cancellation</Button>}<Link className="button button-secondary" href="/design">Configure a new design</Link><Link className="button button-primary" href="/candidate">Inspect selected candidate</Link></div></header>
+    {error && <Notice tone="error">{error}</Notice>}
+    {!aggregate ? <Card><EmptyState icon="database" title="Choose a project" description="Design runs are project-scoped and cannot be recovered from browser memory alone." action={<Link className="button button-primary" href="/projects">Open projects</Link>}/></Card> : !shown ? <Card><EmptyState icon="arena" title="No persistent design runs" description="Start in Design Lab. Public reference evidence is available separately and is never presented as your live run." action={<Link className="button button-primary" href="/design">Open Design Lab</Link>}/></Card> : <>
+      <Card><div className="card-header"><div><h3>Run version</h3><p>Select any immutable design version.</p></div><Badge tone={shown.id === selected?.id ? "success" : "neutral"}>{shown.id === selected?.id ? "Selected candidate" : "Historical version"}</Badge></div><div className="card-body"><label className="sr-only" htmlFor="design-version">Design version</label><select className="select" id="design-version" onChange={(event) => setSelectedId(event.target.value)} value={shown.id}>{designs.map((design) => <option key={design.id} value={design.id}>{design.created_at} · {design.method.replaceAll("_", " ")} · {design.id.slice(0, 8)}</option>)}</select><div className="manifest-grid section-tight"><div><span>Design ID</span><code>{shown.id}</code></div><div><span>Dataset version</span><code>{shown.dataset_version_id}</code></div><div><span>Split version</span><code>{shown.split_version_id}</code></div><div><span>Relationship</span><strong>{shown.relationship_status.replaceAll("_", " ")}</strong></div><div><span>Method</span><strong>{shown.method.replaceAll("_", " ")}</strong></div><div><span>Status</span><strong>{shown.status}</strong></div></div></div></Card>
+      {activeJob && <Notice tone="info"><strong>{activeJob.stage.replaceAll("_", " ")}</strong> · {Math.round(activeJob.progress * 100)}%. Interrupted work is never shown as completed.</Notice>}
+      <section className="section grid-2"><Card><div className="card-header"><div><h3>Validation trace</h3><p>Method-specific saved search evidence.</p></div><Badge>Test sealed</Badge></div><div className="table-wrap">{trace.length ? <table className="data-table"><thead><tr><th>Step</th><th>Measured values</th></tr></thead><tbody>{trace.map((item, index) => <tr key={index}><td>{index + 1}</td><td><code>{JSON.stringify(item)}</code></td></tr>)}</tbody></table> : <EmptyState title="Trace not reported" description="This method returned a final measured design but no step-level trace."/>}</div></Card><Card><div className="card-header"><div><h3>Selected response specification</h3><p>Exact compact-measurement transform.</p></div><Badge tone="accent">{shown.result?.channels?.length ?? 0} channels</Badge></div><div className="card-body stack">{shown.result?.channels?.map((channel, index) => <div className="channel-result" key={`${channel.center}-${index}`}><i style={{background:`hsl(${195 + index * 36} 70% 62%)`}}/><span><strong>Channel {index + 1}</strong><small>Exposure {channel.exposure.toFixed(3)}</small></span><b>{channel.center.toFixed(2)}</b><em>Bandwidth {channel.fwhm.toFixed(2)}</em></div>)}<div className="key-value"><span>Transformed-input checksum</span><code>{shown.transformed_input_checksum}</code></div></div></Card></section>
+      <section className="section"><SectionHeading eyebrow="Provenance" title="Frozen run payload"/><Card><div className="result-json"><span>Measured result</span><code>{JSON.stringify(shown.result, null, 2)}</code><span>Response manifest</span><code>{JSON.stringify(shown.response_curve, null, 2)}</code></div></Card></section>
     </>}
   </LabShell>;
 }

@@ -14,7 +14,10 @@ type InferenceResult = {
   task_type: string;
   model_name: string;
   samples: number;
-  compatibility: { status: string; interpolated: boolean; maximum_shift: number; warning?: string };
+  sensor_design_id?: string;
+  input_mode?: string;
+  prediction_checksum?: string;
+  compatibility: { status: string; interpolated: boolean; maximum_shift: number; warning?: string; sensor_transform_applied?: boolean; selected_channels?: number };
   rows: Array<Record<string, string | number | boolean | null>>;
   ood: { method: string; threshold: number; flagged: number; statement: string };
   warnings: string[];
@@ -23,7 +26,7 @@ type InferenceResult = {
 };
 
 export default function InferenceLabPage() {
-  const { projectId, modelExperimentId, setModelExperimentId, refreshProjects } = useCompleteLab();
+  const { projectId, aggregate, modelExperimentId, setModelExperimentId, refreshProjects, refreshProjectAggregate } = useCompleteLab();
   const [experimentIdOverride, setExperimentId] = useState<string>();
   const experimentId = experimentIdOverride ?? modelExperimentId ?? "";
   const [files, setFiles] = useState<File[]>([]);
@@ -36,7 +39,12 @@ export default function InferenceLabPage() {
   const [approveInterpolation, setApproveInterpolation] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
-  const [result, setResult] = useState<InferenceResult>();
+  const [resultOverride, setResult] = useState<InferenceResult>();
+  const savedInference = aggregate?.latest_inference;
+  const persistedResult: InferenceResult | undefined = savedInference?.result
+    ? { ...(savedInference.result as unknown as InferenceResult), id: savedInference.id, prediction_checksum: savedInference.prediction_checksum }
+    : undefined;
+  const result = resultOverride?.id === savedInference?.id ? resultOverride : persistedResult;
   const firstFile = files[0]?.name ?? "input.npz";
   const previewColumns = useMemo(() => result?.rows.length ? Object.keys(result.rows[0]) : [], [result]);
 
@@ -66,6 +74,7 @@ export default function InferenceLabPage() {
       setResult(value);
       setModelExperimentId(experimentId);
       await refreshProjects();
+      await refreshProjectAggregate();
     } catch (caught) {
       setError(readableError(caught));
     } finally {
@@ -97,7 +106,7 @@ export default function InferenceLabPage() {
 
     <section className="section"><SectionHeading eyebrow="Prediction output" title="Measured model inference" description="Downloadable rows retain compatibility and uncertainty context."/>
       {!result ? <Card><EmptyState icon="vision" title="No inference result" description="Choose a saved model and compatible prediction input."/></Card> : <Card>
-        <div className="card-header"><div><h3>{result.model_name.replaceAll("_", " ")}</h3><p>{result.samples} samples · {result.task_type}</p></div><Badge tone={result.compatibility.interpolated ? "warning" : "success"}>{result.compatibility.status.replaceAll("_", " ")}</Badge></div>
+        <div className="card-header"><div><h3>{result.model_name.replaceAll("_", " ")}</h3><p>{result.samples} samples · {result.task_type}</p></div><div className="badge-row"><Badge tone={result.compatibility.interpolated ? "warning" : "success"}>{result.compatibility.status.replaceAll("_", " ")}</Badge><Badge tone="accent">{result.compatibility.sensor_transform_applied ? `${result.compatibility.selected_channels} selected channels applied` : "Full-spectrum input"}</Badge></div></div>
         <div className="card-body"><div className="grid-3"><div className="metric metric-accent"><span>Predictions</span><strong>{result.samples}</strong></div><div className="metric"><span>OOD indicators</span><strong>{result.ood.flagged}</strong><small>Threshold {result.ood.threshold}</small></div><div className="metric"><span>Maximum grid shift</span><strong>{result.compatibility.maximum_shift.toFixed(4)}</strong></div></div>{result.compatibility.warning && <Notice tone="warning">{result.compatibility.warning}</Notice>}
         <div className="table-wrap section-tight"><table className="data-table"><thead><tr>{previewColumns.map((column) => <th key={column}>{column.replaceAll("_", " ")}</th>)}</tr></thead><tbody>{result.rows.slice(0, 20).map((row, index) => <tr key={index}>{previewColumns.map((column) => <td className={typeof row[column] === "number" ? "value" : ""} key={column}>{typeof row[column] === "number" ? Number(row[column]).toFixed(4) : String(row[column])}</td>)}</tr>)}</tbody></table></div>
         <div className="card-footer-inline"><a className="button button-primary" download href={`${API_URL}${result.download_url}`}>Download prediction CSV</a><span className="faint-copy">{result.ood.statement}</span></div></div>

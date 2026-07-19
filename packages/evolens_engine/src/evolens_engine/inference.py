@@ -12,9 +12,10 @@ import numpy as np
 import torch
 
 from .datasets import DatasetValidationError
+from .sensor import apply_sampled_responses
 
 
-def _load_bundle(path: str | Path) -> dict[str, Any]:
+def load_model_bundle(path: str | Path) -> dict[str, Any]:
     bundle = joblib.load(path)
     if not isinstance(bundle, dict) or bundle.get("format") not in {
         "evolens-classical-v1",
@@ -22,6 +23,52 @@ def _load_bundle(path: str | Path) -> dict[str, Any]:
     }:
         raise DatasetValidationError("only internally generated EvoLens model bundles are accepted")
     return bundle
+
+
+def transform_model_input(
+    bundle: dict[str, Any],
+    X: np.ndarray,
+    wavelengths: np.ndarray,
+    *,
+    approve_interpolation: bool,
+) -> tuple[np.ndarray, dict[str, Any]]:
+    """Apply the exact persisted input contract before model prediction."""
+
+    expected = np.asarray(bundle.get("source_wavelengths", bundle["wavelengths"]), dtype=float)
+    aligned, compatibility = align_wavelengths(
+        X,
+        wavelengths,
+        expected,
+        approve_interpolation=approve_interpolation,
+    )
+    input_mode = str(bundle.get("input_mode", "legacy_unlinked"))
+    if input_mode in {"legacy_unlinked", "full_spectrum"}:
+        if input_mode == "legacy_unlinked":
+            compatibility["relationship_warning"] = (
+                "This inherited model has no explicit sensor relationship and cannot be "
+                "presented as selected-eye evidence."
+            )
+        compatibility["input_mode"] = input_mode
+        return aligned, compatibility
+    if input_mode != "selected_virtual_sensor":
+        raise DatasetValidationError(f"unsupported model input mode: {input_mode}")
+    responses = bundle.get("sensor_response_matrix")
+    transform = bundle.get("channel_transform")
+    if responses is None or not isinstance(transform, dict):
+        raise DatasetValidationError(
+            "selected-eye model bundle is missing its immutable channel transform"
+        )
+    compact = apply_sampled_responses(aligned, expected, np.asarray(responses, dtype=float))
+    compatibility.update(
+        {
+            "input_mode": input_mode,
+            "sensor_transform_applied": True,
+            "sensor_genome_hash": transform.get("genome_hash"),
+            "source_bands": int(expected.size),
+            "selected_channels": int(compact.shape[-1]),
+        }
+    )
+    return compact, compatibility
 
 
 def align_wavelengths(
@@ -95,12 +142,11 @@ def predict_bundle(
     approve_interpolation: bool = False,
     spatial_shape: tuple[int, int] | None = None,
 ) -> dict[str, Any]:
-    bundle = _load_bundle(model_path)
-    expected = np.asarray(bundle["wavelengths"], dtype=float)
-    aligned, compatibility = align_wavelengths(
+    bundle = load_model_bundle(model_path)
+    aligned, compatibility = transform_model_input(
+        bundle,
         X,
         wavelengths,
-        expected,
         approve_interpolation=approve_interpolation,
     )
     task_type = str(bundle["task_type"])
@@ -192,6 +238,9 @@ def predict_bundle(
     result: dict[str, Any] = {
         "task_type": task_type,
         "model_name": bundle["model_name"],
+        "input_mode": bundle.get("input_mode", "legacy_unlinked"),
+        "sensor_channels": bundle.get("sensor_channels"),
+        "channel_transform": bundle.get("channel_transform"),
         "samples": len(rows),
         "compatibility": compatibility,
         "rows": rows,

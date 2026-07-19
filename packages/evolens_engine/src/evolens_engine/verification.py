@@ -6,7 +6,6 @@ import hashlib
 from pathlib import Path
 from typing import Any
 
-import joblib
 import numpy as np
 from sklearn.base import clone
 from sklearn.metrics import (
@@ -20,6 +19,7 @@ from sklearn.metrics import (
 )
 
 from .datasets import SpectralDataset, load_dataset
+from .inference import load_model_bundle, transform_model_input
 from .modeling import TaskType
 from .splits import DataSplit, make_split
 from .tasks import TaskSpec
@@ -261,50 +261,58 @@ def verify_model(
     *,
     seed: int = 42,
     repeated_seeds: int = 3,
+    split: DataSplit | None = None,
 ) -> dict[str, Any]:
     """Run post-selection challenges against a completed classical model."""
 
     dataset = load_dataset(dataset_path)
     task = _task(dataset, task_type)
-    split = make_split(dataset, seed=seed, strategy="auto", task=task)
-    bundle = joblib.load(model_path)
+    chosen_split = split or make_split(dataset, seed=seed, strategy="auto", task=task)
+    chosen_split.validate(dataset)
+    bundle = load_model_bundle(model_path)
     if not isinstance(bundle, dict) or bundle.get("format") != "evolens-classical-v1":
         raise ValueError("verification currently requires an internally generated classical bundle")
     model = bundle["model"]
+    features, input_compatibility = transform_model_input(
+        bundle,
+        dataset.X,
+        dataset.wavelengths,
+        approve_interpolation=False,
+    )
     truth = np.asarray(dataset.y).reshape(-1)
     validation_prediction, validation_probability, classes = _predict(
-        model, dataset.X[split.validation], task_type
+        model, features[chosen_split.validation], task_type
     )
     test_prediction, test_probability, test_classes = _predict(
-        model, dataset.X[split.test], task_type
+        model, features[chosen_split.test], task_type
     )
     validation_metrics = _metrics(
         task_type,
-        truth[split.validation],
+        truth[chosen_split.validation],
         validation_prediction,
         validation_probability,
         classes,
     )
     test_metrics = _metrics(
         task_type,
-        truth[split.test],
+        truth[chosen_split.test],
         test_prediction,
         test_probability,
         test_classes,
     )
-    leakage = _split_leakage(dataset, split)
+    leakage = _split_leakage(dataset, chosen_split)
     if leakage["status"] == "fail":
         raise ValueError("critical leakage violation detected")
     shuffled = clone(model)
-    shuffled_target = truth[split.train].copy()
+    shuffled_target = truth[chosen_split.train].copy()
     np.random.default_rng(seed + 991).shuffle(shuffled_target)
-    shuffled.fit(dataset.X[split.train], shuffled_target)
-    shuffled_prediction, _, _ = _predict(shuffled, dataset.X[split.validation], task_type)
+    shuffled.fit(features[chosen_split.train], shuffled_target)
+    shuffled_prediction, _, _ = _predict(shuffled, features[chosen_split.validation], task_type)
     shuffled_score = _primary(
-        task_type, _metrics(task_type, truth[split.validation], shuffled_prediction)
+        task_type, _metrics(task_type, truth[chosen_split.validation], shuffled_prediction)
     )
     chance = (
-        1.0 / max(np.unique(truth[split.validation]).size, 2)
+        1.0 / max(np.unique(truth[chosen_split.validation]).size, 2)
         if task_type == "classification"
         else 0.0
     )
@@ -317,18 +325,18 @@ def verify_model(
     for offset in range(repeated_seeds):
         repeated = make_split(dataset, seed=seed + offset + 1, strategy="auto", task=task)
         repeated_model = clone(model)
-        repeated_model.fit(dataset.X[repeated.train], truth[repeated.train])
-        prediction, _, _ = _predict(repeated_model, dataset.X[repeated.validation], task_type)
+        repeated_model.fit(features[repeated.train], truth[repeated.train])
+        prediction, _, _ = _predict(repeated_model, features[repeated.validation], task_type)
         seed_values.append(
             _primary(task_type, _metrics(task_type, truth[repeated.validation], prediction))
         )
     confidence = bootstrap_confidence_interval(
-        truth[split.test], test_prediction, task_type, seed=seed
+        truth[chosen_split.test], test_prediction, task_type, seed=seed
     )
     robustness = _robustness(
         model,
-        dataset.X[split.test],
-        truth[split.test],
+        features[chosen_split.test],
+        truth[chosen_split.test],
         task_type,
         seed=seed,
     )
@@ -349,11 +357,14 @@ def verify_model(
             ),
         }
     else:
-        residual = truth[split.validation].astype(float) - validation_prediction.astype(float)
+        residual = truth[chosen_split.validation].astype(float) - validation_prediction.astype(
+            float
+        )
         quantile = float(np.quantile(np.abs(residual), 0.9))
         coverage = float(
             np.mean(
-                np.abs(truth[split.test].astype(float) - test_prediction.astype(float)) <= quantile
+                np.abs(truth[chosen_split.test].astype(float) - test_prediction.astype(float))
+                <= quantile
             )
         )
         calibration = {
@@ -368,7 +379,7 @@ def verify_model(
         "status": "completed",
         "report_card": report,
         "leakage_checks": leakage,
-        "duplicate_check": _duplicates(dataset, split),
+        "duplicate_check": _duplicates(dataset, chosen_split),
         "shuffled_label_test": {
             "status": shuffle_status,
             "score": shuffled_score,
@@ -390,7 +401,11 @@ def verify_model(
         "robustness": robustness,
         "calibration": calibration,
         "ood_statement": "OOD indicators belong to inference and are not guarantees.",
-        "split": split.to_dict(),
+        "split": chosen_split.to_dict(),
+        "input_mode": bundle.get("input_mode", "legacy_unlinked"),
+        "sensor_channels": bundle.get("sensor_channels"),
+        "channel_transform": bundle.get("channel_transform"),
+        "input_compatibility": input_compatibility,
         "test_opened_post_selection": True,
         "physical_validation": False,
     }

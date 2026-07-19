@@ -2,7 +2,7 @@
   "id": "ossl-icraf-isric-visnir",
   "version": "1.2",
   "display_name": "Open Soil Spectral Library — ICRAF–ISRIC VisNIR",
-  "description": "A grouped soil-property regression task using the CC BY ICRAF–ISRIC component distributed through OSSL v1.2. The showcase uses only VisNIR spectra and keeps layers from the same source site together.",
+  "description": "A grouped soil-property regression task using the CC BY ICRAF–ISRIC component distributed through OSSL v1.2. The public reference experiment uses only VisNIR spectra and keeps layers from the same source site together.",
   "domain": "laboratory soil reflectance spectroscopy",
   "task_type": "regression",
   "target_names": ["soil organic carbon (weight percent)"],
@@ -35,6 +35,6 @@
   "recommended_split_strategy": "grouped_train_validation_test",
   "preprocessing_version": "evolens-ossl-icraf-isric-visnir-v1",
   "enabled": true,
-  "judge_showcase": true,
+  "public_reference": true,
   "hardware_readiness_grade": "A"
 }

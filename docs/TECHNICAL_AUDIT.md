@@ -133,3 +133,97 @@ ignored `.evolens/venv-backup-20260718`; a fresh environment was installed under
 after the initially resolved 2.13 wheel was not usable in this host environment. No source,
 data, database, or user change was discarded. API startup was also changed to reuse
 persisted immutable showcase checksums instead of re-streaming them on every launch.
+
+## 2026-07-18 product-coherence checkpoint — commit `e6668ef`
+
+This checkpoint was performed before the project-centered evidence-chain remediation. The
+worktree was clean, commits `3cdf655` and `e6668ef` were present, and the documented local
+API and web services were healthy. No safety commit was necessary.
+
+### Confirmed scientific disconnection
+
+- Design Lab persisted a completed four-channel HYPSO experiment
+  (`f556ddf5-1ee3-423d-b157-ef5671de3069`) with explicit channel centers/FWHM values,
+  validation-only selection, and a group-aware split.
+- The Model Lab request schemas accepted only project, dataset, task, model/budget, seed,
+  and preprocessing fields. They had no selected-design identifier or input-mode field.
+- Persisted model records contained no immutable dataset/split/preprocessing/design
+  relationship. Existing model bundles reported `sensor_channels: null`.
+- Verification re-created a split from the model seed and evaluated the saved model against
+  the original full-spectrum matrix. Inference likewise aligned new input directly to the
+  model bundle's original wavelength grid.
+- The project record stored mutable pointer IDs in `settings_json`; the frontend provider
+  restored the IDs from local storage but did not load completed result bodies. Arena,
+  Candidate, Vision, and Export remained dependent on a separate in-memory run provider.
+- Consequently, the visible Design → Model → Verification → Inference → Export sequence did
+  not prove that the discovered virtual sensor was used downstream.
+
+Legacy relationships are scientifically uncertain. Migration must mark them
+`legacy_unlinked`; it must not infer a sensor relationship from project/dataset proximity.
+
+### Dataset and local-storage findings
+
+- `GET /datasets` and `GET /showcases/comparison` returned HTTP 500, while the OSSL-specific
+  dataset route remained usable.
+- `data/showcases/hypso1-sea-land-cloud-v1.npz` was a macOS compressed, dataless placeholder
+  (logical size present, zero physical blocks), so NumPy correctly rejected it as an invalid
+  ZIP container. The OSSL NPZ remained a valid local ZIP artifact.
+- The API eagerly loaded every installed dataset summary, allowing one unavailable artifact
+  to fail the entire registry response. The web client suppressed the resulting failure.
+- The configured local database `.evolens/evolens.db` was a valid SQLite database. A separate
+  ignored root `evolens.db` was also a dataless placeholder.
+
+### Baseline verification results
+
+| Check | Baseline result |
+|---|---|
+| `make test` | 36 passed; 2 failed and 6 errored because tests imported the API against the ignored dataless root `evolens.db` instead of an isolated test database. |
+| Ruff lint | Passed. |
+| Ruff formatting | Passed (44 files formatted). |
+| mypy | Internal `DatabaseError` because the ignored `.mypy_cache` SQLite metastore was dataless. |
+| Frontend lint/build gate | Baseline lint did not complete because multiple ignored `node_modules` files were dataless; the hung check was interrupted after diagnosis. |
+
+These are inherited local-environment/test-isolation defects, not accepted final outcomes.
+The remediation must isolate test state, rebuild reproducible caches/dependencies, and run
+the full suite after the scientific linkage implementation.
+
+### Verified tracked HYPSO evidence
+
+The tracked reference-result JSON confirms 112 source bands, four selected channels,
+validation balanced accuracy `0.9344`, and held-out balanced accuracy `0.7639`. Measured
+held-out baselines were full spectrum `0.8056`, evenly spaced `0.8478`, RGB-like `0.8294`,
+and random channels approximately `0.8100`. The compact result therefore has a substantial
+generalization gap and underperforms every measured held-out baseline. It must be presented
+as fragile/further-design-work evidence, never strengthened using a separate full-spectrum
+model record.
+
+## 2026-07-18 project-coherence implementation state
+
+The disconnected workflow has been replaced. Selected-eye training now requires a completed
+linked design, reconstructs its exact response transform, uses its recorded group-aware
+split, and fails when compact-measurement checksums differ. The full-spectrum reference is a
+separate model record on the identical split. Verification, inference, Visual Evidence, and
+export resolve exact design/model/dataset/preprocessing/split identifiers and reject
+legacy-unlinked or stale combinations.
+
+The durable project aggregate now rehydrates selected artifacts, all version histories,
+warnings, activity, jobs, stage, and next action. Arena, Candidate, and Visual Evidence use
+project evidence rather than an unrelated in-memory result. General project PATCH cannot
+forge scientific selection pointers. Dataset/task changes invalidate downstream selections
+without deleting old versions.
+
+HYPSO was restored from the tracked real derivative; `/datasets` and the canonical
+`/references/comparison` isolate per-dataset availability failures. Result status remains
+Fragile for the measured four-channel candidate. Simple mode translates deployment and
+scientific choices into a reviewable exact plan. Channel-count recommendation uses matched
+validation evidence, noninferiority, robustness, redundancy, and the hardware maximum—not
+the held-out test.
+
+The current implementation also includes linked image/regression evidence, durable jobs and
+restart recovery, contextual bounded GPT-5.6 explanations/proposals, Dataset Scout metadata
+discovery with hard scientific/legal gates, project actions, real local-data/security
+settings, request IDs, route-level recovery UI, and mobile More navigation. Compatibility
+aliases remain hidden for old routes/manifests/artifacts; uncertain historical relationships
+remain explicitly `legacy_unlinked`.
+
+Executable final gate results and commit identifiers are recorded in `BUILD_WEEK_LOG.md`.

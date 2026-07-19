@@ -12,7 +12,7 @@ import {
   normalizeGeneration,
   normalizeScientist,
   normalizeSpatial,
-  type DemoPayload,
+  type ReferencePayload,
 } from "@/lib/api";
 import { DATASET_GALLERY, DEFAULT_CONFIG, EMPTY_SCIENTIST } from "@/lib/gallery-data";
 import type {
@@ -66,7 +66,7 @@ type LabContextValue = {
       splitStrategy: "auto" | "group_stratified" | "random";
     },
   ) => Promise<boolean>;
-  openWinningDemo: () => Promise<boolean>;
+  openReferenceExperiment: () => Promise<boolean>;
   launchLiveRun: () => Promise<boolean>;
   cancelRun: () => Promise<void>;
   selectCandidate: (id: string) => void;
@@ -141,7 +141,7 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
     };
   }, [stopStreaming]);
 
-  const applyDemo = useCallback((payload: DemoPayload) => {
+  const applyReference = useCallback((payload: ReferencePayload) => {
     setDataset(payload.dataset);
     if (payload.config) setConfig(payload.config);
     setRunId(payload.runId);
@@ -158,13 +158,13 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
     setSource(hasMeasuredResult ? "precomputed" : "none");
   }, []);
 
-  const openWinningDemo = useCallback(async () => {
+  const openReferenceExperiment = useCallback(async () => {
     setError(undefined);
     setPhase("loading");
     setInstallStatus((status) => ({ ...status, [selectedStory.id]: "installing" }));
     try {
-      const payload = await api.initializeDemo(selectedStory.id);
-      applyDemo(payload);
+      const payload = await api.initializeReference(selectedStory.id);
+      applyReference(payload);
       setInstallStatus((status) => ({ ...status, [selectedStory.id]: "ready" }));
       setApiStatus("online");
       return true;
@@ -179,7 +179,7 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
       );
       return false;
     }
-  }, [applyDemo, selectedStory.id]);
+  }, [applyReference, selectedStory.id]);
 
   const refreshRun = useCallback(async (activeRunId: string) => {
     const raw = await api.getRun(activeRunId);
@@ -436,7 +436,7 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
     },
     updateConfig: (patch) => setConfig((current) => ({ ...current, ...patch })),
     uploadDataset,
-    openWinningDemo,
+    openReferenceExperiment,
     launchLiveRun,
     cancelRun,
     selectCandidate: setSelectedCandidateId,
@@ -450,7 +450,7 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
     apiStatus, selectedStory, installStatus, dataset, config, phase, source, runId, artifactLabel,
     generations, candidates, baselines, spatial, deployment, selectedCandidate, scientist, proposalId,
     privateSummaryApproved, error,
-    openWinningDemo, launchLiveRun, cancelRun, requestScientist, approveScientist, executeScientist,
+    openReferenceExperiment, launchLiveRun, cancelRun, requestScientist, approveScientist, executeScientist,
     exportPackage, uploadDataset,
   ]);
 

@@ -10,6 +10,8 @@ async function responseError(response: Response): Promise<Error> {
   } catch {
     // Preserve the HTTP status when the API did not return JSON.
   }
+  const requestId = response.headers.get("X-Request-ID");
+  if (requestId) message = `${message} · Request ${requestId}`;
   return new Error(message);
 }
 

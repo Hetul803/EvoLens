@@ -34,6 +34,6 @@
   "recommended_split_strategy": "spatial_block",
   "preprocessing_version": "evolens-indian-pines-v1",
   "enabled": true,
-  "judge_showcase": false,
+  "public_reference": false,
   "hardware_readiness_grade": "D"
 }

@@ -74,7 +74,7 @@ export type DatasetStory = {
   wavelength: string;
   license: string;
   version: string;
-  judgePath: string;
+  evidencePath: string;
   hardwareGrade: string;
   accent: "orbital" | "soil";
 };

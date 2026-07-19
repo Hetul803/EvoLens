@@ -50,6 +50,20 @@ search, and differentiable Gaussian channels answer related but distinct questio
 Run them as separate experiments. Do not choose between their candidates using held-out
 test outcomes.
 
+When channel count is not fixed by hardware, compare K with matched group-aware validation.
+Choose the smallest statistically noninferior robust design within the user's maximum—not
+the highest point estimate and never the final held-out test. Record every K result and any
+override.
+
+## 5a. Train on the selected eye, not the source matrix
+
+A selected-eye model must apply the exact saved normalized response functions to the source
+wavelength grid before preprocessing and fitting. Its model record stores the design ID,
+response specification, compact-input checksum, dataset/preprocessing/split identities,
+input mode, code version, and seeds. A separately trained full-spectrum reference uses all
+eligible source bands on the same split and has no sensor-design ID. EvoLens rejects a
+mismatched or legacy-unlinked chain.
+
 ## 6. Challenge the fixed result
 
 Verification checks split leakage, duplicates, shuffled labels, repeated seeds, bootstrap
@@ -75,3 +89,7 @@ non-executable until separate human review and sandbox work.
 Name dataset/version, target, groups, split seed, sample counts, wavelength status,
 preprocessing, model/design configuration, validation/test distinction, uncertainty,
 rights, and known failure modes. Always state that physical validation is outstanding.
+
+Export only after the API verifies the selected design, selected-eye model, full-spectrum
+reference, verification report, and optional inference result belong to the same immutable
+chain. Raw spectra are not included in the evidence archive.

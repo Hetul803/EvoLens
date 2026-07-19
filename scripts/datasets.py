@@ -89,7 +89,7 @@ def prepare(dataset_id: str) -> None:
     print(json.dumps(result["output"], indent=2))
 
 
-def showcase(dataset_id: str) -> None:
+def reference(dataset_id: str) -> None:
     from build_showcase import build
 
     print(json.dumps(build(dataset_id), indent=2, allow_nan=False))
@@ -97,7 +97,7 @@ def showcase(dataset_id: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("list", "fetch", "prepare", "showcase"))
+    parser.add_argument("action", choices=("list", "fetch", "prepare", "reference", "showcase"))
     parser.add_argument("--dataset")
     args = parser.parse_args()
     registry = manifests()
@@ -105,15 +105,15 @@ def main() -> None:
         for item in registry.values():
             print(
                 f"{item['id']:<30} {item['task_type']:<14} "
-                f"license={item['license_name']:<30} showcase={item['judge_showcase']}"
+                f"license={item['license_name']:<30} public_reference={item['public_reference']}"
             )
         return
     if not args.dataset or args.dataset not in registry:
         raise SystemExit(f"--dataset must be one of: {', '.join(registry)}")
     if args.action == "fetch":
         fetch(args.dataset)
-    elif args.action == "showcase":
-        showcase(args.dataset)
+    elif args.action in {"reference", "showcase"}:
+        reference(args.dataset)
     else:
         prepare(args.dataset)
 

@@ -6,7 +6,7 @@ import io
 import json
 import random
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Literal, cast
 
@@ -42,6 +42,7 @@ from sklearn.preprocessing import FunctionTransformer, LabelEncoder, StandardSca
 from sklearn.svm import SVC, SVR, LinearSVC
 
 from .datasets import SpectralDataset, load_dataset
+from .sensor import channel_transform_manifest, numeric_checksum, transform_with_channels
 from .splits import DataSplit, make_split
 from .tasks import TaskSpec
 
@@ -663,11 +664,57 @@ def train_model(
     output_path: str | Path | None = None,
     split: DataSplit | None = None,
     differentiable_channels: int | None = None,
+    sensor_channels: list[dict[str, Any]] | None = None,
+    input_mode: Literal["full_spectrum", "selected_virtual_sensor"] = "full_spectrum",
     open_test: bool = True,
 ) -> dict[str, Any]:
     """Train one fixed model; selection is not performed on the held-out test split."""
 
-    dataset = load_dataset(dataset_path)
+    source_dataset = load_dataset(dataset_path)
+    if input_mode == "selected_virtual_sensor" and not sensor_channels:
+        raise ValueError("selected virtual-sensor training requires an explicit channel design")
+    if input_mode == "full_spectrum" and sensor_channels:
+        raise ValueError("full-spectrum training cannot include a selected channel design")
+    fixed_sensor_manifest: dict[str, Any] | None = None
+    fixed_responses: np.ndarray | None = None
+    transformed_checksum: str | None = None
+    dataset = source_dataset
+    if sensor_channels:
+        transformed, genome, fixed_responses = transform_with_channels(
+            source_dataset.X,
+            source_dataset.wavelengths,
+            sensor_channels,
+            seed=seed,
+        )
+        transformed_cube = (
+            transform_with_channels(
+                source_dataset.cube,
+                source_dataset.wavelengths,
+                sensor_channels,
+                seed=seed,
+            )[0]
+            if source_dataset.cube is not None
+            else None
+        )
+        feature_wavelengths = np.asarray(
+            [channel.center for channel in genome.channels], dtype=np.float64
+        )
+        dataset = replace(
+            source_dataset,
+            X=transformed,
+            wavelengths=feature_wavelengths,
+            cube=transformed_cube,
+            metadata={
+                **source_dataset.metadata,
+                "input_mode": input_mode,
+                "source_bands": source_dataset.n_bands,
+                "sensor_genome_hash": genome.stable_hash,
+            },
+        )
+        transformed_checksum = numeric_checksum(transformed)
+        fixed_sensor_manifest = channel_transform_manifest(
+            source_dataset.wavelengths, genome, fixed_responses
+        )
     task = _task(dataset, task_type)
     chosen_split = split or make_split(dataset, seed=seed, strategy="auto", task=task)
     chosen_split.validate(dataset)
@@ -696,7 +743,8 @@ def train_model(
             },
             "normalization_mean": trained["normalization_mean"],
             "normalization_scale": trained["normalization_scale"],
-            "wavelengths": dataset.wavelengths,
+            "wavelengths": source_dataset.wavelengths,
+            "feature_wavelengths": dataset.wavelengths,
             "label_classes": trained["label_classes"],
             "sensor_channels": trained.get("sensor_channels"),
         }
@@ -746,7 +794,8 @@ def train_model(
             "model_name": model_name,
             "task_type": task_type,
             "model": model,
-            "wavelengths": dataset.wavelengths,
+            "wavelengths": source_dataset.wavelengths,
+            "feature_wavelengths": dataset.wavelengths,
             "preprocessing": preprocessing or [],
             "training_feature_mean": dataset.X[chosen_split.train].mean(axis=0),
             "training_feature_scale": np.maximum(dataset.X[chosen_split.train].std(axis=0), 1e-12),
@@ -758,6 +807,19 @@ def train_model(
         device = "cpu"
         epochs_completed = 0
         early_stopped = False
+    bundle.update(
+        {
+            "input_mode": input_mode,
+            "source_wavelengths": source_dataset.wavelengths,
+            "source_band_count": source_dataset.n_bands,
+            "input_dimensionality": dataset.n_bands,
+            "channel_transform": fixed_sensor_manifest,
+            "sensor_response_matrix": fixed_responses,
+            "transformed_input_checksum": transformed_checksum,
+        }
+    )
+    if fixed_sensor_manifest is not None:
+        bundle["sensor_channels"] = fixed_sensor_manifest["genome"]["channels"]
     elapsed = time.perf_counter() - started
     peak_memory = max(0, process.memory_info().rss - memory_before)
     destination = Path(output_path) if output_path is not None else None
@@ -786,6 +848,11 @@ def train_model(
         "early_stopped": early_stopped,
         "artifact_path": str(destination) if destination else None,
         "sensor_channels": bundle.get("sensor_channels"),
+        "input_mode": input_mode,
+        "source_bands": source_dataset.n_bands,
+        "input_dimensionality": dataset.n_bands,
+        "channel_transform": fixed_sensor_manifest,
+        "transformed_input_checksum": transformed_checksum,
         "seed": seed,
     }
 
@@ -799,12 +866,16 @@ def automatic_model_comparison(
     include_neural: bool = True,
     budget: ComputeBudget | None = None,
     output_path: str | Path | None = None,
+    split: DataSplit | None = None,
+    sensor_channels: list[dict[str, Any]] | None = None,
+    input_mode: Literal["full_spectrum", "selected_virtual_sensor"] = "full_spectrum",
 ) -> dict[str, Any]:
-    """Compare on validation only, freeze a winner, then open test exactly once."""
+    """Compare on validation only, freeze the selected model, then open test once."""
 
     dataset = load_dataset(dataset_path)
     task = _task(dataset, task_type)
-    split = make_split(dataset, seed=seed, strategy="auto", task=task)
+    chosen_split = split or make_split(dataset, seed=seed, strategy="auto", task=task)
+    chosen_split.validate(dataset)
     if task_type == "classification":
         names = [
             "majority",
@@ -847,7 +918,9 @@ def automatic_model_comparison(
             if MODEL_REGISTRY[name]["family"] in {"linear", "kernel"}
             else [],
             budget=budget,
-            split=split,
+            split=chosen_split,
+            sensor_channels=sensor_channels,
+            input_mode=input_mode,
             open_test=False,
         )
         # Candidate trials never evaluate the held-out test.  A fixed model is retrained
@@ -878,7 +951,9 @@ def automatic_model_comparison(
         else [],
         budget=budget,
         output_path=output_path,
-        split=split,
+        split=chosen_split,
+        sensor_channels=sensor_channels,
+        input_mode=input_mode,
     )
     return {
         "selected_model": best_name,
@@ -888,6 +963,11 @@ def automatic_model_comparison(
         "final": final,
         "test_opened_after_selection": True,
         "test_selection_prohibited": True,
+        "input_mode": input_mode,
+        "sensor_channels": final.get("sensor_channels"),
+        "transformed_input_checksum": final.get("transformed_input_checksum"),
+        "source_bands": final.get("source_bands"),
+        "input_dimensionality": final.get("input_dimensionality"),
     }
 
 
@@ -931,10 +1011,16 @@ def bundle_manifest(path: str | Path) -> dict[str, Any]:
         "format": bundle["format"],
         "model_name": bundle["model_name"],
         "task_type": bundle["task_type"],
-        "bands": int(np.asarray(bundle["wavelengths"]).size),
+        "bands": int(bundle.get("input_dimensionality", np.asarray(bundle["wavelengths"]).size)),
+        "source_bands": int(
+            bundle.get("source_band_count", np.asarray(bundle["wavelengths"]).size)
+        ),
         "wavelength_min": float(np.asarray(bundle["wavelengths"])[0]),
         "wavelength_max": float(np.asarray(bundle["wavelengths"])[-1]),
         "sensor_channels": bundle.get("sensor_channels"),
+        "input_mode": bundle.get("input_mode", "legacy_unlinked"),
+        "channel_transform": bundle.get("channel_transform"),
+        "transformed_input_checksum": bundle.get("transformed_input_checksum"),
     }
 
 

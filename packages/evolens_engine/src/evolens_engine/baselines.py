@@ -133,7 +133,7 @@ def evaluate_baselines(
     random_repeats: int = 5,
     user_genomes: Sequence[Genome] = (),
 ) -> list[BaselineResult]:
-    """Compare prespecified designs; random winner selection uses validation only."""
+    """Compare prespecified designs; random candidate selection uses validation only."""
 
     if random_repeats < 1:
         raise ValueError("random_repeats must be positive")
@@ -210,17 +210,19 @@ def evaluate_baselines(
         )
         random_candidates.append((validation.primary_score, genome))
     random_scores = tuple(item[0] for item in random_candidates)
-    _, random_winner = max(random_candidates, key=lambda item: (item[0], item[1].stable_hash))
+    _, selected_random_candidate = max(
+        random_candidates, key=lambda item: (item[0], item[1].stable_hash)
+    )
     results.append(
         _measure_feature_baseline(
             "Random channels",
             "random_repeated",
-            integrate_spectra(dataset.X, dataset.wavelengths, random_winner),
+            integrate_spectra(dataset.X, dataset.wavelengths, selected_random_candidate),
             dataset,
             split,
             task,
             evaluation,
-            genome=random_winner,
+            genome=selected_random_candidate,
             repeated_scores=random_scores,
             note="The repeated random sensor selected on validation only, then opened on test.",
         )

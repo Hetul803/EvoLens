@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, model_validator
 
 
 class ExpectedDatasetFile(BaseModel):
@@ -63,7 +63,9 @@ class DatasetManifest(BaseModel):
     recommended_split_strategy: str
     preprocessing_version: str
     enabled: bool
-    judge_showcase: bool
+    public_reference: bool = Field(
+        validation_alias=AliasChoices("public_reference", "judge_showcase")
+    )
     hardware_readiness_grade: Literal["A", "B", "C", "D"]
 
     @model_validator(mode="after")

@@ -12,7 +12,7 @@ make start
 ```
 
 The launcher creates ignored runtime/log directories, installs missing dependencies,
-checks that the tracked public showcase derivatives exist, builds the frontend, starts the
+checks that the tracked public reference derivatives exist, builds the frontend, starts the
 API and web service in the background, waits for health, and writes PID files.
 
 Open <http://127.0.0.1:3000>. API docs are at <http://127.0.0.1:8000/docs>.
@@ -74,3 +74,9 @@ named public artifacts or a user-approved local dataset.
 `make clean` removes reproducible caches but not local data/run state. Uploads, model
 bundles, database, predictions, logs, and exports are ignored. Back up `.evolens` only if
 you are authorized to retain its potentially private inputs. Do not publish it.
+
+The API defaults to `127.0.0.1`. A non-loopback `API_HOST` is refused unless
+`EVOLENS_AUTH_BOUNDARY` explicitly names an authenticated reverse proxy or private-network
+gateway. Do not treat that declaration alone as a public multi-user authentication system.
+Settings reports the active bind, locations, storage, connectivity, retention, and privacy
+boundary from the running API.

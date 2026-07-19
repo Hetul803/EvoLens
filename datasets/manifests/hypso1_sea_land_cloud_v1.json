@@ -12,7 +12,7 @@
   "citation": "Alvarez Justo, Jon (2026). HYPSO-1 Sea-Land-Cloud Labeled Dataset. DataverseNO, V1. https://doi.org/10.18710/ZR0MVS",
   "license_name": "CC BY-NC-SA 4.0",
   "license_reference": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-  "usage_restrictions": "Attribution required; noncommercial use only; adaptations must use the same license. The showcase derivative records source file identifiers and must retain this license.",
+  "usage_restrictions": "Attribution required; noncommercial use only; adaptations must use the same license. The prepared public reference derivative records source file identifiers and must retain this license.",
   "commercial_use_status": "prohibited",
   "attribution_text": "HYPSO-1 data: Alvarez Justo et al., NTNU, DataverseNO V1, doi:10.18710/ZR0MVS, CC BY-NC-SA 4.0.",
   "download_method": "dataverse_datafile_api",
@@ -30,7 +30,7 @@
   ],
   "expected_checksums": "Per-file MD5 values are copied from DataverseNO V1 metadata and verified after download.",
   "compressed_size": "approximately 455 MB for the five-scene EvoLens source selection; approximately 17 GB for the full reformatted archive",
-  "extracted_size": "source files are compressed netCDF4/HDF5; prepared judge derivative size is recorded by preprocessing",
+  "extracted_size": "source files are compressed netCDF4/HDF5; prepared public reference derivative size is recorded by preprocessing",
   "spectral_format": "HYPSO-1 L1A digital numbers converted to radiance with the version-pinned official hypso calibration package",
   "spatial_format": "956 x 684 pixel scenes with two-dimensional uint8 labels",
   "number_of_bands": 120,
@@ -42,6 +42,6 @@
   "recommended_split_strategy": "scene_held_out",
   "preprocessing_version": "evolens-hypso1-v1",
   "enabled": true,
-  "judge_showcase": true,
+  "public_reference": true,
   "hardware_readiness_grade": "B"
 }
