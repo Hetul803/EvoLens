@@ -57,6 +57,7 @@ def _candidate(candidate_id: str = "fixture") -> DatasetCandidate:
             "range_nm": [400, 800],
             "machine_readable_coordinates_verified": True,
         },
+        supported_task_types=["classification"],
         adapter_readiness="supported",
         states={"downloadable": True},
     )
@@ -74,6 +75,29 @@ def test_dataset_scout_keeps_rights_as_a_hard_scientific_constraint() -> None:
     assert any("Commercial use is required" in reason for reason in commercial.hard_rejections)
     assert commercial.states["discoverable"] is True
     assert commercial.states["redistributable"] is False
+
+
+def test_dataset_scout_rejects_task_and_domain_false_positives() -> None:
+    soil = _candidate("soil-regression").model_copy(
+        update={
+            "title": "Global soil spectral reflectance library",
+            "description": (
+                "VisNIR soil spectra with organic carbon reference measurements grouped "
+                "by sampling site."
+            ),
+            "target_metadata": "soil organic carbon",
+            "sensing_geometry": "laboratory soil spectra",
+            "grouping_metadata": "sampling site",
+            "supported_task_types": ["regression"],
+        }
+    )
+
+    result = score_candidate(soil, _search_spec(deployment="commercial monitoring product"))
+
+    assert result.usable is False
+    assert any("Requested task type is incompatible" in reason for reason in result.hard_rejections)
+    assert any("Target or label compatibility" in reason for reason in result.hard_rejections)
+    assert any("Sensing geometry compatibility" in reason for reason in result.hard_rejections)
 
 
 def test_dataset_scout_isolates_authoritative_source_failures(monkeypatch) -> None:

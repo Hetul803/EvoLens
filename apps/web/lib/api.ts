@@ -266,11 +266,20 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 15_000);
   try {
-    const response = await fetch(`${API_URL}${path}`, {
+    const execute = () => fetch(`${API_URL}${path}`, {
       ...init,
       signal: controller.signal,
       headers: { "Content-Type": "application/json", ...init?.headers },
     });
+    let response: Response;
+    try {
+      response = await execute();
+    } catch (caught) {
+      const method = (init?.method ?? "GET").toUpperCase();
+      if (method !== "GET" || controller.signal.aborted) throw caught;
+      await new Promise((resolve) => window.setTimeout(resolve, 150));
+      response = await execute();
+    }
     if (!response.ok) {
       const detail = await response.text();
       throw new Error(detail || `Request failed (${response.status})`);

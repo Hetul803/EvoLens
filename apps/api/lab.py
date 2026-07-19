@@ -4445,6 +4445,11 @@ def _curated_scout_candidates(spec: DatasetSearchSpec, session: Session) -> list
                 f"Targets: {', '.join(str(item) for item in target_names)}. "
                 f"{manifest.get('labels_description', '')}"
             ),
+            supported_task_types=(
+                [manifest["task_type"]]
+                if manifest.get("task_type") in {"classification", "regression"}
+                else []
+            ),
             sensing_geometry=(
                 f"{manifest.get('domain', '')}; {manifest.get('spatial_format', '')}; "
                 f"{manifest.get('spectral_format', '')}"

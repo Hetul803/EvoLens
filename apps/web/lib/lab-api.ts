@@ -16,11 +16,20 @@ async function responseError(response: Response): Promise<Error> {
 }
 
 export async function labJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_URL}${path}`, {
+  const request = () => fetch(`${API_URL}${path}`, {
     ...init,
     cache: "no-store",
     headers: { "Content-Type": "application/json", ...init?.headers },
   });
+  let response: Response;
+  try {
+    response = await request();
+  } catch (caught) {
+    const method = (init?.method ?? "GET").toUpperCase();
+    if (method !== "GET") throw caught;
+    await new Promise((resolve) => window.setTimeout(resolve, 150));
+    response = await request();
+  }
   if (!response.ok) throw await responseError(response);
   return (await response.json()) as T;
 }

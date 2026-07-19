@@ -53,6 +53,9 @@ class DatasetCandidate(BaseModel):
     description: str = ""
     subjects: list[str] = Field(default_factory=list)
     target_metadata: str | None = None
+    supported_task_types: list[
+        Literal["classification", "regression", "segmentation", "inference"]
+    ] = Field(default_factory=list)
     sensing_geometry: str | None = None
     grouping_metadata: str | None = None
     wavelength_metadata: dict[str, Any] = Field(default_factory=dict)
@@ -143,6 +146,13 @@ def score_candidate(candidate: DatasetCandidate, spec: DatasetSearchSpec) -> Dat
     ground_truth_overlap = len(ground_truth_tokens & _tokens(text)) / max(
         len(ground_truth_tokens), 1
     )
+    task_type_score = (
+        1.0
+        if spec.task_type in candidate.supported_task_types
+        else 0.0
+        if candidate.supported_task_types
+        else 0.25
+    )
     described_range = candidate.wavelength_metadata.get("range_nm")
     if not described_range:
         parsed = _range_from_text(text)
@@ -172,6 +182,7 @@ def score_candidate(candidate: DatasetCandidate, spec: DatasetSearchSpec) -> Dat
     }[candidate.adapter_readiness]
     candidate.compatibility = {
         "target_and_label": round(target_overlap, 4),
+        "task_type": task_type_score,
         "sensing_geometry": round(geometry_overlap, 4),
         "wavelength_coverage": wavelength_score,
         "ground_truth": round(ground_truth_overlap, 4),
@@ -180,12 +191,13 @@ def score_candidate(candidate: DatasetCandidate, spec: DatasetSearchSpec) -> Dat
         "adapter_readiness": adapter_score,
     }
     weights = {
-        "target_and_label": 0.25,
-        "sensing_geometry": 0.12,
-        "wavelength_coverage": 0.18,
-        "ground_truth": 0.16,
-        "group_structure": 0.12,
-        "license_and_rights": 0.12,
+        "target_and_label": 0.22,
+        "task_type": 0.08,
+        "sensing_geometry": 0.11,
+        "wavelength_coverage": 0.17,
+        "ground_truth": 0.15,
+        "group_structure": 0.11,
+        "license_and_rights": 0.11,
         "adapter_readiness": 0.05,
     }
     candidate.compatibility_score = round(
@@ -209,11 +221,15 @@ def score_candidate(candidate: DatasetCandidate, spec: DatasetSearchSpec) -> Dat
         rejections.append("Meaningful wavelength-range metadata is not present.")
     elif wavelength_score == 0:
         rejections.append("Reported wavelength coverage does not satisfy the search requirement.")
-    if target_overlap == 0:
+    if candidate.supported_task_types and task_type_score == 0:
+        rejections.append(
+            "Requested task type is incompatible with the dataset's recorded task type."
+        )
+    if target_overlap < 0.15:
         rejections.append("Target or label compatibility is not established by the metadata.")
-    if geometry_overlap == 0:
+    if geometry_overlap < 0.2:
         rejections.append("Sensing geometry compatibility is not established.")
-    if ground_truth_overlap == 0:
+    if ground_truth_overlap < 0.2:
         rejections.append("Independent ground-truth suitability is not established.")
     if grouping_overlap == 0:
         rejections.append("Defensible group, site, or scene structure is not established.")

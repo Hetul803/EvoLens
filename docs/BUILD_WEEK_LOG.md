@@ -303,3 +303,41 @@ explicitly identified as source metadata.
   failures before code diagnostics. Each disposable cache/dependency duplicate was moved to
   `/tmp`, then the corresponding clean gate passed. No user data or scientific artifact was
   deleted.
+
+### Connected local acceptance
+
+- Browser acceptance created and reloaded project
+  `25588dc8-c2d7-4aa4-b1a8-c23d9b8c1db7`, then exercised all 15 production routes at
+  desktop size and the primary Home, navigation, and Visual Evidence flows at 390 × 844.
+  Screenshots are stored in ignored local runtime state under
+  `.evolens/audit-screenshots-2026-07-18/`.
+- Validation-only matched K search recommended the smallest noninferior candidate at three
+  channels. The selected immutable design is `ee7bf579-1e9b-434d-8395-6ca459da499f` and
+  produced compact-input checksum
+  `adc83207ee47ed80928ca2dbd1bde9fcfa07c03b332476d7f815bf623f90d8b4`.
+- The selected-eye model `3ef3e2db-9126-4b68-8d42-5a3cf469431d` and separate full-spectrum
+  reference `efeba3d6-71d3-463a-8467-d429507848d6` use the identical persisted split.
+  Selected-eye validation/held-out balanced accuracy was 0.8900/0.8239 versus 0.8533
+  held-out for the full-spectrum reference.
+- Verification report `ef1662cc-6644-408d-835d-f55786f18166` correctly remained
+  **Fragile**: the validation-to-test gap was 0.0661 and the worst measured robustness
+  degradation was 0.0867 under illumination scaling. Leakage and duplicate checks passed;
+  physical readiness remained not evaluated.
+- Exact-grid inference `64e29086-480d-4ae1-a953-19fa884fb72a` applied the same three-channel
+  transform to 8,400 inputs, recorded three OOD flags and zero grid shift, and produced
+  prediction checksum
+  `e3977fc5662bd42789c79bddb49f23c5c6fcea5f819baccc7d3ee7b2db88c8f1`.
+  Export `06e936fe-93de-4dcd-9af3-0633d31e6328` preserved that immutable chain, excluded
+  private spectra, and explicitly stated that physical validation was not performed.
+- Dataset Scout was exercised for compact small-boat harmful-algal-bloom sensing with
+  commercial-use requirements. An initial metadata-only false positive exposed that the
+  curated soil regression task could rank as usable. Task type, minimum target, geometry,
+  and ground-truth compatibility are now hard gates; the rerun returned zero usable
+  candidates and an explicit data-collection plan instead of proposing channels.
+- A cloud-backed local cold-read race was reproduced during route transitions. Shared API
+  clients now retry a failed GET once after 150 ms, while mutations are never retried.
+  Browser console error/warning logs were empty after the final route and mobile pass.
+- Final gates passed: `make test` reported 62 passed with three disclosed upstream or
+  difficult-fixture warnings; `make check` passed Ruff, formatting, strict mypy, ESLint,
+  TypeScript, and the 15-route production build; Playwright reported three passed; npm
+  audit reported zero vulnerabilities; and `pip check` reported no broken requirements.
