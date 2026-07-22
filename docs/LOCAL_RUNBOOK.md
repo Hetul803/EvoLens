@@ -35,7 +35,7 @@ The repository contains an ignored `.env` with an empty key field. The only requ
 manual secret action is:
 
 ```dotenv
-OPENAI_API_KEY=your_real_key_here
+OPENAI_API_KEY=
 OPENAI_MODEL=gpt-5.6-sol
 ```
 

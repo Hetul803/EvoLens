@@ -240,7 +240,7 @@ explicitly identified as source metadata.
   passes both recorded-PID and HTTP health checks.
 - `git diff --check`, `pip check`, shell syntax checks, and `npm audit --audit-level=high`
   passed; npm reported zero vulnerabilities. The secret scan found only the intentional
-  `OPENAI_API_KEY=your_real_key_here` setup placeholder, never a real credential. The only
+  `OPENAI_API_KEY` setup placeholder with an empty value, never a real credential. The only
   unfinished-marker match was a historical audit sentence documenting the earlier scan.
 
 ### Continuation decisions

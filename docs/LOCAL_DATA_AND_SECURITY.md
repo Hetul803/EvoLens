@@ -16,7 +16,7 @@ require explicit approval before a private summary is eligible. Add the only man
 to the ignored repository `.env`:
 
 ```dotenv
-OPENAI_API_KEY=your_real_key_here
+OPENAI_API_KEY=
 OPENAI_MODEL=gpt-5.6-sol
 ```
 
