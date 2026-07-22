@@ -42,10 +42,11 @@ guaranteed across future minor releases. Back up `.evolens/` before upgrading.
 
 ## Release command
 
-After the GitHub repository is configured, the owner may create an annotated local tag:
+This repository already carries the annotated local `v0.1.0` tag. After the GitHub
+repository is configured, verify the tag target and push it:
 
 ```bash
-git tag -a v0.1.0 -m "EvoLens v0.1.0"
+git show --no-patch v0.1.0
 git push origin v0.1.0
 ```
 
