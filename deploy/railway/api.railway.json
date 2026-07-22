@@ -14,7 +14,7 @@
     ]
   },
   "deploy": {
-    "preDeployCommand": "python scripts/migrate.py",
+    "preDeployCommand": "/workspace/scripts/start-api-production.sh migrate",
     "startCommand": "/workspace/scripts/start-api-production.sh",
     "healthcheckPath": "/health",
     "healthcheckTimeout": 120,

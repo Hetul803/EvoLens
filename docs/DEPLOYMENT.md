@@ -43,9 +43,12 @@ flowchart LR
     A -->|"server-side only, bounded"| O["OpenAI Responses API"]
 ```
 
-The API image uses Python 3.12.13, exact `requirements.lock`, a non-root `evolens` user,
-`0.0.0.0:$PORT`, and `/health`. The web image uses Node.js 22.23.1, npm's integrity-pinned
-lockfile, a non-root `nextjs` user, standalone Next.js output, and `0.0.0.0:$PORT`.
+The API image uses Python 3.12.13, exact `requirements.lock`, a long-running non-root
+`evolens` user, `0.0.0.0:$PORT`, and `/health`. Its launcher begins as root only long
+enough to normalize ownership of Railway's mounted volume, then uses `setpriv` to run
+both migration and the API as `evolens`. The web image uses Node.js 22.23.1, npm's
+integrity-pinned lockfile, a non-root `nextjs` user, standalone Next.js output, and
+`0.0.0.0:$PORT`.
 
 Canonical reference inputs and measured results are copied into the image as root-owned
 files and are never written by the service account. `/data` is writable and durable for
@@ -75,8 +78,9 @@ these steps after pushing the repository:
 10. Generate the web public domain; call it `WEB_DOMAIN`.
 11. Return to the API variables. Set `PUBLIC_WEB_URL=https://WEB_DOMAIN` and
     `CORS_ORIGINS=https://WEB_DOMAIN`; set `TRUSTED_HOSTS=API_DOMAIN` without a scheme.
-12. Redeploy API, then web. Confirm the API deployment runs `python scripts/migrate.py`
-    before `/workspace/scripts/start-api-production.sh`.
+12. Redeploy API, then web. Confirm the API deployment runs
+    `/workspace/scripts/start-api-production.sh migrate` before
+    `/workspace/scripts/start-api-production.sh`.
 
 Railway's documented Dockerfile path, config-as-code, monorepo, volume, and public-domain
 behavior is linked from [Railway Dockerfiles](https://docs.railway.com/builds/dockerfiles),

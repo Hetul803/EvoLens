@@ -28,7 +28,10 @@ RUN python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
 
 ENV EVOLENS_DATA_DIR=/data
 
-USER evolens
+# Railway volume mounts replace the image-layer ownership at /data. The launcher starts
+# as root only long enough to normalize that mount, then drops to this image's evolens
+# account before migration or the API process begins.
+USER root
 
 EXPOSE 8000
 

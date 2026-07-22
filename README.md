@@ -8,9 +8,10 @@ EvoLens uses real spectra and ground truth to discover candidate spectral channe
 compare predictive models, challenge the result, apply the selected eye to compatible new
 data, and export reproducible evidence.
 
-[Hosted reference deployment](docs/DEPLOYMENT.md) · [Quick start](#quick-start) ·
+[Open hosted reference](https://evolens-web-production.up.railway.app) · [Quick start](#quick-start) ·
 [Scientific integrity](#scientific-integrity) · [Documentation](#documentation)
 
+[![CI](https://github.com/Hetul803/EvoLens/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Hetul803/EvoLens/actions/workflows/ci.yml)
 ![Python 3.12.13](https://img.shields.io/badge/Python-3.12.13-3776AB?logo=python&logoColor=white)
 ![Node 22.23.1](https://img.shields.io/badge/Node-22.23.1-339933?logo=nodedotjs&logoColor=white)
 ![License Apache-2.0](https://img.shields.io/badge/software-Apache--2.0-blue)

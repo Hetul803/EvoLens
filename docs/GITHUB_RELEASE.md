@@ -1,33 +1,24 @@
-# GitHub release checklist
+# GitHub release record
 
-EvoLens is prepared for a first public source release, but this local repository has no
-Git remote and no authenticated publishing destination. Do not guess the account, owner,
-repository slug, or Railway domain. Replace the three URL placeholders in
-`config/public_release.json` only after those resources exist.
+EvoLens is published at <https://github.com/Hetul803/EvoLens>. The hosted reference web
+application is <https://evolens-web-production.up.railway.app>, and its browser-facing API
+is <https://evolens-api-production.up.railway.app>. `config/public_release.json` is the
+central machine-readable record for these URLs.
 
-## 1. Create the repository
+## 1. Repository identity
 
-Create an empty GitHub repository named `EvoLens` in the intended personal or organization
-account. Do not initialize it with a README, license, or `.gitignore`; those files already
-exist here.
-
-Then configure and verify the remote:
+Configure and verify the existing public remote:
 
 ```bash
-git remote add origin https://github.com/OWNER/EvoLens.git
+git remote set-url origin https://github.com/Hetul803/EvoLens.git
 git remote -v
 git ls-remote origin
 ```
 
-Use the actual owner in place of `OWNER`. If a remote already exists, inspect it before
-changing anything.
+## 2. Verify public URLs
 
-## 2. Replace public URLs
-
-Update `config/public_release.json` with the actual GitHub repository URL. After Railway is
-deployed, replace its web and API placeholders as well. Update the README CI badge to the
-absolute repository badge URL only if the relative badge does not resolve after the first
-push.
+Confirm that the repository, web, and API values in `config/public_release.json` match the
+resources above. No manual source edit is required for the current deployment.
 
 Run the public gate again after changing URLs:
 
