@@ -1,0 +1,11 @@
+Open Soil Spectral Library v1.2 — selected ICRAF.ISRIC component
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Attribution: ICRAF–ISRIC Soil Spectral Library measurements accessed through OSSL v1.2;
+source DOI 10.34725/DVN/MFHA9C. Cite Safanelli et al. (2025), PLOS ONE 20(1):e0296545,
+doi:10.1371/journal.pone.0296545, and the OSSL archive doi:10.5281/zenodo.7599269.
+
+The committed derivative contains only the rights-filtered ICRAF.ISRIC component. This
+notice does not assign CC BY 4.0 to other OSSL source components.

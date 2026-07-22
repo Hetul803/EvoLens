@@ -1,0 +1,15 @@
+{
+  "schema": "evolens.public-release/v1",
+  "version": "0.1.0",
+  "release_tag": "v0.1.0",
+  "repository_url": "https://github.com/OWNER/REPOSITORY",
+  "hosted_web_url": "https://WEB-SERVICE.up.railway.app",
+  "hosted_api_url": "https://API-SERVICE.up.railway.app",
+  "social_preview": "docs/assets/social-preview.png",
+  "status": "replace URLs after repository creation and Railway deployment",
+  "replacement_scope": [
+    "config/public_release.json",
+    "README.md CI badge after the GitHub remote is known",
+    "Railway service variables described in docs/DEPLOYMENT.md"
+  ]
+}

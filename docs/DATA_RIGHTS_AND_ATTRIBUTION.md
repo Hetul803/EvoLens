@@ -7,14 +7,14 @@ terms and the planned use before downloading, adapting, hosting, or redistributi
 
 | Material | Governing terms |
 | --- | --- |
-| EvoLens source and original documentation | Repository `LICENSE` (MIT) |
+| EvoLens source and original documentation | Repository `LICENSE` (Apache-2.0) |
 | HYPSO-1 source and adaptations | Dataset record: CC BY-NC-SA 4.0 |
 | Selected OSSL `ICRAF.ISRIC` records | OSSL v1.2 site and scan source fields: CC BY 4.0; attribution required |
 | Other OSSL components | Their own per-source terms; not automatically approved |
 | User/private datasets | Terms supplied by the user/data controller |
 | GPT output and API use | Applicable OpenAI service terms and user agreement |
 
-The MIT license does not relicense any dataset, source label, preview, prepared derivative,
+The Apache-2.0 license does not relicense any dataset, source label, preview, prepared derivative,
 or fitted artifact containing protected data.
 
 ## HYPSO-1 obligations
@@ -39,7 +39,7 @@ as annotations created by EvoLens.
 
 ## OSSL / ICRAF–ISRIC obligations
 
-OSSL is an aggregation, so rights are evaluated at the source-component level. The judge
+OSSL is an aggregation, so rights are evaluated at the source-component level. The
 adapter accepts only `ICRAF.ISRIC` rows whose site and scan license title/URL identify
 CC BY 4.0 and whose source DOI is `10.34725/DVN/MFHA9C`. It retains source layer IDs and
 rights fields. If the join is missing, non-unique, or contradicts the rights filter, that
@@ -57,7 +57,7 @@ or layer/site identifiers before the preparation manifest has captured them.
 
 ## Required provenance record
 
-Every prepared derivative and showcase artifact must include:
+Every prepared derivative and reference artifact must include:
 
 - EvoLens dataset ID and manifest version/hash;
 - official source URL and persistent identifier;
@@ -69,6 +69,9 @@ Every prepared derivative and showcase artifact must include:
 - all filters, joins, invalid-row exclusions, sampling rules, and resulting counts;
 - task, target/classes, units, group definition, and coordinate status;
 - output content hashes.
+
+The exact committed-artifact decisions and release checksums are maintained in
+[`DATA_LICENSES.md`](../DATA_LICENSES.md).
 
 Exports include this record or a lossless reference to it. A screenshot or metric table
 without a run/source manifest is not acceptable showcase evidence.

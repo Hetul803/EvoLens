@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a reproducible product or scientific-workflow defect.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not attach private spectra, credentials, databases, or confidential exports.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Observed behavior
+      description: Include the route, task type, deployment mode, and visible error.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Use a public reference or a shape-only description instead of private data.
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Deployment mode
+      options: [local_full, hosted_reference, unknown]
+    validations:
+      required: true

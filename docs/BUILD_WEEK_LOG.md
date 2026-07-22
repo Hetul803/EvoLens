@@ -341,3 +341,54 @@ explicitly identified as source metadata.
   difficult-fixture warnings; `make check` passed Ruff, formatting, strict mypy, ESLint,
   TypeScript, and the 15-route production build; Playwright reported three passed; npm
   audit reported zero vulnerabilities; and `pip check` reported no broken requirements.
+
+
+## 2026-07-21 — Public v0.1.0 release and hosted-reference hardening
+
+- Audited the tracked tree and every reachable commit for credentials, private spectra,
+  databases, logs, generated runtime state, personal filesystem paths, email addresses,
+  oversized files, unfinished markers, and licensing ambiguity. No OpenAI credential or
+  private scientific dataset was found. Historical absolute workstation paths and personal
+  Git attribution were removed with a one-time local history rewrite; the pre-rewrite
+  repository was retained outside the working tree as a local recovery bundle until release
+  verification completed.
+- Separated Apache-2.0 software licensing from dataset rights, generated measured results,
+  and documentation images. Added explicit HYPSO-1, OSSL, and Indian Pines provenance and
+  redistribution guidance; raw third-party datasets remain untracked and preparation remains
+  user initiated and checksummed.
+- Added `local_full` and fail-closed `hosted_reference` deployment modes. Hosted mode
+  exposes immutable public evidence, bounded offline/live Scientist explanations, and safe
+  reference exports while blocking uploads, project mutation, arbitrary jobs, API docs,
+  untrusted hosts, wildcard origins, oversized requests, and shared canonical writes.
+- Added exact Python 3.12.13 and Node.js 22.23.1 runtime pins, deterministic Python and npm
+  locks, non-root API/web Docker images, Railway two-service configuration, configurable
+  `/data` persistence, migrations, health checks, environment validation, release
+  packaging, CI, security/community files, and a complete public README.
+- Captured eight approved 1280 × 720 product screenshots from the running application and
+  one 1280 × 640 social preview. Scientific plots and metrics come from the stored HYPSO
+  measured reference artifact; the fragile status, held-out gap, and missing physical
+  validation remain visible.
+
+### Public-release verification
+
+- Backend: 66 tests passed. Ruff lint/format and strict mypy passed for 37 source files.
+  The additive migration passed against a clean temporary data directory.
+- Frontend: npm clean install, ESLint, TypeScript, and the Next.js production build passed;
+  all 15 production routes generated. Playwright passed all three critical Chromium flows.
+- Supply chain: `npm audit` reported zero vulnerabilities, `pip-audit` reported no known
+  vulnerabilities for the production lock, and `pip check` reported no broken requirements.
+  The production lock uses the official CPU build of PyTorch 2.13.0 on Linux.
+- Containers: the Python 3.12.13 API image and Node.js 22.23.1 web image built successfully
+  as `evolens-api:release` (1.97 GB) and `evolens-web:release` (270 MB). A first web
+  image build correctly failed because the central product configuration was absent from
+  its build stage; the Dockerfile now copies that source and the rebuild passes.
+- Deployment-equivalent smoke: API and web returned HTTP 200 as non-root users; references
+  persisted across API restart on the `/data` volume; reference export ZIP integrity
+  passed; offline Scientist evidence remained labeled and bounded to two calls per session;
+  the third call returned 429. API docs and project mutation returned 403, oversized input
+  returned 413, an untrusted host returned 400, the configured origin received CORS access,
+  and an unconfigured origin did not.
+- The held-out test split remains excluded from channel-count recommendation and candidate
+  selection. GPT receives bounded evidence and authors interpretation only; deterministic
+  code continues to select channels and calculate every visible metric. Candidate virtual
+  sensors remain explicitly unvalidated as physical hardware.

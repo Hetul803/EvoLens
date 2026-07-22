@@ -2,7 +2,7 @@
 
 ## Repository policy
 
-EvoLens source code is redistributable under MIT. Third-party datasets are governed by
+EvoLens source code is redistributable under Apache-2.0. Third-party datasets are governed by
 their own terms and are not included in that grant. The repository intentionally excludes:
 
 - raw public downloads under `data/raw/`;
@@ -76,7 +76,7 @@ derivative and export.
 ## Local storage and deletion
 
 `fetch` writes immutable files beneath `data/raw/<dataset>/`. General preparation writes a
-new content-addressed derivative without mutating raw files. A specifically reviewed judge
+new content-addressed derivative without mutating raw files. A specifically reviewed public
 derivative may be copied to `data/showcases/` with its preprocessing manifest and source
 license; unreviewed/user derivatives remain under ignored local paths. A showcase run
 writes metrics and artifacts outside the source tree.

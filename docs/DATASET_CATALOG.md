@@ -6,7 +6,7 @@ EvoLens has no generated product dataset and does not bundle raw third-party dat
 catalog is backed by versioned JSON manifests in `datasets/manifests/`. A registry entry
 is not merely a download URL: it declares source/version, expected files and checksums,
 rights, citation, task, target/classes, groups, spectral coordinate status, preparation
-version, and showcase eligibility.
+version, and public-reference eligibility.
 
 The local readiness states are:
 
@@ -15,12 +15,12 @@ The local readiness states are:
 | Registered | A reviewable manifest exists; no local data is implied. |
 | Fetched | All expected source files exist locally and pass verification. |
 | Prepared | A deterministic derivative and provenance manifest exist locally. |
-| Showcase-ready | A completed engine run points to that prepared manifest and contains no untraceable metric. |
+| Reference-ready | A completed engine run points to that prepared manifest and contains no untraceable metric. |
 
 The Dataset Gallery must report the actual local state. It cannot silently substitute a
 fixture, generated array, or different dataset when a source is unavailable.
 
-## Judge-eligible datasets
+## Verified public reference datasets
 
 ### HYPSO-1 Sea–Land–Cloud
 
@@ -36,7 +36,7 @@ fixture, generated array, or different dataset when a source is unavailable.
 | EvoLens scope | Five explicitly named labeled captures; never described as the full archive |
 | Source format | Compressed netCDF4/HDF5 L1A scenes plus binary label rasters |
 | Bands | 120 in the registered source representation |
-| Prepared showcase | 8,400 sampled labeled pixels, 5 scene groups, 112 retained bands |
+| Prepared reference | 8,400 sampled labeled pixels, 5 scene groups, 112 retained bands |
 | Prepared coordinate range | 404.637–801.959 nm from the pinned calibration output |
 | Coordinates | Verified sensor calibration required before displaying nanometers |
 | Top-level group | Capture/scene identifier |
@@ -75,7 +75,7 @@ Scientific cautions:
 | EvoLens scope | Only records whose source component is `ICRAF.ISRIC` |
 | Source format | Gzip-compressed wide CSV tables for spectra, laboratory results, and sites |
 | Bands | 1,076 exact wavelength columns in the registered VisNIR table |
-| Prepared showcase | 1,979 complete samples in 670 source-site groups |
+| Prepared reference | 1,979 complete samples in 670 source-site groups |
 | Coordinate range | 350–2,500 nm |
 | Coordinates | Exact per-band nanometer columns |
 | Group | Source site/location identity; related layers remain together |
@@ -106,7 +106,7 @@ Scientific cautions:
 
 ### Indian Pines AVIRIS
 
-`indian-pines` is registered as a guided local import, not a judge showcase. Authoritative
+`indian-pines` is registered as a guided local import, not a bundled public reference. Authoritative
 raw redistribution terms and per-band wavelength calibration are not sufficiently clear
 in the registered source. EvoLens therefore does not auto-download or bundle it and shows
 candidate channels as band indices. It remains useful for users who already have an
