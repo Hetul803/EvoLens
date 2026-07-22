@@ -11,7 +11,8 @@ ENGINE_PATH := packages/evolens_engine/src
 
 .PHONY: help install install-python install-web test test-backend check check-python check-web \
 	dataset-list dataset-fetch dataset-prepare reference-build showcase-build dev dev-api dev-web \
-	start stop status docker-up docker-down clean
+	start stop status docker-up docker-down env-check release-check release-package security-check \
+	clean
 
 help: ## Show available development commands
 	@awk 'BEGIN {FS = ":.*## "; printf "EvoLens commands:\n"} /^[a-zA-Z_-]+:.*## / {printf "  %-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -21,7 +22,11 @@ install: install-python install-web ## Install Python and frontend dependencies
 install-python: ## Install EvoLens and Python development dependencies
 	$(PYTHON) -m venv $(VENV)
 	$(VENV_PYTHON) -m pip install --upgrade pip
-	$(VENV_PYTHON) -m pip install -e ".[dev,data]"
+	@if [ "$$(uname -s)" = "Linux" ]; then \
+		$(VENV_PYTHON) -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0; \
+	fi
+	$(VENV_PYTHON) -m pip install -r requirements-dev.lock
+	$(VENV_PYTHON) -m pip install --no-deps --no-build-isolation -e .
 
 install-web: ## Install locked frontend dependencies
 	$(NPM) --prefix apps/web ci
@@ -42,6 +47,20 @@ check-web: ## Run frontend lint, type checking, and production build
 	$(NPM) --prefix apps/web run lint
 	$(NPM) --prefix apps/web run typecheck
 	$(NPM) --prefix apps/web run build
+
+security-check: ## Audit locked dependencies and tracked source for common secret patterns
+	$(VENV_PYTHON) -m pip_audit -r requirements.lock
+	$(NPM) --prefix apps/web audit --audit-level=high
+	$(VENV_PYTHON) scripts/release_check.py --privacy-only
+
+env-check: ## Validate current or template environment safety
+	PYTHONPATH=.:$(ENGINE_PATH):$${PYTHONPATH:-} $(VENV_PYTHON) scripts/env_check.py
+
+release-check: ## Run the complete public-release validation gate
+	PYTHONPATH=.:$(ENGINE_PATH):$${PYTHONPATH:-} $(VENV_PYTHON) scripts/release_check.py
+
+release-package: ## Write an ignored release report under .evolens/release
+	PYTHONPATH=.:$(ENGINE_PATH):$${PYTHONPATH:-} $(VENV_PYTHON) scripts/release_package.py
 
 dataset-list: ## List registered real public datasets and local readiness
 	PYTHONPATH=$(ENGINE_PATH):$${PYTHONPATH:-} $(VENV_PYTHON) scripts/datasets.py list
@@ -76,7 +95,7 @@ dev-api: ## Start only the FastAPI development server
 	PYTHONPATH=$(ENGINE_PATH):$${PYTHONPATH:-} $(VENV_PYTHON) -m uvicorn apps.api.main:app --reload --host $(API_HOST) --port $(API_PORT)
 
 dev-web: ## Start only the Next.js development server
-	NEXT_PUBLIC_API_URL=$${NEXT_PUBLIC_API_URL:-http://$(API_HOST):$(API_PORT)} \
+	NEXT_PUBLIC_API_BASE_URL=$${NEXT_PUBLIC_API_BASE_URL:-http://$(API_HOST):$(API_PORT)} \
 		$(NPM) --prefix apps/web run dev -- --port $(WEB_PORT)
 
 docker-up: ## Build and start the local container stack

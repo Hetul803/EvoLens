@@ -78,17 +78,20 @@ from apps.api.models import (
     VerificationReportRecord,
     now,
 )
+from apps.api.runtime import runtime_settings
 from apps.api.schemas import ScientistEvidenceRequest
 from apps.api.scientist import ProposedExperiment, ScientificProposal, validate_proposal
 
 ROOT = Path(__file__).resolve().parents[2]
-RUNTIME_DIR = Path(os.getenv("EVOLENS_RUNTIME_DIR", str(ROOT / ".evolens")))
+RUNTIME_DIR = Path(os.getenv("EVOLENS_RUNTIME_DIR", str(runtime_settings().data_dir)))
 LAB_DIR = RUNTIME_DIR / "lab"
 IMPORT_DIR = LAB_DIR / "imports"
 MODEL_DIR = LAB_DIR / "models"
 INFERENCE_DIR = LAB_DIR / "inference"
 EXPORT_DIR = LAB_DIR / "exports"
-MAX_UPLOAD_BYTES = int(os.getenv("EVOLENS_MAX_UPLOAD_BYTES", str(250 * 1024 * 1024)))
+MAX_UPLOAD_BYTES = int(
+    os.getenv("EVOLENS_MAX_UPLOAD_BYTES", str(runtime_settings().request_limit_bytes))
+)
 PROJECT_SELECTION_KEYS = {
     "selected_sensor_design_id",
     "selected_model_id",
@@ -1239,7 +1242,7 @@ class DatasetScoutSearchRequest(BaseModel):
 
 
 def _budget_status(project_id: str | None, session: Session) -> dict[str, Any]:
-    maximum_calls = int(os.getenv("EVOLENS_GPT_MAX_CALLS_PER_PROJECT", "5"))
+    maximum_calls = runtime_settings().gpt_calls_per_session
     calls = 0
     if project_id:
         calls = len(
@@ -1253,11 +1256,7 @@ def _budget_status(project_id: str | None, session: Session) -> dict[str, Any]:
         "calls_remaining": max(0, maximum_calls - calls),
         "maximum_input_tokens": int(os.getenv("EVOLENS_GPT_MAX_INPUT_TOKENS", "12000")),
         "maximum_output_tokens": int(os.getenv("EVOLENS_GPT_MAX_OUTPUT_TOKENS", "2500")),
-        "maximum_estimated_project_spend_usd": (
-            float(os.environ["EVOLENS_GPT_MAX_PROJECT_SPEND_USD"])
-            if os.getenv("EVOLENS_GPT_MAX_PROJECT_SPEND_USD")
-            else None
-        ),
+        "maximum_estimated_project_spend_usd": runtime_settings().gpt_cost_per_session_usd,
         "require_approval_before_followup": True,
     }
 
@@ -2999,7 +2998,7 @@ def run_verification(
         report = verify_model(
             _dataset_path(experiment.dataset_id, session),
             experiment.artifact_path,
-            experiment.task_type,  # type: ignore[arg-type]
+            cast(Literal["classification", "regression"], experiment.task_type),
             seed=int(experiment_config.get("seed", 42)),
             repeated_seeds=value.repeated_seeds,
             split=split,

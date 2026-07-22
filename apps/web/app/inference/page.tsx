@@ -10,7 +10,7 @@ import { labUpload, readableError } from "@/lib/lab-api";
 
 type InferenceResult = {
   id: string;
-  download_url: string;
+  download_url?: string;
   task_type: string;
   model_name: string;
   samples: number;
@@ -109,7 +109,7 @@ export default function InferenceLabPage() {
         <div className="card-header"><div><h3>{result.model_name.replaceAll("_", " ")}</h3><p>{result.samples} samples · {result.task_type}</p></div><div className="badge-row"><Badge tone={result.compatibility.interpolated ? "warning" : "success"}>{result.compatibility.status.replaceAll("_", " ")}</Badge><Badge tone="accent">{result.compatibility.sensor_transform_applied ? `${result.compatibility.selected_channels} selected channels applied` : "Full-spectrum input"}</Badge></div></div>
         <div className="card-body"><div className="grid-3"><div className="metric metric-accent"><span>Predictions</span><strong>{result.samples}</strong></div><div className="metric"><span>OOD indicators</span><strong>{result.ood.flagged}</strong><small>Threshold {result.ood.threshold}</small></div><div className="metric"><span>Maximum grid shift</span><strong>{result.compatibility.maximum_shift.toFixed(4)}</strong></div></div>{result.compatibility.warning && <Notice tone="warning">{result.compatibility.warning}</Notice>}
         <div className="table-wrap section-tight"><table className="data-table"><thead><tr>{previewColumns.map((column) => <th key={column}>{column.replaceAll("_", " ")}</th>)}</tr></thead><tbody>{result.rows.slice(0, 20).map((row, index) => <tr key={index}>{previewColumns.map((column) => <td className={typeof row[column] === "number" ? "value" : ""} key={column}>{typeof row[column] === "number" ? Number(row[column]).toFixed(4) : String(row[column])}</td>)}</tr>)}</tbody></table></div>
-        <div className="card-footer-inline"><a className="button button-primary" download href={`${API_URL}${result.download_url}`}>Download prediction CSV</a><span className="faint-copy">{result.ood.statement}</span></div></div>
+        <div className="card-footer-inline"><a className="button button-primary" download href={`${API_URL}${result.download_url ?? `/lab/inference/${result.id}/download`}`}>Download prediction CSV</a><span className="faint-copy">{result.ood.statement}</span></div></div>
       </Card>}
     </section>
   </LabShell>;

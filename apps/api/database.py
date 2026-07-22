@@ -9,9 +9,14 @@ from pathlib import Path
 from sqlalchemy import inspect, text
 from sqlmodel import Session, SQLModel, create_engine
 
-DATABASE_URL = os.getenv("EVOLENS_DATABASE_URL", "sqlite:///./.evolens/evolens.db")
-if DATABASE_URL == "sqlite:///./.evolens/evolens.db":
-    Path(".evolens").mkdir(parents=True, exist_ok=True)
+from apps.api.runtime import default_database_url
+
+DATABASE_URL = os.getenv("EVOLENS_DATABASE_URL", default_database_url())
+if DATABASE_URL.startswith("sqlite:///"):
+    configured_path = Path(DATABASE_URL.removeprefix("sqlite:///"))
+    if not configured_path.is_absolute():
+        configured_path = Path.cwd() / configured_path
+    configured_path.parent.mkdir(parents=True, exist_ok=True)
 CONNECT_ARGS = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 engine = create_engine(DATABASE_URL, connect_args=CONNECT_ARGS)
 
@@ -103,9 +108,23 @@ def _apply_additive_migrations() -> None:
         if "lab_projects_v2" in tables:
             connection.execute(
                 text(
-                    "UPDATE lab_projects_v2 SET name='HYPSO Public Reference Project', "
+                    "UPDATE lab_projects_v2 SET name='HYPSO Reference Experiment', "
                     "updated_at=CURRENT_TIMESTAMP "
-                    "WHERE name='HYPSO acceptance project'"
+                    "WHERE name LIKE 'HYPSO %' AND ("
+                    "objective LIKE 'Design and verify a compact virtual sensor for "
+                    "sea, land, and cloud classification%' OR "
+                    "objective LIKE 'Validate a compact sea, land, and cloud candidate "
+                    "virtual sensor%')"
+                )
+            )
+        if "schema_migrations" in tables:
+            connection.execute(
+                text(
+                    "INSERT OR IGNORE INTO schema_migrations "
+                    "(version, description, applied_at) VALUES "
+                    "('reference-experiment-language-v5', "
+                    "'Use durable reference-experiment language for inherited projects', "
+                    "CURRENT_TIMESTAMP)"
                 )
             )
         if "schema_migrations" in tables:

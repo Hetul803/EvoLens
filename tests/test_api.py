@@ -190,8 +190,9 @@ def test_offline_scientist_approval_execution_and_export(
 
     exported = client.post(f"/runs/{run_id}/export")
     assert exported.status_code == 201
-    archive_path = ROOT / "exports" / f"{run_id}.evolens.zip"
-    with zipfile.ZipFile(archive_path) as archive:
+    downloaded = client.get(exported.json()["download_url"])
+    assert downloaded.status_code == 200
+    with zipfile.ZipFile(io.BytesIO(downloaded.content)) as archive:
         assert {
             "sensor_spec.json",
             "task_spec.json",

@@ -7,12 +7,16 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 from scipy.integrate import trapezoid
 
 from .genome import Channel, Genome
 
+Array = np.ndarray[Any, Any]
+FloatArray = NDArray[np.float64]
 
-def gaussian_response(wavelengths: np.ndarray, channel: Channel) -> np.ndarray:
+
+def gaussian_response(wavelengths: Array, channel: Channel) -> FloatArray:
     """Return a unit-area Gaussian sampled on a strictly increasing grid."""
 
     waves = np.asarray(wavelengths, dtype=np.float64)
@@ -22,18 +26,21 @@ def gaussian_response(wavelengths: np.ndarray, channel: Channel) -> np.ndarray:
     area = float(trapezoid(response, waves))
     if not np.isfinite(area) or area <= np.finfo(float).tiny:
         raise ValueError("channel response has no support on the wavelength grid")
-    return response / area
+    return np.asarray(response / area, dtype=np.float64)
 
 
-def response_matrix(wavelengths: np.ndarray, genome: Genome) -> np.ndarray:
+def response_matrix(wavelengths: Array, genome: Genome) -> FloatArray:
     """Shape ``[channels, source_bands]`` response matrix."""
 
-    return np.stack(
-        [gaussian_response(wavelengths, channel) for channel in genome.canonical().channels]
+    return np.asarray(
+        np.stack(
+            [gaussian_response(wavelengths, channel) for channel in genome.canonical().channels]
+        ),
+        dtype=np.float64,
     )
 
 
-def integrate_spectra(X: np.ndarray, wavelengths: np.ndarray, genome: Genome) -> np.ndarray:
+def integrate_spectra(X: Array, wavelengths: Array, genome: Genome) -> FloatArray:
     """Integrate source spectra into channel features using the trapezoid rule."""
 
     features = np.asarray(X, dtype=np.float64)
@@ -44,11 +51,11 @@ def integrate_spectra(X: np.ndarray, wavelengths: np.ndarray, genome: Genome) ->
     expanded = features[..., None, :] * responses
     measurements = trapezoid(expanded, waves, axis=-1)
     exposures = np.asarray([channel.exposure for channel in genome.canonical().channels])
-    return measurements * exposures
+    return np.asarray(measurements * exposures, dtype=np.float64)
 
 
 def genome_from_channels(
-    wavelengths: np.ndarray,
+    wavelengths: Array,
     channels: Sequence[Mapping[str, Any]],
     *,
     seed: int = 0,
@@ -79,19 +86,17 @@ def genome_from_channels(
     ).canonical()
 
 
-def effective_response_matrix(wavelengths: np.ndarray, genome: Genome) -> np.ndarray:
+def effective_response_matrix(wavelengths: Array, genome: Genome) -> FloatArray:
     """Return sampled, unit-area responses with exposure applied exactly once."""
 
     responses = response_matrix(wavelengths, genome)
     exposures = np.asarray(
         [channel.exposure for channel in genome.canonical().channels], dtype=np.float64
     )
-    return responses * exposures[:, None]
+    return np.asarray(responses * exposures[:, None], dtype=np.float64)
 
 
-def apply_sampled_responses(
-    X: np.ndarray, wavelengths: np.ndarray, responses: np.ndarray
-) -> np.ndarray:
+def apply_sampled_responses(X: Array, wavelengths: Array, responses: Array) -> FloatArray:
     """Apply a persisted sampled response matrix to spectra or a spectral cube."""
 
     features = np.asarray(X, dtype=np.float64)
@@ -107,12 +112,12 @@ def apply_sampled_responses(
 
 
 def transform_with_channels(
-    X: np.ndarray,
-    wavelengths: np.ndarray,
+    X: Array,
+    wavelengths: Array,
     channels: Sequence[Mapping[str, Any]],
     *,
     seed: int = 0,
-) -> tuple[np.ndarray, Genome, np.ndarray]:
+) -> tuple[FloatArray, Genome, FloatArray]:
     """Apply canonical Gaussian responses and return compact measurements and curves."""
 
     genome = genome_from_channels(wavelengths, channels, seed=seed)
@@ -121,7 +126,7 @@ def transform_with_channels(
     return transformed, genome, responses
 
 
-def numeric_checksum(value: np.ndarray) -> str:
+def numeric_checksum(value: Array) -> str:
     """Stable checksum for an exact numeric artifact, including shape and dtype."""
 
     array = np.ascontiguousarray(np.asarray(value, dtype="<f8"))
@@ -133,9 +138,9 @@ def numeric_checksum(value: np.ndarray) -> str:
 
 
 def channel_transform_manifest(
-    wavelengths: np.ndarray,
+    wavelengths: Array,
     genome: Genome,
-    responses: np.ndarray,
+    responses: Array,
 ) -> dict[str, Any]:
     """Versioned, inspectable contract shared by design, training, inference, and export."""
 
@@ -153,7 +158,7 @@ def channel_transform_manifest(
     }
 
 
-def overlap_matrix(wavelengths: np.ndarray, genome: Genome) -> np.ndarray:
+def overlap_matrix(wavelengths: Array, genome: Genome) -> FloatArray:
     """Cosine overlap of sampled responses (zero diagonal for objective use)."""
 
     waves = np.asarray(wavelengths, dtype=np.float64)
@@ -168,7 +173,7 @@ def overlap_matrix(wavelengths: np.ndarray, genome: Genome) -> np.ndarray:
     return result
 
 
-def mean_pairwise_overlap(wavelengths: np.ndarray, genome: Genome) -> float:
+def mean_pairwise_overlap(wavelengths: Array, genome: Genome) -> float:
     if genome.channel_count < 2:
         return 0.0
     matrix = overlap_matrix(wavelengths, genome)

@@ -8,17 +8,21 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import io
 import json
+import logging
 import os
 import shutil
 import subprocess
 import zipfile
+from collections import defaultdict
 from collections.abc import AsyncIterator, Mapping
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from threading import Event, Lock, Thread
-from typing import Any
+from time import monotonic
+from typing import Any, Literal
 from uuid import uuid4
 
 import numpy as np
@@ -32,8 +36,11 @@ from evolens_engine.sensor import integrate_spectra
 from evolens_engine.splits import DataSplit
 from evolens_engine.tasks import TaskSpec, infer_task
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile, status
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from openai import OpenAI
 from pydantic import BaseModel, ConfigDict, Field
 from sqlmodel import Session, col, select
 
@@ -50,6 +57,7 @@ from apps.api.models import (
     ScientistProposalRecord,
     now,
 )
+from apps.api.runtime import runtime_settings
 from apps.api.schemas import ProjectCreateRequest, ScientistEvidenceRequest
 from apps.api.scientist import (
     ProposalEnvelope,
@@ -57,14 +65,25 @@ from apps.api.scientist import (
     create_proposal,
     interpret_result,
 )
+from apps.api.security import (
+    RequestSizeLimitMiddleware,
+    SlidingWindowLimiter,
+    add_security_headers,
+    client_key,
+    hosted_route_allowed,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_DIR = ROOT / "datasets" / "manifests"
 SHOWCASE_DIR = ROOT / "data" / "showcases"
-UPLOAD_DIR = ROOT / ".evolens" / "uploads"
-EXPORT_DIR = ROOT / "exports"
-MAX_UPLOAD_BYTES = int(os.getenv("EVOLENS_MAX_UPLOAD_BYTES", str(100 * 1024 * 1024)))
+RUNTIME_DIR = runtime_settings().data_dir
+UPLOAD_DIR = RUNTIME_DIR / "uploads"
+EXPORT_DIR = RUNTIME_DIR / "exports"
+MAX_UPLOAD_BYTES = int(
+    os.getenv("EVOLENS_MAX_UPLOAD_BYTES", str(runtime_settings().request_limit_bytes))
+)
 PRODUCT_VERSION = "0.1.0"
+LOGGER = logging.getLogger("evolens.api")
 
 DATASET_ALIASES = {
     "hypso1": "hypso1-sea-land-cloud",
@@ -82,6 +101,11 @@ ARTIFACT_PATHS = {
 
 _cancel_events: dict[str, Event] = {}
 _worker_lock = Lock()
+_request_limiter = SlidingWindowLimiter()
+_hosted_gpt_lock = Lock()
+_hosted_gpt_usage: dict[str, dict[str, float]] = defaultdict(
+    lambda: {"calls": 0.0, "estimated_cost_usd": 0.0, "last_seen": monotonic()}
+)
 
 
 class ReferenceInitializeRequest(BaseModel):
@@ -103,6 +127,18 @@ class ScientistCreateRequest(BaseModel):
 
     run_id: str
     evidence: dict[str, Any] = Field(default_factory=dict)
+
+
+class HostedScientistRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    dataset_id: Literal["hypso1-sea-land-cloud", "ossl-icraf-isric-visnir"]
+    purpose: Literal[
+        "explain_result",
+        "explain_fragility",
+        "explain_channels",
+        "recommend_next_experiment",
+    ]
 
 
 def _json(value: Any) -> str:
@@ -245,9 +281,7 @@ def _dataset_summary(record: DatasetRecord) -> dict[str, Any]:
         "checksum_sha256": record.checksum,
         "number_of_bands": manifest.get("number_of_bands"),
         "hardware_readiness_grade": manifest.get("hardware_readiness_grade"),
-        "public_reference": bool(
-            manifest.get("public_reference", manifest.get("judge_showcase", False))
-        ),
+        "public_reference": bool(manifest.get("public_reference", False)),
     }
     availability: dict[str, Any]
     if not record.installed or not record.processed_path:
@@ -883,45 +917,89 @@ def _execute_target_ranges(
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    settings = runtime_settings()
+    for warning in settings.validate():
+        LOGGER.warning("runtime configuration: %s", warning)
     bind_host = os.getenv("API_HOST", os.getenv("EVOLENS_HOST", "127.0.0.1")).strip()
     loopback = bind_host.lower() in {"127.0.0.1", "localhost", "::1"}
     boundary = os.getenv("EVOLENS_AUTH_BOUNDARY")
-    if not loopback and boundary not in {
-        "authenticated_reverse_proxy",
-        "private_network_gateway",
-    }:
+    if (
+        not settings.hosted_reference
+        and not loopback
+        and boundary
+        not in {
+            "authenticated_reverse_proxy",
+            "private_network_gateway",
+        }
+    ):
         raise RuntimeError(
             "EvoLens refuses a non-loopback API bind without EVOLENS_AUTH_BOUNDARY="
             "authenticated_reverse_proxy or private_network_gateway"
         )
     initialize_database()
     _sync_registry()
+    settings.data_dir.mkdir(parents=True, exist_ok=True)
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
     yield
 
 
+_initial_settings = runtime_settings()
 app = FastAPI(
     title="EvoLens API",
     description="Deterministic laboratory for candidate virtual spectral sensors.",
     version=PRODUCT_VERSION,
     lifespan=lifespan,
+    docs_url="/docs" if _initial_settings.api_docs_enabled else None,
+    redoc_url="/redoc" if _initial_settings.api_docs_enabled else None,
+    openapi_url="/openapi.json" if _initial_settings.api_docs_enabled else None,
 )
 app.include_router(lab_router)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        item.strip()
-        for item in os.getenv(
-            "EVOLENS_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
-        ).split(",")
-        if item.strip()
-    ],
+    allow_origins=list(_initial_settings.cors_origins),
     allow_credentials=False,
-    allow_methods=["GET", "POST", "PATCH", "DELETE"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Accept", "Content-Type", "X-EvoLens-Session", "X-Request-ID"],
     expose_headers=["X-Request-ID"],
 )
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(_initial_settings.trusted_hosts))
+app.add_middleware(
+    RequestSizeLimitMiddleware,
+    limit=lambda: runtime_settings().request_limit_bytes,
+    enabled=lambda: runtime_settings().hosted_reference,
+)
+
+
+@app.middleware("http")
+async def hosted_reference_boundary(request: Request, call_next: Any) -> Any:
+    settings = runtime_settings()
+    if not settings.hosted_reference:
+        return await call_next(request)
+    requester = client_key(request, trust_proxy_headers=settings.trust_proxy_headers)
+    if not _request_limiter.allow(requester, settings.requests_per_minute):
+        return JSONResponse(
+            {"detail": "Hosted-reference request limit reached; retry shortly."},
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+        )
+    if not hosted_route_allowed(
+        request.method, request.url.path, docs_enabled=settings.api_docs_enabled
+    ):
+        return JSONResponse(
+            {
+                "detail": (
+                    "This operation is unavailable in hosted-reference mode. "
+                    "Run EvoLens locally for private data, custom projects, and compute jobs."
+                )
+            },
+            status_code=status.HTTP_403_FORBIDDEN,
+        )
+    return await call_next(request)
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next: Any) -> Any:
+    return await add_security_headers(request, call_next)
 
 
 @app.middleware("http")
@@ -933,14 +1011,38 @@ async def request_identifier(request: Request, call_next: Any) -> Any:
     return response
 
 
+@app.exception_handler(RequestValidationError)
+async def validation_error_handler(request: Request, _: RequestValidationError) -> JSONResponse:
+    return JSONResponse(
+        {
+            "detail": "The request did not match the required schema.",
+            "request_id": getattr(request.state, "request_id", None),
+        },
+        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+    )
+
+
+@app.exception_handler(Exception)
+async def unexpected_error_handler(request: Request, error: Exception) -> JSONResponse:
+    request_id = getattr(request.state, "request_id", None)
+    LOGGER.exception("unhandled request error request_id=%s", request_id, exc_info=error)
+    return JSONResponse(
+        {"detail": "Unexpected server error.", "request_id": request_id},
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+    )
+
+
 @app.get("/health")
 def health() -> dict[str, Any]:
+    settings = runtime_settings()
     return {
         "status": "ok",
         "product": "EvoLens",
         "version": PRODUCT_VERSION,
         "code_version": _code_version(),
         "scientist_mode": "live" if os.getenv("OPENAI_API_KEY") else "offline_sample",
+        "deployment_mode": settings.deployment_mode,
+        "canonical_references_mutable": False if settings.hosted_reference else None,
     }
 
 
@@ -1055,6 +1157,7 @@ def get_public_reference(
         "candidate": _candidate_payload(selected, candidate_id="selected-candidate", selected=True),
         "assessment": assessment,
         "baselines": _result_payload(result)["baselines"],
+        "robustness": post.get("robustness") or {},
         "spatial": post.get("spatial") or {},
         "generations": _result_payload(result)["generations"],
         "configuration": _frontend_config(result),
@@ -1069,6 +1172,212 @@ def get_public_reference(
             "It is not a live run and does not establish physical sensor readiness."
         ),
     }
+
+
+def _hosted_reference_artifact(dataset_id: str) -> tuple[str, Path, dict[str, Any]]:
+    resolved = _resolve_dataset_id(dataset_id)
+    artifact_path = ARTIFACT_PATHS.get(resolved)
+    if artifact_path is None or not artifact_path.is_file():
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "public reference result not found")
+    return resolved, artifact_path, load_demo_artifact(artifact_path)
+
+
+def _hosted_scientist_context(dataset_id: str) -> dict[str, Any]:
+    resolved, artifact_path, result = _hosted_reference_artifact(dataset_id)
+    selected = (result.get("post_selection") or {}).get("selected") or {}
+    post = result.get("post_selection") or {}
+    task = result.get("task") or {}
+    assessment = assess_result(
+        task_type=str(task.get("task_type", "classification")),
+        validation_metrics=selected.get("validation_metrics"),
+        test_metrics=selected.get("test_metrics"),
+        baselines=post.get("baselines") or [],
+    )
+    baselines = []
+    for item in post.get("baselines") or []:
+        baselines.append(
+            {
+                "name": item.get("name") or item.get("kind"),
+                "test_metrics": item.get("test_metrics") or item.get("metrics"),
+            }
+        )
+    return {
+        "dataset_id": resolved,
+        "task": task,
+        "selected_channels": (selected.get("genome") or {}).get("channels") or [],
+        "validation_metrics": selected.get("validation_metrics") or {},
+        "held_out_test_metrics": selected.get("test_metrics") or {},
+        "baselines": baselines,
+        "assessment": assessment,
+        "robustness": post.get("robustness") or {},
+        "artifact_sha256": _sha256(artifact_path),
+        "physical_validation": False,
+    }
+
+
+def _offline_hosted_answer(purpose: str, context: Mapping[str, Any]) -> str:
+    assessment = context["assessment"]
+    reasons = " ".join(str(item) for item in assessment.get("reasons", []))
+    channels = context.get("selected_channels") or []
+    if purpose == "explain_fragility":
+        return (
+            f"The stored result is classified as {assessment.get('status')}. {reasons} "
+            "The finding is measured software evidence, not physical sensor validation."
+        )
+    if purpose == "explain_channels":
+        return (
+            f"The deterministic search selected {len(channels)} Gaussian channel responses. "
+            "Their centers, bandwidths, and exposures are measured candidate parameters; GPT "
+            "did not calculate or select them."
+        )
+    if purpose == "recommend_next_experiment":
+        return (
+            f"Recommended next step: {assessment.get('recommended_action', 'repeat verification')}"
+            ". Preserve the held-out split, create a new design version, and re-run robustness "
+            "checks before making a physical-readiness claim."
+        )
+    return (
+        "EvoLens deterministically searched compact channels, trained the linked model, and "
+        "measured validation, held-out, baseline, ablation, and robustness evidence on the "
+        f"recorded public dataset. The current status is {assessment.get('status')}."
+    )
+
+
+def _hosted_usage_cost(input_tokens: int, output_tokens: int) -> float | None:
+    input_rate = os.getenv("OPENAI_INPUT_COST_PER_MILLION")
+    output_rate = os.getenv("OPENAI_OUTPUT_COST_PER_MILLION")
+    if not input_rate or not output_rate:
+        return None
+    return input_tokens / 1_000_000 * float(input_rate) + output_tokens / 1_000_000 * float(
+        output_rate
+    )
+
+
+@app.post("/hosted/scientist/reference")
+def hosted_reference_scientist(payload: HostedScientistRequest, request: Request) -> dict[str, Any]:
+    settings = runtime_settings()
+    if not settings.hosted_reference:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "Use the project Scientist workflow in local_full mode.",
+        )
+    requester = client_key(request, trust_proxy_headers=settings.trust_proxy_headers)
+    session_token = request.headers.get("X-EvoLens-Session", "anonymous")[:64]
+    usage_key = hashlib.sha256(f"{requester}:{session_token}".encode()).hexdigest()
+    with _hosted_gpt_lock:
+        current = monotonic()
+        if len(_hosted_gpt_usage) > 10_000:
+            stale = [
+                key
+                for key, value in _hosted_gpt_usage.items()
+                if current - value["last_seen"] > 3_600
+            ]
+            for key in stale[:2_000]:
+                _hosted_gpt_usage.pop(key, None)
+        usage = _hosted_gpt_usage[usage_key]
+        if usage["calls"] >= settings.gpt_calls_per_session:
+            raise HTTPException(
+                status.HTTP_429_TOO_MANY_REQUESTS,
+                "Hosted Scientist call budget is exhausted for this session.",
+            )
+        if usage["estimated_cost_usd"] >= settings.gpt_cost_per_session_usd:
+            raise HTTPException(
+                status.HTTP_429_TOO_MANY_REQUESTS,
+                "Hosted Scientist cost budget is exhausted for this session.",
+            )
+        usage["calls"] += 1
+        usage["last_seen"] = current
+        calls_used = int(usage["calls"])
+    context = _hosted_scientist_context(payload.dataset_id)
+    api_key = os.getenv("OPENAI_API_KEY")
+    estimated_cost: float | None
+    if not api_key:
+        answer = _offline_hosted_answer(payload.purpose, context)
+        mode = "offline_sample"
+        input_tokens = output_tokens = 0
+        estimated_cost = 0.0
+    else:
+        prompt = {
+            "purpose": payload.purpose,
+            "evidence": context,
+            "instructions": (
+                "Explain only the supplied measured evidence. Distinguish deterministic EvoLens "
+                "calculations from model-authored interpretation. State that physical validation "
+                "has not been performed. Do not invent metrics, wavelengths, or readiness claims."
+            ),
+        }
+        try:
+            response = OpenAI(api_key=api_key, timeout=20.0, max_retries=1).responses.create(
+                model=os.getenv("OPENAI_MODEL", "gpt-5.6-sol"),
+                input=json.dumps(prompt, sort_keys=True),
+                max_output_tokens=600,
+                store=False,
+            )
+            answer = response.output_text.strip()
+            response_usage = getattr(response, "usage", None)
+            input_tokens = int(getattr(response_usage, "input_tokens", 0) or 0)
+            output_tokens = int(getattr(response_usage, "output_tokens", 0) or 0)
+            estimated_cost = _hosted_usage_cost(input_tokens, output_tokens)
+            mode = "live"
+        except Exception as error:
+            LOGGER.warning("hosted Scientist request failed", exc_info=error)
+            raise HTTPException(
+                status.HTTP_502_BAD_GATEWAY,
+                "The hosted Scientist service is temporarily unavailable.",
+            ) from None
+    with _hosted_gpt_lock:
+        if estimated_cost is not None:
+            _hosted_gpt_usage[usage_key]["estimated_cost_usd"] += estimated_cost
+        spent = _hosted_gpt_usage[usage_key]["estimated_cost_usd"]
+    return {
+        "mode": mode,
+        "model": os.getenv("OPENAI_MODEL", "gpt-5.6-sol"),
+        "answer": answer,
+        "evidence_artifact_sha256": context["artifact_sha256"],
+        "scientific_boundary": (
+            "GPT explains bounded measured context; deterministic code selected channels and "
+            "calculated all metrics. Physical validation has not been performed."
+        ),
+        "usage": {
+            "calls_used": calls_used,
+            "calls_remaining": max(0, settings.gpt_calls_per_session - calls_used),
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "estimated_cost_usd": estimated_cost,
+            "session_estimated_cost_usd": spent if estimated_cost is not None else None,
+            "session_cost_limit_usd": settings.gpt_cost_per_session_usd,
+        },
+    }
+
+
+@app.get("/hosted/references/{dataset_id}/export")
+def hosted_reference_export(dataset_id: str) -> StreamingResponse:
+    resolved, artifact_path, result = _hosted_reference_artifact(dataset_id)
+    manifest_path = next(
+        (item for item in _manifest_files() if _read_manifest(item).get("id") == resolved),
+        None,
+    )
+    manifest = _read_manifest(manifest_path) if manifest_path else {}
+    output = io.BytesIO()
+    with zipfile.ZipFile(output, mode="w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr(
+            "reference-result.json",
+            json.dumps(result, indent=2, sort_keys=True, allow_nan=False),
+        )
+        archive.writestr("dataset-manifest.json", json.dumps(manifest, indent=2, sort_keys=True))
+        archive.writestr(
+            "README.md",
+            (
+                f"# EvoLens public reference export: {resolved}\n\n"
+                f"Reference artifact SHA-256: `{_sha256(artifact_path)}`\n\n"
+                "This package contains measured software evidence for a candidate virtual "
+                "sensor. It does not establish physical sensor readiness. Dataset rights and "
+                "attribution remain governed by the included manifest.\n"
+            ),
+        )
+    output.seek(0)
+    headers = {"Content-Disposition": f'attachment; filename="{resolved}-reference.zip"'}
+    return StreamingResponse(output, media_type="application/zip", headers=headers)
 
 
 @app.get("/datasets/{dataset_id}")

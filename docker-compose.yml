@@ -6,17 +6,20 @@ services:
       context: .
       dockerfile: docker/api.Dockerfile
     environment:
-      EVOLENS_DATABASE_URL: sqlite:////workspace/.evolens/evolens.db
+      API_HOST: 0.0.0.0
+      EVOLENS_AUTH_BOUNDARY: private_network_gateway
+      EVOLENS_DEPLOYMENT_MODE: local_full
+      EVOLENS_DATA_DIR: /data
+      EVOLENS_DATABASE_URL: sqlite:////data/evolens.db
       EVOLENS_CORS_ORIGINS: http://127.0.0.1:${EVOLENS_WEB_PORT:-3000},http://localhost:${EVOLENS_WEB_PORT:-3000}
+      EVOLENS_TRUSTED_HOSTS: 127.0.0.1,localhost,api
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5.6-sol}
     ports:
       - "127.0.0.1:${EVOLENS_API_PORT:-8000}:8000"
     volumes:
-      - evolens_state:/workspace/.evolens
+      - evolens_state:/data
       - ./data:/workspace/data
-      - ./artifacts:/workspace/artifacts
-      - evolens_exports:/workspace/exports
     restart: unless-stopped
 
   web:
@@ -24,7 +27,8 @@ services:
       context: .
       dockerfile: docker/web.Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: http://127.0.0.1:${EVOLENS_API_PORT:-8000}
+        NEXT_PUBLIC_API_BASE_URL: http://127.0.0.1:${EVOLENS_API_PORT:-8000}
+        NEXT_PUBLIC_DEPLOYMENT_MODE: local_full
     depends_on:
       api:
         condition: service_healthy
@@ -36,4 +40,3 @@ services:
 
 volumes:
   evolens_state:
-  evolens_exports:

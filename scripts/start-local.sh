@@ -57,7 +57,7 @@ if [[ ! -f data/showcases/hypso1-sea-land-cloud-v1.npz || ! -f data/showcases/os
   exit 2
 fi
 
-export NEXT_PUBLIC_API_URL="${NEXT_PUBLIC_API_URL:-http://${api_host}:${api_port}}"
+export NEXT_PUBLIC_API_BASE_URL="${NEXT_PUBLIC_API_BASE_URL:-${NEXT_PUBLIC_API_URL:-http://${api_host}:${api_port}}}"
 export PYTHONPATH="$project_root/packages/evolens_engine/src:${PYTHONPATH:-}"
 
 echo "Building the local web application..."

@@ -11,64 +11,158 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  OPENAI_API_KEY: ""
+  OPENAI_MODEL: gpt-5.6-sol
+  EVOLENS_DEPLOYMENT_MODE: local_full
+
 jobs:
   python:
-    name: Python 3.12
+    name: Backend, scientific engine, and static checks
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.12.13"
           cache: pip
+          cache-dependency-path: requirements-dev.lock
 
-      - name: Install Python dependencies
-        run: python -m pip install -e ".[dev]"
+      - name: Install locked Python dependencies
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0
+          python -m pip install -r requirements-dev.lock
+          python -m pip install --no-deps --no-build-isolation -e .
 
-      - name: Validate public dataset registry without downloading data
+      - name: Validate public dataset registry without downloads
         run: python scripts/datasets.py list
 
-      - name: Ruff lint
-        run: python -m ruff check .
+      - name: Ruff lint and format
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
 
-      - name: Ruff format
-        run: python -m ruff format --check .
-
-      - name: Type check
+      - name: Strict mypy
         run: python -m mypy packages/evolens_engine/src apps/api
 
-      - name: Tests
+      - name: Backend and scientific tests
         run: python -m pytest --cov=evolens_engine --cov=apps.api --cov-report=term-missing
 
+      - name: Clean migration and schema check
+        run: python scripts/migrate.py --check
+        env:
+          EVOLENS_DATA_DIR: ${{ runner.temp }}/evolens-migration
+          EVOLENS_DATABASE_URL: sqlite:///${{ runner.temp }}/evolens-migration/evolens.db
+
   web:
-    name: Web / Node 20
+    name: Frontend and critical browser flow
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: apps/web
     env:
-      NEXT_PUBLIC_API_URL: http://127.0.0.1:8000
+      NEXT_PUBLIC_API_BASE_URL: http://127.0.0.1:8000
+      NEXT_PUBLIC_DEPLOYMENT_MODE: local_full
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22.23.1"
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
 
-      - name: Install frontend dependencies
-        run: npm ci
+      - name: Use supported npm and install locked dependencies
+        run: |
+          npm install --global npm@10.9.8
+          npm ci
 
-      - name: Lint
-        run: npm run lint
+      - name: ESLint, TypeScript, and production build
+        run: |
+          npm run lint
+          npm run typecheck
+          npm run build
 
-      - name: Type check
-        run: npm run typecheck
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
 
-      - name: Production build
-        run: npm run build
+      - name: Critical browser flow
+        run: npm run test:e2e
 
+  audit:
+    name: Dependency, secret, and release metadata audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.1"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+
+      - name: Install audit tools and locked frontend
+        run: |
+          python -m pip install pip-audit==2.10.1
+          npm install --global npm@10.9.8
+          npm --prefix apps/web ci
+
+      - name: Dependency audit
+        run: |
+          python -m pip_audit -r requirements.lock
+          npm --prefix apps/web audit --audit-level=high
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Privacy, license, history, and reference audit
+        run: PYTHONPATH=.:packages/evolens_engine/src python scripts/release_check.py --privacy-only
+
+  containers:
+    name: Production container builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+
+      - name: Build API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/api.Dockerfile
+          push: false
+          tags: evolens-api:ci
+          cache-from: type=gha,scope=evolens-api
+          cache-to: type=gha,mode=max,scope=evolens-api
+
+      - name: Build web image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/web.Dockerfile
+          push: false
+          tags: evolens-web:ci
+          build-args: |
+            NEXT_PUBLIC_API_BASE_URL=https://api.example.invalid
+            NEXT_PUBLIC_DEPLOYMENT_MODE=hosted_reference
+          cache-from: type=gha,scope=evolens-web
+          cache-to: type=gha,mode=max,scope=evolens-web

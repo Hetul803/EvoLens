@@ -22,6 +22,8 @@ node_modules/
 out/
 *.tsbuildinfo
 npm-debug.log*
+apps/web/playwright-report/
+apps/web/test-results/
 
 # EvoLens local state and private inputs
 .evolens/

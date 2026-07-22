@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { labJson } from "@/lib/lab-api";
+import { HOSTED_REFERENCE } from "@/lib/deployment";
 
 export type LabMode = "simple" | "expert";
 
@@ -192,6 +193,10 @@ export function CompleteLabProvider({ children }: { children: React.ReactNode })
   }, [projectId]);
 
   const refreshProjects = useCallback(async () => {
+    if (HOSTED_REFERENCE) {
+      setProjects([]);
+      return;
+    }
     const values = await labJson<LabProject[]>("/lab/projects");
     setProjects(values);
     if (projectId) await refreshProjectAggregate(projectId);
@@ -209,7 +214,7 @@ export function CompleteLabProvider({ children }: { children: React.ReactNode })
       try {
         const [manifest, values] = await Promise.all([
           labJson<CapabilityManifest>("/lab/capabilities"),
-          labJson<LabProject[]>("/lab/projects"),
+          HOSTED_REFERENCE ? Promise.resolve([]) : labJson<LabProject[]>("/lab/projects"),
         ]);
         if (cancelled) return;
         const savedProject = values.find((project) => project.id === stored.projectId);
@@ -265,7 +270,7 @@ export function CompleteLabProvider({ children }: { children: React.ReactNode })
   }, [refreshProjectAggregate]);
   const setMode = useCallback((value: LabMode) => {
     setModeState(value);
-    if (!projectId) return;
+    if (!projectId || HOSTED_REFERENCE) return;
     void labJson<ProjectAggregate>(`/lab/projects/${encodeURIComponent(projectId)}`, {
       method: "PATCH",
       body: JSON.stringify({ mode: value }),

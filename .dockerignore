@@ -15,7 +15,6 @@ data/raw
 data/processed
 data/cache
 data/private
-data/showcases
 artifacts
 exports
 *.db
