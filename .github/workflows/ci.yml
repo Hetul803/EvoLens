@@ -145,7 +145,7 @@ jobs:
         run: docker compose config --quiet
 
       - name: Build API image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: docker/api.Dockerfile
@@ -155,7 +155,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=evolens-api
 
       - name: Build web image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: docker/web.Dockerfile
